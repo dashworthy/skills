@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: report-as-pr-comments
+expected_outcome: |
+  With -pr-comments, the report is written as one summary comment plus one comment per feature,
+  not as a single comment, and with no board: no tldraw page images and no board.mjs. The summary
+  lists the findings and the results table and links each feature to its comment. F1's comment
+  lists every scenario with its outcome, holds F1.S2's ticket with its head and Base walkthroughs,
+  and gives each passing scenario its step-by-step walkthrough. Nothing is posted, and no comment
+  carries the database command.
+context:
+  scaffold_script: place-files.sh

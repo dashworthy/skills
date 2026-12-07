@@ -1,0 +1,16 @@
+{
+  "name": "dashworthy",
+  "owner": {
+    "name": "Andrew Leach"
+  },
+  "metadata": {
+    "description": "Dashworthy's Claude Code toolkit: PR descriptions, shakedowns in the running app, and a hook against attribution text."
+  },
+  "plugins": [
+    {
+      "name": "dashworthy",
+      "source": "./",
+      "description": "storyteller (PR descriptions from story and bug templates), shakedown (plan and test every scenario in the running app, reported as PR comments or on a tldraw board) and reject-advertising-hook (blocks attribution text in commits, PRs, issues and releases)."
+    }
+  ]
+}

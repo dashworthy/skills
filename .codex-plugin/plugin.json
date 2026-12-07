@@ -1,0 +1,24 @@
+{
+  "name": "dashworthy",
+  "version": "0.3.0",
+  "description": "Dashworthy's toolkit: PR descriptions from story and bug templates, feature planning on a tldraw canvas, and shakedowns of a change in the running app.",
+  "author": {
+    "name": "Andrew Leach"
+  },
+  "license": "MIT",
+  "keywords": ["pull-request", "pr-description", "github", "gh", "templates", "planning", "discovery", "tldraw", "qa", "manual-testing", "skills", "codex"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Dashworthy",
+    "shortDescription": "PR descriptions, feature planning and shakedowns.",
+    "longDescription": "writing-pr-descriptions picks the story or bug template, fills it from the branch's commits, diff, tests, review findings and CI, and opens or updates the PR with gh. discovering-features turns a feature ticket into an agreed plan on a tldraw canvas: gaps, flows, decisions, then plan and mockups. shakedown plans every scenario for a change and tests each one in the running app; it needs a browser automation tool and is written for Claude Code with Claude in Chrome. The attribution hook is Claude Code only.",
+    "developerName": "Andrew Leach",
+    "category": "developer-tools",
+    "capabilities": ["Read", "Write", "skills"],
+    "defaultPrompt": [
+      "Open a PR for this branch.",
+      "Help me plan this feature before we write specs.",
+      "Write the PR description for this bug fix and update PR #42."
+    ]
+  }
+}
