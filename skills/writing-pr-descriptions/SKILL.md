@@ -1,6 +1,7 @@
 ---
 name: writing-pr-descriptions
 description: Write a pull request description from a story or bug template, filled from the branch's commits, diff, tests, review findings and CI results, then open or update the PR with gh. Use whenever the user asks to open a PR, create a pull request, write, draft or update a PR description or PR body, fill the PR template, or describe a branch for review, even if they don't mention templates. Also use for revert, merge and release PRs.
+argument-hint: "[PR number, base branch, or notes for the description]"
 ---
 
 # Writing PR descriptions
@@ -8,6 +9,8 @@ description: Write a pull request description from a story or bug template, fill
 A reviewer should be able to read the description and know what changed, why, and why they can trust it, without opening the diff first. Every claim in it comes from evidence on the branch or in this session, never from memory or guesswork.
 
 The bundled templates are `templates/story.md` and `templates/bug.md`, next to this file.
+
+When started with arguments: a PR number means update that PR, a branch name is the base, and anything else is notes to fold into the description.
 
 ## 1. Gather the evidence
 

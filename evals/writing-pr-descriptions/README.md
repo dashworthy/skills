@@ -1,6 +1,6 @@
-# storyteller evals
+# writing-pr-descriptions evals
 
-Behavioral eval suite for the storyteller skill (`writing-pr-descriptions`), in the case layout the native `claude plugin eval` harness reads. Each case's `scaffold.sh` builds a small git repo (a Python shop app with orders, a cart and tax quotes) on `main` plus a feature branch, and the prompt asks for a PR description without opening the PR: the title goes to `pr-title.txt`, the body to `pr-body.md`, and the agent shows the `gh` command it would run. Each case is scored against a no-plugin baseline, so the numbers say what the plugin adds over plain Claude.
+Behavioral eval suite for the `writing-pr-descriptions` skill, in the case layout the native `claude plugin eval` harness reads. Each case's `scaffold.sh` builds a small git repo (a Python shop app with orders, a cart and tax quotes) on `main` plus a feature branch, and the prompt asks for a PR description without opening the PR: the title goes to `pr-title.txt`, the body to `pr-body.md`, and the agent shows the `gh` command it would run. Each case is scored against a no-plugin baseline, so the numbers say what the plugin adds over plain Claude.
 
 All graders are intent (`llm`, `focus: trace`) graders over the written files and the transcript.
 

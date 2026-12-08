@@ -1,7 +1,7 @@
 {
   "name": "dashworthy",
   "version": "0.3.0",
-  "description": "Dashworthy's Claude Code toolkit in one install: storyteller writes PR descriptions from story and bug templates and opens the PR with gh; shakedown plans every scenario for a change, tests each one in the running app with Claude in Chrome, and reports to the PR as comments or on a tldraw board; and a hook blocks commits, PRs, issues and releases whose text attributes the work to Claude.",
+  "description": "Dashworthy's Claude Code toolkit in one install: writing-pr-descriptions writes PR descriptions from story and bug templates and opens the PR with gh; plan turns a feature ticket into an agreed plan on a tldraw canvas; shakedown plans every scenario for a change, tests each one in the running app with Claude in Chrome, and reports to the PR as comments or on a tldraw board; and a hook blocks commits, PRs, issues and releases whose text attributes the work to Claude.",
   "author": {
     "name": "Andrew Leach",
     "email": "7387639+andyleach@users.noreply.github.com"

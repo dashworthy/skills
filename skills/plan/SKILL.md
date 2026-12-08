@@ -1,11 +1,14 @@
 ---
-name: discovering-features
+name: plan
 description: Turn a feature ticket or idea into an agreed plan on a tldraw canvas before any spec or code is written. Maps today's code in the background, lays out a Discovery page (overview, gaps, process flows, behaviour matrix, decisions, follow-ups), walks the user through every gap and decision until each is agreed, then builds a Plan page (data, behaviour, pages) and realistic mockups from the project's real components. Use when a new feature, epic or multi-part story needs planning, when asked to flesh out, scope or pressure-test a ticket, find the gaps in a feature's logic, draw its process flows, or plan a feature on a canvas, even if tldraw or specs aren't mentioned. Not for one-line changes or bug fixes with one obvious fix.
+argument-hint: "<feature or ticket to plan>"
 ---
 
-# Discovering features
+# Plan
 
-Say this first: `Using discovering-features to plan <feature> on <canvas path>.`
+If this was started as a command with no feature or ticket, ask for one (a single free-form question) before starting.
+
+Say this first: `Using the plan skill for <feature> on <canvas path>.`
 
 ## What this guarantees
 

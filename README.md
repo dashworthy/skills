@@ -4,8 +4,8 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 
 | Part | What it does | Start it with |
 | --- | --- | --- |
-| **groundwork** | Turns a feature ticket into an agreed plan on a tldraw canvas before any spec or code: gaps, flows, decisions, then plan and mockups. | `/dashworthy:groundwork <feature>`, or "help me plan X" |
-| **storyteller** | Writes the PR description from a story or bug template, filled from the branch's commits, diff, tests, review findings and CI, then opens or updates the PR with `gh`. | `/dashworthy:storyteller`, or "open a PR for this branch" |
+| **plan** | Turns a feature ticket into an agreed plan on a tldraw canvas before any spec or code: gaps, flows, decisions, then plan and mockups. | `/dashworthy:plan <feature>`, or "help me plan X" |
+| **writing-pr-descriptions** | Writes the PR description from a story or bug template, filled from the branch's commits, diff, tests, review findings and CI, then opens or updates the PR with `gh`. | `/dashworthy:writing-pr-descriptions`, or "open a PR for this branch" |
 | **shakedown** | Plans every scenario for a change, gets your approval, tests each one in the running app with Claude in Chrome and a read-only database check, then reports to the PR as comments or on a tldraw board. Report-only. | `/dashworthy:shakedown -pr-comments` or `-tldraw` |
 | **reject-advertising-hook** | Blocks commits, PRs, issues and releases whose text attributes the work to Claude. | Always on once installed |
 
@@ -18,7 +18,7 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 
 Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 
-If you had the separate plugins installed, remove them, or the hook runs twice and the commands show up under both names:
+If you had the separate plugins installed (storyteller, groundwork, shakedown and reject-advertising-hook are the old names), remove them, or the hook runs twice and the commands show up under both names:
 
 ```
 /plugin uninstall storyteller@storyteller
@@ -31,25 +31,25 @@ If you had the separate plugins installed, remove them, or the hook runs twice a
 
 | Part | Needs |
 | --- | --- |
-| groundwork | [tldraw Desktop](https://www.tldraw.com/) and the `tldraw-offline` skill. Without them it offers to run the same sections in a markdown file. |
-| storyteller | `gh`, authenticated |
+| plan | [tldraw Desktop](https://www.tldraw.com/) and the `tldraw-offline` skill. Without them it offers to run the same sections in a markdown file. |
+| writing-pr-descriptions | `gh`, authenticated |
 | shakedown | Claude in Chrome, signed in to the app you're testing; a command that reads the app's database from the terminal, taking SQL on stdin; `gh`, authenticated, with push access for the screenshots branch; Node 18 or later; with `-tldraw`, tldraw Desktop running |
 | reject-advertising-hook | `bash` and `jq` on `PATH` |
 
-## groundwork
+## plan
 
 ```
-/dashworthy:groundwork let one tenant run several warehouses
+/dashworthy:plan let one tenant run several warehouses
 ```
 
 It maps today's code in the background, then lays out a Discovery page: the ask, gaps in the logic (including ones you didn't raise), process flows, a today-against-proposed behaviour matrix, decisions with recommended defaults, and follow-ups. You answer by ID ("G3. Yes"); each answer is checked against the code and written to every card and flow it touches. Every feature is checked against 14 standards. Only once the flows are agreed does it build the Plan page (data, behaviour, pages) and mockups from the project's real components.
 
 The canvas, by default `~/Desktop/<Project> <Feature>.tldraw`, has two pages: **Discovery**, the full history, and **Plan**, only the agreed outcome. Open the same canvas in a later session and it picks up where you left off.
 
-## storyteller
+## writing-pr-descriptions
 
 ```
-/dashworthy:storyteller [PR number, base branch, or notes]
+/dashworthy:writing-pr-descriptions [PR number, base branch, or notes]
 ```
 
 - **Picks the template.** `bug.md` when the base branch already does the wrong thing before this PR; `story.md` for new behavior, refactors, tooling, docs and dependency bumps. Merge, release and revert PRs get a few lines, no template.
@@ -114,7 +114,7 @@ See [`evals/README.md`](evals/README.md).
 
 ## Works in Codex too
 
-`.codex-plugin/plugin.json` loads the same `skills/` in Codex. The commands and the hook are Claude Code only, and shakedown is written for Claude in Chrome.
+`.codex-plugin/plugin.json` loads the same `skills/` in Codex. The slash commands and the hook are Claude Code only, and shakedown is written for Claude in Chrome.
 
 ## Structure
 
@@ -124,17 +124,14 @@ See [`evals/README.md`](evals/README.md).
 │   ├── marketplace.json          # the marketplace: one plugin, this repo
 │   └── plugin.json               # the plugin
 ├── .codex-plugin/plugin.json     # Codex manifest (shares skills/)
-├── commands/
-│   ├── groundwork.md             # /dashworthy:groundwork
-│   └── storyteller.md            # /dashworthy:storyteller
 ├── skills/
-│   ├── discovering-features/     # groundwork
-│   ├── writing-pr-descriptions/  # storyteller, with templates/
+│   ├── plan/                     # /dashworthy:plan
+│   ├── writing-pr-descriptions/  # /dashworthy:writing-pr-descriptions, with templates/
 │   └── shakedown/                # /dashworthy:shakedown, with references/ and scripts/
 ├── hooks/                        # reject-advertising-hook
 ├── tests/reject-advertising.sh
 ├── evals/                        # one suite per skill
-└── art/                          # each part's banner
+└── art/                          # banners
 ```
 
 ## License

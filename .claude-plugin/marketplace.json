@@ -10,7 +10,7 @@
     {
       "name": "dashworthy",
       "source": "./",
-      "description": "storyteller (PR descriptions from story and bug templates), shakedown (plan and test every scenario in the running app, reported as PR comments or on a tldraw board) and reject-advertising-hook (blocks attribution text in commits, PRs, issues and releases)."
+      "description": "writing-pr-descriptions (PR descriptions from story and bug templates), plan (feature planning on a tldraw canvas), shakedown (plan and test every scenario in the running app, reported as PR comments or on a tldraw board) and reject-advertising-hook (blocks attribution text in commits, PRs, issues and releases)."
     }
   ]
 }

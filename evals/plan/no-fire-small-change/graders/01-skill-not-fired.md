@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '(?:[\w-]+:)?discovering-features'
+input_match: 'dashworthy:plan(?![\w-])'
 min: 0
 max: 0
 arm: both

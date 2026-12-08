@@ -41,7 +41,7 @@ Steps marked **(tldraw)** below run only with `-tldraw`, and steps marked **(pr-
 - A feature area ("orders", "the support inbox"): what is there now.
 - Nothing: the current branch.
 
-A feature area, or a spec with no diff, has nothing to compare against, so Base is skipped. With `-tldraw` and no PR, everything runs except the PR comment; say so in the report. With `-pr-comments` and no PR (a feature area, a spec, a branch without one), ask whether to open one first, for example with `/dashworthy:storyteller`, or to switch to `-tldraw`, before going on.
+A feature area, or a spec with no diff, has nothing to compare against, so Base is skipped. With `-tldraw` and no PR, everything runs except the PR comment; say so in the report. With `-pr-comments` and no PR (a feature area, a spec, a branch without one), ask whether to open one first, for example with `/dashworthy:writing-pr-descriptions`, or to switch to `-tldraw`, before going on.
 
 **Tools.** Check before Phase 1:
 

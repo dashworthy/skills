@@ -1,4 +1,4 @@
-# groundwork evals
+# plan evals
 
 Run with `claude plugin eval`. Each case is a prompt plus graders, scored with and without the plugin.
 

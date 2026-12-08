@@ -4,9 +4,9 @@ One suite per skill, in the case layout `claude plugin eval` reads. It finds eve
 
 | Folder | Skill | Cases |
 | --- | --- | --- |
-| [`storyteller/`](storyteller/) | `writing-pr-descriptions` | 6 |
+| [`writing-pr-descriptions/`](writing-pr-descriptions/) | `writing-pr-descriptions` | 6 |
 | [`shakedown/`](shakedown/) | `shakedown` | 6 |
-| [`groundwork/`](groundwork/) | `discovering-features` | 5 |
+| [`plan/`](plan/) | `plan` | 5 |
 
 ```bash
 # Everything. --scaffold runs each case's scaffold script to build its repo.
