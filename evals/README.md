@@ -16,4 +16,4 @@ claude plugin eval . --trust-plugin --scaffold --allow-tools Write,Bash --runs 1
 claude plugin eval . --case report-as-pr-comments --trust-plugin --scaffold --allow-tools Write,Bash --runs 1
 ```
 
-Results go to `evals/results/`, which is ignored. The hook has its own test: `tests/reject-advertising.sh`.
+Results go to `evals/results/`, which is ignored. The document skill's evals are in skill-creator's format, in [`skills/document/evals/`](../skills/document/evals/), and its unit tests run with `npm test` and `npm run test:ste` in `skills/document`. The hook has its own test: `tests/reject-advertising.sh`.

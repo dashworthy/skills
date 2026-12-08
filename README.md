@@ -5,6 +5,7 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 | Part | What it does | Start it with |
 | --- | --- | --- |
 | **plan** | Turns a feature ticket into an agreed plan on a tldraw canvas before any spec or code: gaps, flows, decisions, then plan and mockups. | `/dashworthy:plan <feature>`, or "help me plan X" |
+| **document** | Authors designed, print-ready PDFs from JSX with a ShadCN-styled component library (light or dark, real mermaid diagrams), and writes feature or architecture handoffs from the real code, as PDF or Markdown. | `/dashworthy:document`, or "make a PDF of this README" |
 | **writing-pr-descriptions** | Writes the PR description from a story or bug template, filled from the branch's commits, diff, tests, review findings and CI, then opens or updates the PR with `gh`. | `/dashworthy:writing-pr-descriptions`, or "open a PR for this branch" |
 | **shakedown** | Plans every scenario for a change, gets your approval, tests each one in the running app with Claude in Chrome and a read-only database check, then reports to the PR as comments or on a tldraw board. Report-only. | `/dashworthy:shakedown -pr-comments` or `-tldraw` |
 | **reject-advertising-hook** | Blocks commits, PRs, issues and releases whose text attributes the work to Claude. | Always on once installed |
@@ -18,12 +19,13 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 
 Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 
-If you had the separate plugins installed (storyteller, groundwork, shakedown and reject-advertising-hook are the old names), remove them, or the hook runs twice and the commands show up under both names:
+If you had the separate plugins installed (storyteller, groundwork, docsmith, shakedown and reject-advertising-hook are the old names), remove them, or the hook runs twice and the commands show up under both names:
 
 ```
 /plugin uninstall storyteller@storyteller
 /plugin uninstall shakedown@shakedown
 /plugin uninstall groundwork@groundwork
+/plugin uninstall docsmith@docsmith
 /plugin uninstall reject-advertising-hook@reject-advertising-hook
 ```
 
@@ -32,6 +34,7 @@ If you had the separate plugins installed (storyteller, groundwork, shakedown an
 | Part | Needs |
 | --- | --- |
 | plan | [tldraw Desktop](https://www.tldraw.com/) and the `tldraw-offline` skill. Without them it offers to run the same sections in a markdown file. |
+| document | Node 18 or later (it runs `npm install` in the skill once). A Chromium-family browser only for documents with mermaid diagrams. |
 | writing-pr-descriptions | `gh`, authenticated |
 | shakedown | Claude in Chrome, signed in to the app you're testing; a command that reads the app's database from the terminal, taking SQL on stdin; `gh`, authenticated, with push access for the screenshots branch; Node 18 or later; with `-tldraw`, tldraw Desktop running |
 | reject-advertising-hook | `bash` and `jq` on `PATH` |
@@ -45,6 +48,18 @@ If you had the separate plugins installed (storyteller, groundwork, shakedown an
 It maps today's code in the background, then lays out a Discovery page: the ask, gaps in the logic (including ones you didn't raise), process flows, a today-against-proposed behaviour matrix, decisions with recommended defaults, and follow-ups. You answer by ID ("G3. Yes"); each answer is checked against the code and written to every card and flow it touches. Every feature is checked against 14 standards. Only once the flows are agreed does it build the Plan page (data, behaviour, pages) and mockups from the project's real components.
 
 The canvas, by default `~/Desktop/<Project> <Feature>.tldraw`, has two pages: **Discovery**, the full history, and **Plan**, only the agreed outcome. Open the same canvas in a later session and it picks up where you left off.
+
+## document
+
+```
+/dashworthy:document [source document, or a feature or module to write up]
+```
+
+**A designed PDF.** It authors the document as a small React module (`pdf.tsx`) against a fixed component library (covers, sections, tables, compare cards, timelines, code blocks, mermaid diagrams and more), renders it with `@react-pdf/renderer`, then looks at the PDF and fixes it until nothing overflows and every diagram sits inside its card. Light by default; dark on request. Each render gets its own folder under `.docsmith/<date>-<slug>/` in your project.
+
+**A feature or architecture document.** Point it at a bundle, module, directory or named feature. It maps the code (entry points, data model, process flow, wire contract, edge cases, tests), fills a structured template, writes the prose in ASD-STE100 Simplified Technical English and lints it, then renders a PDF or leaves portable Markdown.
+
+The component catalog is in [`skills/document/references/authoring.md`](skills/document/references/authoring.md), and the builder's design in [`skills/document/ARCHITECTURE.md`](skills/document/ARCHITECTURE.md).
 
 ## writing-pr-descriptions
 
@@ -107,6 +122,7 @@ Pair it with these user settings so Claude Code supplies no attribution text eit
 
 ```sh
 tests/reject-advertising.sh                                                       # the hook
+(cd skills/document && npm install && npm test && npm run test:ste)               # the PDF builder and the STE lint
 claude plugin eval . --trust-plugin --scaffold --allow-tools Write,Bash --runs 1  # the skills
 ```
 
@@ -126,6 +142,7 @@ See [`evals/README.md`](evals/README.md).
 ├── .codex-plugin/plugin.json     # Codex manifest (shares skills/)
 ├── skills/
 │   ├── plan/                     # /dashworthy:plan
+│   ├── document/                 # /dashworthy:document: the PDF builder (src/, test/), references/, templates and the STE lint
 │   ├── writing-pr-descriptions/  # /dashworthy:writing-pr-descriptions, with templates/
 │   └── shakedown/                # /dashworthy:shakedown, with references/ and scripts/
 ├── hooks/                        # reject-advertising-hook
