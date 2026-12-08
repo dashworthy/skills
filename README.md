@@ -19,16 +19,6 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 
 Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 
-If you had the separate plugins installed (storyteller, groundwork, docsmith, shakedown and reject-advertising-hook are the old names), remove them, or the hook runs twice and the commands show up under both names:
-
-```
-/plugin uninstall storyteller@storyteller
-/plugin uninstall shakedown@shakedown
-/plugin uninstall groundwork@groundwork
-/plugin uninstall docsmith@docsmith
-/plugin uninstall reject-advertising-hook@reject-advertising-hook
-```
-
 ## Requirements
 
 | Part | Needs |
