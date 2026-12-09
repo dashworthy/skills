@@ -52,7 +52,7 @@ react-pdf renders **synchronously** and embeds only primitives (`View`, `Text`, 
 | Components | `src/pdf/components/*.tsx` | The presentational library (see `README.md` for the full list). Color only through `useTw()`. |
 | Render | `src/pdf/renderPdf.ts` | `renderPdfToFile()` — `@react-pdf/renderer`'s `renderToFile`; react-pdf paginates itself, no browser. |
 | CLI (per theme) | `src/pdf/cli.ts` | `generatePdf({docModule, theme, out})` imports a `*.pdf.tsx` builder, awaits it (assets pre-computed), renders one theme; `parsePdfArgs` + CLI entry. |
-| Run wrapper | `src/pdf/render.ts` | `renderRun({runDir, themes?})` — renders a `.docsmith/<run>/pdf.tsx` to `<run>/pdf-light.pdf` + `<run>/pdf-dark.pdf` (both themes by default), reusing `generatePdf`; the `render <run-dir>` CLI. The `docsmith:docsmith` skill's authoring entry point. |
+| Run wrapper | `src/pdf/render.ts` | `renderRun({runDir, themes?})` — renders a `.dashworthy/document/<run>/pdf.tsx` to `<run>/pdf-light.pdf` + `<run>/pdf-dark.pdf` (both themes by default), reusing `generatePdf`; the `render <run-dir>` CLI. The `document` skill's authoring entry point. |
 | Code asset | `src/pdf/highlightCode.ts` | `highlightCode()` → `HighlightedCode` (Shiki tokens + theme bg/fg). Async; run in the doc builder. |
 | Diagram asset | `src/pdf/rasterizeMermaid.ts` | `rasterizeMermaid()` → `RasterDiagram` (PNG data URI + aspect). Themes mermaid from `SHADCN[theme]`. Async; needs Chrome. |
 | Chrome | `src/pdf/chrome.ts` | `findChrome()` — env → standard install paths → puppeteer's bundled Chromium, or `null`. |
@@ -60,7 +60,7 @@ react-pdf renders **synchronously** and embeds only primitives (`View`, `Text`, 
 ### Two rendering entry points
 
 - **Per theme — `cli.ts`.** `node --import tsx src/pdf/cli.ts <doc.pdf.tsx> --theme light|dark --out <path>` renders one in-package doc module to one PDF. This is the low-level entry the render checks use against `src/docs/*.pdf.tsx`.
-- **A whole run — `render.ts`.** `node --import tsx src/pdf/render.ts <run-dir> [--theme light|dark]` is the `document` skill's authoring entry point. A document is authored **outside** the package, in the invoking project at `.docsmith/<run>/pdf.tsx` (importing the bare `@docsmith/docsmith`), and the wrapper renders **both** themes into that run dir as `pdf-light.pdf` / `pdf-dark.pdf`.
+- **A whole run — `render.ts`.** `node --import tsx src/pdf/render.ts <run-dir> [--theme light|dark]` is the `document` skill's authoring entry point. A document is authored **outside** the package, in the invoking project at `.dashworthy/document/<run>/pdf.tsx` (importing the bare `@docsmith/docsmith`), and the wrapper renders **both** themes into that run dir as `pdf-light.pdf` / `pdf-dark.pdf`.
 
 Because `node --import tsx` only applies the package's JSX runtime and module resolution to files under the tsconfig `include` (`src`/`test`), the wrapper **stages a temp copy of the authored doc under `src/docs/`**, renders it there — where its bare `@docsmith/docsmith` import resolves by **package self-reference** (the `exports` field) — and removes the copy in a `finally`. The authored file never learns where the package lives; it names only the stable specifier.
 

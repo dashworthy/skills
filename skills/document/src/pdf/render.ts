@@ -1,9 +1,9 @@
-// The `render <run-dir>` wrapper: one command over a `.docsmith/<run>/` working directory. It renders
+// The `render <run-dir>` wrapper: one command over a `.dashworthy/document/<run>/` working directory. It renders
 // that dir's `pdf.tsx` to `pdf-light.pdf` + `pdf-dark.pdf` (both themes by default), reusing the
 // per-theme `generatePdf` from cli.ts, and writes the outputs back into the run dir.
 //
 // Why it stages the doc inside the package. The authored `pdf.tsx` lives in the invoking project
-// (`.docsmith/<run>/`), outside this package — but `node --import tsx` only applies the package's
+// (`.dashworthy/document/<run>/`), outside this package — but `node --import tsx` only applies the package's
 // JSX runtime and module resolution to files under the tsconfig `include` (`src`/`test`); a doc
 // rendered in place gets the classic JSX transform and mis-resolves react-pdf's transitive subpath
 // exports. So the wrapper copies the doc to a temp file under `src/docs/` and renders it there, where
@@ -26,7 +26,7 @@ const STAGE_DIR = resolve(PACKAGE_ROOT, 'src/docs');
 const DEFAULT_THEMES: PdfTheme[] = ['light', 'dark'];
 
 export interface RenderRunOptions {
-  /** The `.docsmith/<run>/` working directory; must contain `pdf.tsx`. */
+  /** The `.dashworthy/document/<run>/` working directory; must contain `pdf.tsx`. */
   runDir: string;
   /** Themes to render. Defaults to both. */
   themes?: PdfTheme[];

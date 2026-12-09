@@ -43,16 +43,25 @@ cd "$SKILL" && npm install
 Create a per-render working directory at the **project root**:
 
 ```
-$PROJECT/.docsmith/<YYYY-MM-DD>-<slug>/
+$PROJECT/.dashworthy/document/<YYYY-MM-DD>-<slug>/
 ```
 
 `<slug>` is a short kebab-case handle for the document (e.g. `2026-09-15-api-guide`). The date
 prefix keeps every render as its own timestamped directory. You author `pdf.tsx` here and the
 rendered PDFs land beside it.
 
+If `$PROJECT/.dashworthy/.gitignore` is missing, create it with this content. Never overwrite it.
+
+```
+# Run output from dashworthy skills. Plans and shakedown feature files are kept.
+document/
+shakedown/*/
+!shakedown/features/
+```
+
 #### 2. Author `pdf.tsx`
 
-Write `$PROJECT/.docsmith/<run>/pdf.tsx`. It **default-exports a builder** `(theme) => <PdfDoc …>`,
+Write `$PROJECT/.dashworthy/document/<run>/pdf.tsx`. It **default-exports a builder** `(theme) => <PdfDoc …>`,
 so one authored document renders in either theme. The builder **may be async**: because react-pdf
 renders synchronously, anything async — Shiki code highlighting (`highlightCode`) and mermaid
 rasterization (`rasterizeMermaid`) — is awaited **up front** and the result passed to the component
@@ -64,7 +73,7 @@ relative imports, no local asset files — code and diagrams become inline data 
 import resolves; a relative import would not survive that.)
 
 ```tsx
-// .docsmith/<run>/pdf.tsx
+// .dashworthy/document/<run>/pdf.tsx
 import {
   PdfDoc, Cover, Section, P, B, KeyBox, Table, CodeBlock, Mermaid,
   highlightCode, rasterizeMermaid, type PdfTheme,
@@ -105,7 +114,7 @@ to reach for it, is in **[references/authoring.md](references/authoring.md)**. T
 when the reader asks for one; omit `--theme` to render both at once.
 
 ```bash
-cd "$SKILL" && node --import tsx src/pdf/render.ts "$PROJECT/.docsmith/<run>" --theme light
+cd "$SKILL" && node --import tsx src/pdf/render.ts "$PROJECT/.dashworthy/document/<run>" --theme light
 ```
 
 This reads `<run>/pdf.tsx` and writes **`<run>/pdf-light.pdf`** (`--theme dark` writes

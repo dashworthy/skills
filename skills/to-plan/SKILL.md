@@ -1,0 +1,137 @@
+---
+name: to-plan
+description: Turn an agreed Discovery (the output of the interview skill) into a plan, as a markdown file (the default) or a tldraw canvas, from the plan template. Builds How it works (plain-language summary and flows, then behaviour), an optional Proposal for new features (principles, decisions, components), Data (relational tables with columns, keys and backfill, an ER diagram when the data model changes, and one record traced through), Structure (folders, interfaces, pages and components), realistic mockups from the project's real components, and Stories (delivery order and story cards with done-when checks), then hands each story to the project's spec workflow. Refuses to build on a Discovery whose gate is not passed. Use when asked to write up, build or lay out the plan for a feature that has been grilled or discovered, to break it into stories, or to plan a feature, even if tldraw isn't mentioned. Not for one-line changes or bugs with one obvious fix.
+argument-hint: "[-markdown | -tldraw] <feature, or path to its canvas or plan file>"
+---
+
+# To plan
+
+Say this first: `Using the to-plan skill for <feature> on <canvas or plan file path>.`
+
+## Options
+
+| Flag | Builds the plan as |
+|---|---|
+| `-markdown` (default) | A markdown file from `plan-template.md`: one `#` part per page, diagrams in mermaid |
+| `-tldraw` | A tldraw canvas from `plan-template.tldraw`: one page per part |
+
+With neither flag, build in markdown, without asking. A flag can also come in plain words ("as markdown", "on the canvas"). If `-tldraw` is asked for and tldraw Desktop isn't running, say so and offer markdown instead of switching silently.
+
+## What this guarantees
+
+A feature reaches the spec stage with:
+
+- a plan built only from what Discovery agreed, with nothing invented on the way
+- data as real tables and columns, each with its type, nullability, backfill and keys
+- mockups built from components that already exist, every region labelled with the real component, or NEW or MODIFIED
+- stories that each end with something that runs, in a delivery order that shows what can be built side by side
+
+The record (one canvas or one markdown file) stays the single source. Discovery keeps the history; the parts this skill builds hold only the agreed outcome.
+
+## Start from an agreed Discovery
+
+1. **Find the record:** the path given, else the newest `.dashworthy/plan/*-<feature-slug>/` folder, holding `plan.md` or `plan.tldraw`. With none, there is nothing agreed to plan from: say so and start the `interview` skill.
+2. **Read the gate.** Discovery's gate card (or `## The gate` in markdown) must carry "Gate passed, ‹date›: ‹the user's words›". If it doesn't, list the items not yet agreed and offer to continue the interview. If the user still wants to go on, that's their call: build, and mark everything that rests on an unagreed item **provisional**, naming the item.
+3. **Pick the format** from the flag, markdown by default (see Options). When it differs from the format Discovery was recorded in, copy the matching template into the same folder (`plan.md` or `plan.tldraw`) and carry Discovery across first, so the whole plan stays in one record. Say which file is now the record.
+
+If `.dashworthy/.gitignore` is missing, create it with this content. Never overwrite it.
+
+```
+# Run output from dashworthy skills. Plans and shakedown feature files are kept.
+document/
+shakedown/*/
+!shakedown/features/
+```
+
+The templates are in this skill's `assets/`: `plan-template.tldraw` and `plan-template.md`. A record made by `interview` already holds every part below as placeholders. Fill those rather than drawing new ones. If a part was deleted, copy it back from the template.
+
+## Requirements
+
+- **For a canvas:** tldraw Desktop and the `tldraw-offline` skill. Load it before the first canvas call. Hand long edits (a whole part, the story cards) to the `tldraw-offline` subagent with short instructions.
+- **For markdown:** nothing extra. Mermaid diagrams are fine in the file.
+
+## Workflow
+
+Copy this checklist into your task list and tick it off.
+
+- [ ] 1. Gate read; format set (markdown unless `-tldraw`)
+- [ ] 2. How it works
+- [ ] 3. Proposal (new features only)
+- [ ] 4. Data, with its ER diagram when the data model changes
+- [ ] 5. Structure, with pages and components
+- [ ] 6. Mockups published and linked
+- [ ] 7. Stories
+- [ ] 8. Hand-off to the project's spec workflow
+
+What each part holds, card by card, is in [references/plan-layout.md](references/plan-layout.md). The order matters: each part is built from the one before, and the stories come last because they slice everything above them.
+
+### 2. How it works
+
+Rewrite the agreed Discovery flows in the user's words, for people with no technical knowledge, with a summary and a word list. Then the Behaviour cards for the people who build it. A flow box with no agreed source on Discovery doesn't go in.
+
+### 3. Proposal
+
+Only for new feature development, where there's no existing design to fit into. Delete it when the feature changes something that already exists. Principles first, then what the review decided, then a component sketch.
+
+### 4. Data
+
+One entry per table: grey (existing and changed) or blue (new). Every column has its type, required or nullable, backfill and a comment. Structured data goes in real columns and child or join tables with foreign keys, never JSON columns, even when an existing feature does that. Then one realistic record traced in, out, and with one value wrong.
+
+Between the two, the **ER diagram** section: whenever the feature adds a table, a column or a foreign key, draw those tables and the existing tables they touch, each foreign key an arrow labelled with its cardinality. Delete the section when nothing in the data model changes.
+
+### 5. Structure
+
+The proposed folders and interfaces, with every name marked as a proposal, and new folders listed for approval. Then pages and components: inventory the project's components (a component catalog if one exists) and the existing pages nearest each screen. Reuse an existing layout; propose a new one only where none fits, and say why.
+
+### 6. Mockups
+
+One Artifact with every screen, linked from Structure:
+
+- Read an earlier plan's mockup Artifact for styling.
+- Label every region with the real component it uses, or **NEW** or **MODIFIED**.
+- If the project has a page-design skill (for example `designing-pages`), a screen with a new layout or new component still goes through it before its tasks are written.
+
+### 7. Stories
+
+- **Story 0** is the smallest thing that runs, with no feature yet.
+- Each story after it is a vertical slice that ends with something that runs. It says what it needs and leads to, what it covers, the files it adds (as proposed names), the decisions it carries (by G and D number), what it does not cover, and **Done when** checks with real values in and out.
+- **Delivery order:** a diagram where an arrow runs from a story to each story that needs it. Stories in the same column can be built side by side.
+- Approved follow-ups become their own stories, never folded into the feature's.
+- Anything not yet agreed goes in an orange **To decide** line on the story it blocks. Nothing else in the plan may settle it: no file whose only job is that behaviour, no column comment that picks a meaning, no worked example that assumes an answer. Where a part can't be written without one, mark that line **provisional** and name the To decide item it rests on.
+
+### 8. Hand-off
+
+Hand each story to the project's spec workflow (for example `openspec-propose` or `engineering:spec`), linking the record. When later work deviates from the plan (schema, pages, flows, removed or renamed features), update the record in the same piece of work, so it stays the source.
+
+## Working the record
+
+- **Canvas:** draw diagrams with tldraw-offline's mermaid recipe, never node by node. End every edit by running the lints, fixing every new one and saving. Screenshot after layout changes. Say "lints are clean and the canvas is saved" only when both are true.
+- **Markdown:** keep the template's headings and order. One `#` part per canvas page.
+- **Write as you go.** Save after each part, not at the end. A session can end at any turn.
+
+## Resuming
+
+Open the record. Parts still holding ‹placeholders› are unbuilt; built parts are settled. If Discovery changed since a part was built (a reopened decision, a new gap), rebuild what rests on it first and say what changed.
+
+## What this does not do
+
+- Grill or re-decide anything. A question that comes up goes back to `interview`, or onto a story's To decide line.
+- Write specs, tasks or code.
+- Design single components in depth. That's the project's page-design skill.
+
+## Red flags
+
+| Thought | Reality |
+|---|---|
+| "The gate isn't stamped, but it's mostly agreed." | List what's open and let the user choose. Don't decide for them. |
+| "This needs a quick decision; I'll pick one." | Planning doesn't decide. Send it back to the interview or put it on To decide. |
+| "It's on To decide, but the example needs a number." | A worked example, a column comment or a file that assumes the answer has decided it. Mark it provisional and name the item. |
+| "A JSON column keeps this simple." | Real columns and child tables, always. |
+| "A new page is cleaner than fitting into the old one." | Reuse an existing layout first, and say why when none fits. |
+| "They ruled it out, but a hook for later is cheap." | Out of scope means no columns, branches or hooks for it. |
+| "Story 1 can be the whole data layer." | Each story ends with something that runs. Slice vertically. |
+
+## References
+
+- [references/plan-layout.md](references/plan-layout.md): every part after Discovery, card by card, for canvas and markdown.
+- `assets/plan-template.tldraw`, `assets/plan-template.md`: the templates.

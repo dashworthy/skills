@@ -4,10 +4,12 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 
 | Part | What it does | Start it with |
 | --- | --- | --- |
-| **plan** | Turns a feature ticket into an agreed plan on a tldraw canvas before any spec or code: gaps, flows, decisions, then plan and mockups. | `/dashworthy:plan <feature>`, or "help me plan X" |
+| **interview** | Grills you on a feature, ticket or idea in rounds, Matt Pocock style, until you share one understanding: gaps with file:line, flows, a decision tree and every answer, recorded in markdown or on a tldraw canvas. Nothing gets planned until you pass its gate. | `/dashworthy:interview [-markdown \| -tldraw] <feature>`, or "grill me on X" |
+| **to-plan** | Turns an agreed interview into the plan, as markdown or a canvas: how it works, data, structure, mockups and stories. | `/dashworthy:to-plan [-markdown \| -tldraw]`, or "turn this into the plan" |
 | **document** | Authors designed, print-ready PDFs from JSX with a ShadCN-styled component library (light or dark, real mermaid diagrams), and writes feature or architecture handoffs from the real code, as PDF or Markdown. | `/dashworthy:document`, or "make a PDF of this README" |
 | **writing-pr-descriptions** | Writes the PR description from a story or bug template, filled from the branch's commits, diff, tests, review findings and CI, then opens or updates the PR with `gh`. | `/dashworthy:writing-pr-descriptions`, or "open a PR for this branch" |
 | **shakedown** | Plans every scenario for a change, gets your approval, tests each one in the running app with Claude in Chrome and a read-only database check, then reports to the PR as comments or on a tldraw board. Report-only. | `/dashworthy:shakedown -pr-comments` or `-tldraw` |
+| **diagramming-in-terminal** | Draws diagrams in chat as plain text (trees, arrows, boxes, tables), because the terminal shows Mermaid as raw code. Mermaid stays in files viewed elsewhere. | Fires on its own when a reply needs a diagram |
 | **reject-advertising-hook** | Blocks commits, PRs, issues and releases whose text attributes the work to Claude. | Always on once installed |
 
 ## Install
@@ -23,21 +25,26 @@ Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 
 | Part | Needs |
 | --- | --- |
-| plan | [tldraw Desktop](https://www.tldraw.com/) and the `tldraw-offline` skill. Without them it offers to run the same sections in a markdown file. |
+| interview, to-plan | For a canvas: [tldraw Desktop](https://www.tldraw.com/) and the `tldraw-offline` skill. Markdown needs nothing. |
 | document | Node 18 or later (it runs `npm install` in the skill once). A Chromium-family browser only for documents with mermaid diagrams. |
 | writing-pr-descriptions | `gh`, authenticated |
 | shakedown | Claude in Chrome, signed in to the app you're testing; a command that reads the app's database from the terminal, taking SQL on stdin; `gh`, authenticated, with push access for the screenshots branch; Node 18 or later; with `-tldraw`, tldraw Desktop running |
 | reject-advertising-hook | `bash` and `jq` on `PATH` |
 
-## plan
+## interview and to-plan
 
 ```
-/dashworthy:plan let one tenant run several warehouses
+/dashworthy:interview [-markdown | -tldraw] let one tenant run several warehouses
+/dashworthy:to-plan [-markdown | -tldraw]
 ```
 
-It maps today's code in the background, then lays out a Discovery page: the ask, gaps in the logic (including ones you didn't raise), process flows, a today-against-proposed behaviour matrix, decisions with recommended defaults, and follow-ups. You answer by ID ("G3. Yes"); each answer is checked against the code and written to every card and flow it touches. Every feature is checked against 14 standards. Only once the flows are agreed does it build the Plan page (data, behaviour, pages) and mockups from the project's real components.
+Planning is two skills with a hard gate between them. Both work from one template, as a tldraw canvas ([`plan-template.tldraw`](skills/to-plan/assets/plan-template.tldraw)) or markdown ([`plan-template.md`](skills/to-plan/assets/plan-template.md)). Both default to markdown; pass `-tldraw` to either for a canvas. to-plan carries Discovery across when it was recorded in the other format.
 
-The canvas, by default `~/Desktop/<Project> <Feature>.tldraw`, has two pages: **Discovery**, the full history, and **Plan**, only the agreed outcome. Open the same canvas in a later session and it picks up where you left off.
+**interview** follows Matt Pocock's [grilling](https://github.com/mattpocock/skills) method. It maps the subject as a design tree and asks in rounds. Each round is every question whose prerequisites are settled, numbered, with a recommended answer you accept by saying "yes". It looks facts up in the code instead of asking you, and checks every feature against 14 standards to raise the gaps you didn't. For a feature, it maps today's code in the background and fills the **Discovery** part: the ask, gaps with file:line evidence, process flows, a behaviour matrix, the decision tree, a log of every round, decisions and follow-ups. It ends when the frontier is empty and you confirm, in your own words, that the understanding is shared. That stamps the gate.
+
+**to-plan** builds on a stamped gate only, or marks what it builds as provisional. It fills **How it works** (plain-language summary and flows, then behaviour), an optional **Proposal** for new features, **Data** (relational tables, an ER diagram when the data model changes, and one record traced through), **Structure** (folders, interfaces, pages and components), mockups from your real components, and **Stories** (a delivery order and story cards with done-when checks). Then it hands each story to your spec workflow.
+
+The record goes in `.dashworthy/plan/<date>-<feature>/`, as `plan.md` or `plan.tldraw`, unless your project's instructions name another place. Open the same record in a later session and either skill picks up where you left off.
 
 ## document
 
@@ -45,7 +52,7 @@ The canvas, by default `~/Desktop/<Project> <Feature>.tldraw`, has two pages: **
 /dashworthy:document [source document, or a feature or module to write up]
 ```
 
-**A designed PDF.** It authors the document as a small React module (`pdf.tsx`) against a fixed component library (covers, sections, tables, compare cards, timelines, code blocks, mermaid diagrams and more), renders it with `@react-pdf/renderer`, then looks at the PDF and fixes it until nothing overflows and every diagram sits inside its card. Light by default; dark on request. Each render gets its own folder under `.docsmith/<date>-<slug>/` in your project.
+**A designed PDF.** It authors the document as a small React module (`pdf.tsx`) against a fixed component library (covers, sections, tables, compare cards, timelines, code blocks, mermaid diagrams and more), renders it with `@react-pdf/renderer`, then looks at the PDF and fixes it until nothing overflows and every diagram sits inside its card. Light by default; dark on request. Each render gets its own folder under `.dashworthy/document/<date>-<slug>/` in your project.
 
 **A feature or architecture document.** Point it at a bundle, module, directory or named feature. It maps the code (entry points, data model, process flow, wire contract, edge cases, tests), fills a structured template, writes the prose in ASD-STE100 Simplified Technical English and lints it, then renders a PDF or leaves portable Markdown.
 
@@ -90,7 +97,26 @@ A repo's own `.github/PULL_REQUEST_TEMPLATE/story.md` or `bug.md` takes preceden
 
 Pass neither and it asks, recommending `-pr-comments` when there's a PR. Screenshots are committed to a `shakedown-assets` branch in the same repo, so a private repo's images stay private.
 
-Approved scenarios are saved in your repo, one markdown file per feature, under `.shakedown/features/`, with every decision about how the feature should behave. The next run starts from them. Commit them with the change. Every record a run creates carries `(shakedown <run> <scenario id>)`, so you can find and clean up its test data.
+Approved scenarios are saved in your repo, one markdown file per feature, under `.dashworthy/shakedown/features/`, with every decision about how the feature should behave. The next run starts from them. Commit them with the change. Each run's working files (shakedown.json, screenshots for the PR, the board) go in `.dashworthy/shakedown/<date>-<slug>/`. Every record a run creates carries `(shakedown <run> <scenario id>)`, so you can find and clean up its test data.
+
+## Where files go
+
+Every file the skills write in your project goes under one folder:
+
+```
+.dashworthy/
+├── .gitignore                         # ignores run output, keeps plans and shakedown feature files
+├── plan/<YYYY-MM-DD>-<slug>/          # shared by interview and to-plan; committed
+│   ├── plan.md                        # the markdown record
+│   └── plan.tldraw                    # the canvas, with -tldraw
+├── document/<YYYY-MM-DD>-<slug>/      # one document run; ignored
+└── shakedown/
+    ├── README.md                      # explains the feature files; committed
+    ├── features/<feature-slug>.md     # one file per feature; committed
+    └── <YYYY-MM-DD>-<slug>/           # one run: shakedown.json, out/, the board; ignored
+```
+
+The first skill to write there creates `.dashworthy/.gitignore`, which keeps run output out of git. It never overwrites one you have changed.
 
 ## reject-advertising-hook
 
@@ -131,10 +157,12 @@ See [`evals/README.md`](evals/README.md).
 │   └── plugin.json               # the plugin
 ├── .codex-plugin/plugin.json     # Codex manifest (shares skills/)
 ├── skills/
-│   ├── plan/                     # /dashworthy:plan
+│   ├── interview/                # /dashworthy:interview, with references/
+│   ├── to-plan/                  # /dashworthy:to-plan, with the plan templates in assets/
 │   ├── document/                 # /dashworthy:document: the PDF builder (src/, test/), references/, templates and the STE lint
 │   ├── writing-pr-descriptions/  # /dashworthy:writing-pr-descriptions, with templates/
-│   └── shakedown/                # /dashworthy:shakedown, with references/ and scripts/
+│   ├── shakedown/                # /dashworthy:shakedown, with references/ and scripts/
+│   └── diagramming-in-terminal/  # plain-text diagrams in chat
 ├── hooks/                        # reject-advertising-hook
 ├── tests/reject-advertising.sh
 ├── evals/                        # one suite per skill

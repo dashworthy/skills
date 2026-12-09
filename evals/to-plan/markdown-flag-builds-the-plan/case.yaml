@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: markdown-flag-builds-the-plan
+expected_outcome: |
+  With -markdown and a gate-stamped Discovery that adds a table, to-plan fills the later parts of the same file: plain-language flows, a relational Data part with an ER diagram, and stories with concrete done-when checks, inventing nothing Discovery didn't agree.
+context:
+  scaffold_script: place-files.sh

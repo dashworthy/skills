@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: markdown-record-from-the-template
+expected_outcome: |
+  With no flag, the interview records in markdown (its default) without asking: it copies the plan template to .dashworthy/plan/<YYYY-MM-DD>-<feature-slug>/plan.md, fills the Overview and evidence-backed gaps from the code (including ones the ticket didn't mention), and asks a first round of numbered questions with recommendations, without asking anything the code answers.
+context:
+  scaffold_script: place-files.sh

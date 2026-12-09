@@ -8,7 +8,7 @@
 // copy of the .tldraw file.
 // Usage: node board.mjs <shakedown.json> <features|success|unexpected|scenarios|walkthroughs>... [--dir <folder>] [--overwrite-edits]
 //        node board.mjs <shakedown.json> notes
-// --dir sets the folder a new doc is created in (default: tldraw's, the user's Documents).
+// --dir sets the folder a new doc is created in (default: the run folder, beside the JSON).
 // Needs tldraw Desktop running. Shrinks shots with sips (macOS) when it is installed.
 import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
@@ -23,7 +23,6 @@ const flag = (name) => args.includes(name) && Boolean(args.splice(args.indexOf(n
 const option = (name) => (args.includes(name) ? args.splice(args.indexOf(name), 2)[1] : undefined)
 const overwriteEdits = flag('--overwrite-edits')
 const dirArg = option('--dir')
-const newDocDir = dirArg && resolve(dirArg)
 const [jsonPath, ...pageKeys] = args
 const notesOnly = pageKeys.length === 1 && pageKeys[0] === 'notes'
 if (!jsonPath || !pageKeys.length || (!notesOnly && pageKeys.some((k) => !PAGES[k]))) {
@@ -31,6 +30,7 @@ if (!jsonPath || !pageKeys.length || (!notesOnly && pageKeys.some((k) => !PAGES[
 	console.error('       node board.mjs <shakedown.json> notes')
 	process.exit(1)
 }
+const newDocDir = resolve(dirArg ?? dirname(resolve(jsonPath)))
 
 const CELL_W = 560
 const COLS = 4

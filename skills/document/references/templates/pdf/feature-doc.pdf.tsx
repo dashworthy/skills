@@ -9,7 +9,7 @@
 //     && node --import tsx src/pdf/render.ts "<RUNDIR>" --theme <light|dark>
 //
 // where <RUNDIR> is a per-render working directory at the PROJECT ROOT, dated + slugged:
-//   $PROJECT/.docsmith/<YYYY-MM-DD>-<slug>/       (e.g. .docsmith/2026-09-22-billing-api/)
+//   $PROJECT/.dashworthy/document/<YYYY-MM-DD>-<slug>/       (e.g. .dashworthy/document/2026-09-22-billing-api/)
 // One-time, install the builder deps:  cd "${CLAUDE_PLUGIN_ROOT}/skills/document" && npm install
 //
 // Fill discipline + how to map the feature from source: see references/feature-doc.md steps 1-2

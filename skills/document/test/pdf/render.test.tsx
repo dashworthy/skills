@@ -17,7 +17,7 @@ const run = promisify(execFile);
 const PKG_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..'); // test/pdf/ -> skills/document
 const RENDER = resolve(PKG_ROOT, 'src/pdf/render.ts');
 
-// A .docsmith/<run>/pdf.tsx that imports the builder by the bare specifier the wrapper must resolve.
+// A .dashworthy/document/<run>/pdf.tsx that imports the builder by the bare specifier the wrapper must resolve.
 const DOC = `import { PdfDoc, Cover } from '@docsmith/docsmith';
 export default (theme) => (
   <PdfDoc theme={theme} title="t">
@@ -36,7 +36,7 @@ async function startsWithPdfMagic(path: string): Promise<boolean> {
 }
 
 describe('renderRun (render <run-dir> wrapper)', () => {
-  let root: string; // stands in for a project root holding .docsmith/
+  let root: string; // stands in for a project root holding .dashworthy/document/
   beforeAll(async () => {
     root = await mkdtemp(resolve(tmpdir(), 'docsmith-render-'));
   });
@@ -45,7 +45,7 @@ describe('renderRun (render <run-dir> wrapper)', () => {
   });
 
   it('renders <run-dir>/pdf.tsx to pdf-light.pdf and pdf-dark.pdf', async () => {
-    const runDir = resolve(root, '.docsmith', '2026-09-14-fixture');
+    const runDir = resolve(root, '.dashworthy', 'document', '2026-09-14-fixture');
     await mkdir(runDir, { recursive: true });
     await writeFile(resolve(runDir, 'pdf.tsx'), DOC);
 
@@ -61,7 +61,7 @@ describe('renderRun (render <run-dir> wrapper)', () => {
   }, 60_000);
 
   it('fails with a clear error when the run dir has no pdf.tsx', async () => {
-    const runDir = resolve(root, '.docsmith', 'empty-run');
+    const runDir = resolve(root, '.dashworthy', 'document', '2026-09-14-empty-run');
     await mkdir(runDir, { recursive: true });
 
     await expect(renderCli(runDir)).rejects.toMatchObject({

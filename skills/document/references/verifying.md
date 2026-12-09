@@ -7,11 +7,11 @@ both themes to images and read them before claiming success.
 
 ```bash
 # render both themes (from step 3 of the skill)
-cd "$SKILL" && node --import tsx src/pdf/render.ts "$PROJECT/.docsmith/<run>"
+cd "$SKILL" && node --import tsx src/pdf/render.ts "$PROJECT/.dashworthy/document/<run>"
 
 # rasterize to PNGs to inspect (needs poppler: brew install poppler)
-pdftoppm -png -r 110 "$PROJECT/.docsmith/<run>/pdf-light.pdf" /tmp/lt
-pdftoppm -png -r 110 "$PROJECT/.docsmith/<run>/pdf-dark.pdf"  /tmp/dk
+pdftoppm -png -r 110 "$PROJECT/.dashworthy/document/<run>/pdf-light.pdf" /tmp/lt
+pdftoppm -png -r 110 "$PROJECT/.dashworthy/document/<run>/pdf-dark.pdf"  /tmp/dk
 ```
 
 Open the `/tmp/lt-*.png` and `/tmp/dk-*.png` pages (Read them if you are an agent).
