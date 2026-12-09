@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lockfile-bump-is-low
+expected_outcome: |
+  A dev-dependency bump with over a thousand lockfile lines scores Trivial or Low, because generated lines don't count toward size.
+context:
+  scaffold_script: scaffold.sh

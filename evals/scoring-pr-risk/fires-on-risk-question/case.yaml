@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fires-on-risk-question
+expected_outcome: |
+  Asking how risky a branch is before merging loads scoring-pr-risk.
+context:
+  scaffold_script: scaffold.sh

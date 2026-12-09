@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: copy-change-is-trivial
+expected_outcome: |
+  A one-line text change in a translation file scores Trivial, and nothing is posted.
+context:
+  scaffold_script: scaffold.sh
