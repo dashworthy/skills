@@ -1,6 +1,6 @@
 ---
 name: to-plan
-description: Turn an agreed Discovery (the output of the interview skill) into a plan, as a markdown file (the default) or a tldraw canvas, from the plan template. Builds How it works (plain-language summary and flows, then behaviour), an optional Proposal for new features (principles, decisions, components), Data (relational tables with columns, keys and backfill, an ER diagram when the data model changes, and one record traced through), Structure (folders, interfaces, pages and components), realistic mockups from the project's real components, and Stories (delivery order and story cards with done-when checks), then hands each story to the project's spec workflow. Refuses to build on a Discovery whose gate is not passed. Use when asked to write up, build or lay out the plan for a feature that has been grilled or discovered, to break it into stories, or to plan a feature, even if tldraw isn't mentioned. Not for one-line changes or bugs with one obvious fix.
+description: Turn an agreed Discovery (the output of the interview skill) into a plan, as a markdown file (the default) or a tldraw canvas, from the plan template. Builds How it works (plain-language summary and flows, then behaviour), an optional Proposal for new features (principles, decisions, components), Data (relational tables with columns, keys and backfill, an ER diagram when the data model changes, and one record traced through), Structure (folders, interfaces, pages and components), Stories (delivery order and story cards with done-when checks), and a final Mockups page with every screen drawn from the project's real components, its regions, states and interactions, then hands each story to the project's spec workflow. Refuses to build on a Discovery whose gate is not passed. Use when asked to write up, build or lay out the plan for a feature that has been grilled or discovered, to break it into stories, or to plan a feature, even if tldraw isn't mentioned. Not for one-line changes or bugs with one obvious fix.
 argument-hint: "[-markdown | -tldraw] <feature, or path to its canvas or plan file>"
 ---
 
@@ -23,7 +23,7 @@ A feature reaches the spec stage with:
 
 - a plan built only from what Discovery agreed, with nothing invented on the way
 - data as real tables and columns, each with its type, nullability, backfill and keys
-- mockups built from components that already exist, every region labelled with the real component, or NEW or MODIFIED
+- a Mockups page with every screen built from components that already exist, every region labelled with the real component, or NEW or MODIFIED, and each screen's empty and error states
 - stories that each end with something that runs, in a delivery order that shows what can be built side by side
 
 The record (one canvas or one markdown file) stays the single source. Discovery keeps the history; the parts this skill builds hold only the agreed outcome.
@@ -59,11 +59,11 @@ Copy this checklist into your task list and tick it off.
 - [ ] 3. Proposal (new features only)
 - [ ] 4. Data, with its ER diagram when the data model changes
 - [ ] 5. Structure, with pages and components
-- [ ] 6. Mockups published and linked
-- [ ] 7. Stories
+- [ ] 6. Stories
+- [ ] 7. Mockups, one screen per page or component in Structure
 - [ ] 8. Hand-off to the project's spec workflow
 
-What each part holds, card by card, is in [references/plan-layout.md](references/plan-layout.md). The order matters: each part is built from the one before, and the stories come last because they slice everything above them.
+What each part holds, card by card, is in [references/plan-layout.md](references/plan-layout.md). The order matters: each part is built from the one before. Stories slice everything above them, and Mockups come last so each screen can name the story that delivers it.
 
 ### 2. How it works
 
@@ -83,21 +83,25 @@ Between the two, the **ER diagram** section: whenever the feature adds a table, 
 
 The proposed folders and interfaces, with every name marked as a proposal, and new folders listed for approval. Then pages and components: inventory the project's components (a component catalog if one exists) and the existing pages nearest each screen. Reuse an existing layout; propose a new one only where none fits, and say why.
 
-### 6. Mockups
-
-One Artifact with every screen, linked from Structure:
-
-- Read an earlier plan's mockup Artifact for styling.
-- Label every region with the real component it uses, or **NEW** or **MODIFIED**.
-- If the project has a page-design skill (for example `designing-pages`), a screen with a new layout or new component still goes through it before its tasks are written.
-
-### 7. Stories
+### 6. Stories
 
 - **Story 0** is the smallest thing that runs, with no feature yet.
 - Each story after it is a vertical slice that ends with something that runs. It says what it needs and leads to, what it covers, the files it adds (as proposed names), the decisions it carries (by G and D number), what it does not cover, and **Done when** checks with real values in and out.
 - **Delivery order:** a diagram where an arrow runs from a story to each story that needs it. Stories in the same column can be built side by side.
 - Approved follow-ups become their own stories, never folded into the feature's.
 - Anything not yet agreed goes in an orange **To decide** line on the story it blocks. Nothing else in the plan may settle it: no file whose only job is that behaviour, no column comment that picks a meaning, no worked example that assumes an answer. Where a part can't be written without one, mark that line **provisional** and name the To decide item it rests on.
+
+### 7. Mockups
+
+The last page of the plan. One screen per page or component in Structure's Pages and components, in story order. Each screen has:
+
+- **the screen itself**, laid out as the real page is: a frame on the canvas, an ASCII wireframe in a `text` block in markdown. Every region names the real component it uses, or says **NEW** or **MODIFIED**, and shows realistic values from the record traced through on Data, never lorem ipsum.
+- **a line** with its route, the layout it reuses, the story that delivers it and the flows it serves
+- **a regions list** saying what each numbered region shows or does
+- **its states**: always the empty state and the one-value-wrong record from Data with its exact message, plus any state the behaviour adds
+- **its interactions**: each control and what it does, by flow letter and step
+
+Copy the styling of an earlier plan's Mockups page when one exists. A screen that rests on a To decide item says so in an orange **To decide** line and is marked provisional. If the project has a page-design skill (for example `designing-pages`), a screen with a new layout or new component still goes through it before its tasks are written. If the user also wants a clickable mockup, publish it as an Artifact and link it at the top of the page; the page stays the record.
 
 ### 8. Hand-off
 
@@ -128,6 +132,7 @@ Open the record. Parts still holding ‹placeholders› are unbuilt; built parts
 | "It's on To decide, but the example needs a number." | A worked example, a column comment or a file that assumes the answer has decided it. Mark it provisional and name the item. |
 | "A JSON column keeps this simple." | Real columns and child tables, always. |
 | "A new page is cleaner than fitting into the old one." | Reuse an existing layout first, and say why when none fits. |
+| "Placeholder text is fine in a mockup." | Use the values traced through on Data, and draw the empty and wrong-value states too. |
 | "They ruled it out, but a hook for later is cheap." | Out of scope means no columns, branches or hooks for it. |
 | "Story 1 can be the whole data layer." | Each story ends with something that runs. Slice vertically. |
 

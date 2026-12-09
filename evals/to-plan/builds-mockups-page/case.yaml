@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: builds-mockups-page
+expected_outcome: |
+  With a gate-stamped Discovery for a filter on an existing page, to-plan builds the whole plan in markdown and ends it with a Mockups part: the invoices page as a MODIFIED screen with a text wireframe, the reused FilterSelect, realistic values, an empty state, and interactions tied to the agreed flow, without inventing a remembered filter.
+context:
+  scaffold_script: place-files.sh

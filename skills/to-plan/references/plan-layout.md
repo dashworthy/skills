@@ -1,6 +1,6 @@
 # Plan layout
 
-Contents: conventions · How it works · Proposal · Data (with the ER diagram) · Structure · Stories · layout hygiene
+Contents: conventions · How it works · Proposal · Data (with the ER diagram) · Structure · Stories · Mockups · layout hygiene
 
 Each part is a page on the canvas and a `#` part in markdown, in this order, after Discovery. The templates (`../assets/plan-template.tldraw`, `../assets/plan-template.md`) hold every card below as a placeholder. When a related plan already sets a style, copy it over these defaults.
 
@@ -48,7 +48,7 @@ A proposal, not a decision. Say so in the subtitle.
 2. **New folders need your approval** (orange): each new folder and why it's needed.
 3. **Notes on the proposal** (violet): "every name here is a proposal", and the trade-offs worth flagging.
 4. **Proposed interfaces and classes:** green for the contracts every part meets, light blue for optional additions, grey for exceptions. Each shows its signature in code and one line on what it does.
-5. **Pages and components:** the mockup Artifact link (light blue, full width), then one violet card per page or component change. Each card says MODIFIED or NEW, the layout it reuses (or why none fits), and each region with the real component it uses or NEW.
+5. **Pages and components:** one violet card per page or component change. Each card says MODIFIED or NEW, the layout it reuses (or why none fits), and each region with the real component it uses or NEW. The screens themselves are drawn on Mockups.
 
 ## Stories
 
@@ -61,9 +61,26 @@ A proposal, not a decision. Say so in the subtitle.
    - **To decide** or **Not checked yet** (orange): only when something is open.
 3. **Later** (grey heading): one story per deferred group, each to be specified afresh.
 
+## Mockups
+
+The last page. One block per page or component in Structure's Pages and components, top to bottom in story order. Copy the styling of an earlier plan's Mockups page when one exists.
+
+1. **Key** (grey text): blue = NEW component, grey = MODIFIED, dashed with no fill = an existing component used as it is, orange = an error or To decide.
+2. **Screen heading** (xl): `‹n›. ‹Screen name› (NEW or MODIFIED)`.
+3. **The screen:** a frame at the app's real width (1440 unless the project uses another), named `‹Screen› · ‹route› · story ‹n›`. Inside it, one box per region, laid out as the real page is: the box's label is the component name in code, NEW or MODIFIED, and realistic content from the record traced through on Data. Number the regions the user acts on or that the feature changes: (1), (2) and so on. Children of a frame take coordinates relative to it.
+4. **Beside the frame:**
+   - **Screen** (violet): route, the layout it reuses (or why none fits), the story that delivers it, and the flows it serves.
+   - **Regions** (light blue): each numbered region, its component, NEW or MODIFIED, and what it shows or does.
+   - **Interactions** (light blue): each control and what it does, by flow letter and step.
+   - **To decide** (orange): only when the screen rests on an open item. The screen is then provisional.
+5. **States:** smaller frames under the screen, one per state the behaviour adds. Always the empty state and the one-value-wrong record from Data, with the exact error message.
+
+In markdown, each screen is a `##` section: a line with route, layout, story and flows, a wireframe in a `text` code block (ASCII boxes, not mermaid), a regions table, then States, Interactions and To decide.
+
 ## Layout hygiene
 
 - A card's text fits inside it. Trim the text before growing a card into its neighbour.
 - Story stacks are placed by the real bottom edge of the card above, not by estimated heights.
 - A new section goes below the ones it follows, never inside one. Push later sections down to make room.
+- On Mockups, a region box sits fully inside its frame, and no two region labels overlap.
 - Check with a screenshot and the canvas lints after every layout change.
