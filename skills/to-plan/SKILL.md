@@ -97,7 +97,7 @@ The last page of the plan. One screen per page or component in Structure's Pages
 
 - **the screen itself**, laid out as the real page is: a frame on the canvas, an ASCII wireframe in a `text` block in markdown. Every region names the real component it uses, or says **NEW** or **MODIFIED**, and shows realistic values from the record traced through on Data, never lorem ipsum.
 - **a line** with its route, the layout it reuses, the story that delivers it and the flows it serves
-- **a regions list** saying what each numbered region shows or does
+- **a regions list** saying what each numbered region shows or does, with its status as exactly one of NEW, MODIFIED or existing. A component reused from another page is existing.
 - **its states**: always the empty state and the one-value-wrong record from Data with its exact message, plus any state the behaviour adds
 - **its interactions**: each control and what it does, by flow letter and step
 
@@ -105,7 +105,7 @@ Copy the styling of an earlier plan's Mockups page when one exists. A screen tha
 
 ### 8. Hand-off
 
-Hand each story to the project's spec workflow (for example `openspec-propose` or `engineering:spec`), linking the record. When later work deviates from the plan (schema, pages, flows, removed or renamed features), update the record in the same piece of work, so it stays the source.
+Hand each story to the project's spec workflow (for example `openspec-propose` or `engineering:spec`), linking the record. The hand-off happens in chat, not in the record: Mockups stays the last part, with nothing added after it. When later work deviates from the plan (schema, pages, flows, removed or renamed features), update the record in the same piece of work, so it stays the source.
 
 ## Working the record
 

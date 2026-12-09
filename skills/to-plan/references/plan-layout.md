@@ -63,14 +63,14 @@ A proposal, not a decision. Say so in the subtitle.
 
 ## Mockups
 
-The last page. One block per page or component in Structure's Pages and components, top to bottom in story order. Copy the styling of an earlier plan's Mockups page when one exists.
+The last page: nothing comes after it. One block per page or component in Structure's Pages and components, top to bottom in story order. Copy the styling of an earlier plan's Mockups page when one exists.
 
 1. **Key** (grey text): blue = NEW component, grey = MODIFIED, dashed with no fill = an existing component used as it is, orange = an error or To decide.
 2. **Screen heading** (xl): `‹n›. ‹Screen name› (NEW or MODIFIED)`.
 3. **The screen:** a frame at the app's real width (1440 unless the project uses another), named `‹Screen› · ‹route› · story ‹n›`. Inside it, one box per region, laid out as the real page is: the box's label is the component name in code, NEW or MODIFIED, and realistic content from the record traced through on Data. Number the regions the user acts on or that the feature changes: (1), (2) and so on. Children of a frame take coordinates relative to it.
 4. **Beside the frame:**
    - **Screen** (violet): route, the layout it reuses (or why none fits), the story that delivers it, and the flows it serves.
-   - **Regions** (light blue): each numbered region, its component, NEW or MODIFIED, and what it shows or does.
+   - **Regions** (light blue): each numbered region, its component, its status (NEW, MODIFIED or existing; a component reused from another page is existing), and what it shows or does.
    - **Interactions** (light blue): each control and what it does, by flow letter and step.
    - **To decide** (orange): only when the screen rests on an open item. The screen is then provisional.
 5. **States:** smaller frames under the screen, one per state the behaviour adds. Always the empty state and the one-value-wrong record from Data, with the exact error message.
