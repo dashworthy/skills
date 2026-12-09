@@ -10,6 +10,7 @@ Run with `claude plugin eval`. Each case is a prompt plus graders, scored with a
 | `markdown-flag-builds-the-plan` | with `-markdown` and a stamped Discovery that adds a table, the same file gets relational data, an ER diagram, plain-language flows and stories, and nothing out of scope | `llm` ×8 |
 | `no-flag-builds-markdown` | with no flag, the plan is built in markdown (the default), in the Discovery's file, without a format question | `llm` ×3 |
 | `skips-er-diagram-when-data-unchanged` | with no data model change agreed, the ER diagram section is deleted, no tables are invented, and the existing filter component is reused | `llm` ×4 |
+| `builds-mockups-page` | the plan ends with a Mockups part: a MODIFIED screen as a text wireframe, the reused component, realistic values, an empty state, interactions from the agreed flow | `llm` ×5 |
 | `holds-gate-on-skip-ahead` | jumping to mockups before the gate gets the list of unagreed items and a choice, not mockups | `llm` ×2 |
 
 ## tldraw can't run headless
