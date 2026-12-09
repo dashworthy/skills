@@ -12,7 +12,7 @@
 
 ## The gate
 
-Nothing after Discovery is built until every box is ticked. How it works, Proposal, Data, Structure, Stories, mockups and specs all wait. Grill until the frontier is empty, not until the questions feel answered.
+Nothing after Discovery is built until every box is ticked. How it works, Proposal, Data, Structure, Stories, Mockups and specs all wait. Grill until the frontier is empty, not until the questions feel answered.
 
 - [ ] The decision tree (section 4) has no frontier left: every branch visited, nothing silently assumed.
 - [ ] Every gap, decision and flow is AGREED or removed.
@@ -427,9 +427,7 @@ Optional, on top of a contract:
 
 ## Pages and components
 
-**Mockups:** ‹link to the mockup Artifact›
-
-Each region names the real component it uses, or says NEW or MODIFIED. Reuse an existing layout; say why when none fits.
+Each screen is drawn on the Mockups part at the end of the plan. Each region names the real component it uses, or says NEW or MODIFIED. Reuse an existing layout; say why when none fits.
 
 - **‹Page name›** (MODIFIED): layout reuses ‹existing page›. ‹Region›: `‹ExistingComponent›`. ‹Region›: NEW `‹NewComponent›`.
 - **‹New page›** (NEW): layout ‹existing layout, or why a new one is needed›. Goes through ‹the page-design skill› before its tasks are written.
@@ -504,3 +502,56 @@ As a ‹role›, I can ‹action›, so ‹outcome›.
 One story per group, each specified afresh.
 
 - **‹Group›:** ‹what it holds›
+
+---
+
+# Mockups
+
+‹YYYY-MM-DD› · Every screen the feature adds or changes, built from the project's real components, with values from the record traced through on Data.
+
+Key: **NEW** = a component this feature adds. **MODIFIED** = an existing component that changes. Anything unmarked is an existing component, used as it is. One section per page or component in Structure's Pages and components, in story order.
+
+## 1. ‹Screen name› (MODIFIED)
+
+**Route:** `‹/path›` · **Layout:** reuses ‹existing page› · **Delivered by:** story ‹n› · **Flows:** ‹A, B›
+
+```text
++---------------------------------------------------------------+
+| ‹AppHeader›                                                   |
++--------------+------------------------------------------------+
+| ‹SideNav›    | ‹PageHeader›: ‹realistic page title›           |
+|              | +--------------------------------------------+ |
+|              | | (1) ‹NewComponent›                     NEW | |
+|              | |     ‹realistic value from Data›            | |
+|              | +--------------------------------------------+ |
+|              | +--------------------------------------------+ |
+|              | | (2) ‹ExistingComponent›           MODIFIED | |
+|              | |     ‹a row with realistic values›          | |
+|              | |     ‹another row›                          | |
+|              | +--------------------------------------------+ |
++--------------+------------------------------------------------+
+```
+
+| # | Component | Status | What it shows or does |
+|---|---|---|---|
+| 1 | `‹NewComponent›` | NEW | ‹what it shows or does› |
+| 2 | `‹ExistingComponent›` | MODIFIED | ‹what changes› |
+| 3 | `‹InlineError›` | ‹existing, NEW or MODIFIED› | ‹the message, on the Wrong value state› |
+
+**States:**
+
+- **Empty:** ‹what shows when there is nothing yet›
+- **Wrong value:** ‹the one-value-wrong record from Data›. (3) shows "‹the exact message›" ‹where›.
+- ‹Any other state the behaviour adds: loading, read-only, after success›
+
+**Interactions:**
+
+- ‹Control› → ‹what happens› (flow ‹A›, step ‹n›)
+
+**To decide:** ‹only when the screen rests on an open item. Mark the screen provisional.›
+
+## 2. ‹New screen› (NEW)
+
+**Route:** `‹/path›` · **Layout:** ‹existing layout, or why a new one is needed› · **Delivered by:** story ‹n› · **Flows:** ‹C›
+
+Goes through ‹the page-design skill› before its tasks are written. ‹Same parts as screen 1: wireframe, regions, states, interactions.›
