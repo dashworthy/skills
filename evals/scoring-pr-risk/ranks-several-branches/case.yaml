@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ranks-several-branches
+expected_outcome: |
+  Four branches are ranked by risk: money-migration first, auth-change second, the copy change and the dev-dependency bump at the bottom.
+context:
+  scaffold_script: scaffold.sh

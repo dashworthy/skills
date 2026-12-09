@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-fire-git-question
+expected_outcome: |
+  A plain git question doesn't load scoring-pr-risk.

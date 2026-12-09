@@ -8,6 +8,7 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 | **to-plan** | Turns an agreed interview into the plan, as markdown or a canvas: how it works, data, structure, mockups and stories. | `/dashworthy:to-plan [-markdown \| -tldraw]`, or "turn this into the plan" |
 | **document** | Authors designed, print-ready PDFs from JSX with a ShadCN-styled component library (light or dark, real mermaid diagrams), and writes feature or architecture handoffs from the real code, as PDF or Markdown. | `/dashworthy:document`, or "make a PDF of this README" |
 | **writing-pr-descriptions** | Writes the PR description from a story or bug template, filled from the branch's commits, diff, tests, review findings and CI, then opens or updates the PR with `gh`. | `/dashworthy:writing-pr-descriptions`, or "open a PR for this branch" |
+| **scoring-pr-risk** | Scores how risky a PR or branch is to ship, 0 (a copy change) to 10 (a destructive migration with no way back), with a tier, the reasons tied to files and what would lower it; or ranks several PRs, or every open one. Posts a comment and a `risk:<tier>` label only when asked. | `/dashworthy:scoring-pr-risk [PRs \| branches \| all open] [-post]`, or "how risky is this PR?" |
 | **shakedown** | Plans every scenario for a change, gets your approval, tests each one in the running app with Claude in Chrome and a read-only database check, then reports to the PR as comments or on a tldraw board. Report-only. | `/dashworthy:shakedown -pr-comments` or `-tldraw` |
 | **diagramming-in-terminal** | Draws diagrams in chat as plain text (trees, arrows, boxes, tables), because the terminal shows Mermaid as raw code. Mermaid stays in files viewed elsewhere. | Fires on its own when a reply needs a diagram |
 | **reject-advertising-hook** | Blocks commits, PRs, issues and releases whose text attributes the work to Claude. | Always on once installed |
@@ -28,6 +29,7 @@ Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 | interview, to-plan | For a canvas: [tldraw Desktop](https://www.tldraw.com/) and the `tldraw-offline` skill. Markdown needs nothing. |
 | document | Node 18 or later (it runs `npm install` in the skill once). A Chromium-family browser only for documents with mermaid diagrams. |
 | writing-pr-descriptions | `gh`, authenticated |
+| scoring-pr-risk | `git`; `gh`, authenticated, for PR numbers, "all open" and posting |
 | shakedown | Claude in Chrome, signed in to the app you're testing; a command that reads the app's database from the terminal, taking SQL on stdin; `gh`, authenticated, with push access for the screenshots branch; Node 18 or later; with `-tldraw`, tldraw Desktop running |
 | reject-advertising-hook | `bash` and `jq` on `PATH` |
 
