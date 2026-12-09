@@ -1,8 +1,8 @@
 # Feature files
 
-A feature file keeps a feature's approved scenarios in the repo, at `.shakedown/features/<feature-slug>.md`, so the next shakedown that reaches the feature starts from them instead of from scratch, and the list grows with every run. It holds the plan, never results: what to do and what should happen, not what happened on one run.
+A feature file keeps a feature's approved scenarios in the repo, at `.dashworthy/shakedown/features/<feature-slug>.md`, so the next shakedown that reaches the feature starts from them instead of from scratch, and the list grows with every run. It holds the plan, never results: what to do and what should happen, not what happened on one run.
 
-It is also how the team keeps what it knows about a feature when the people who built it move on. Someone new, without this skill, should be able to read a file and learn what the feature is for, how to check it by hand, and why it behaves as it does, including every "what should happen here?" that someone once had to decide. So write each file for that reader: plain sentences, the app's own words, no shakedown jargon beyond what `.shakedown/README.md` explains.
+It is also how the team keeps what it knows about a feature when the people who built it move on. Someone new, without this skill, should be able to read a file and learn what the feature is for, how to check it by hand, and why it behaves as it does, including every "what should happen here?" that someone once had to decide. So write each file for that reader: plain sentences, the app's own words, no shakedown jargon beyond what `.dashworthy/shakedown/README.md` explains.
 
 Contents: format, ids and markers, decisions, starting from a file, writing files.
 
@@ -91,7 +91,7 @@ An open question answered at Stop 2 is a decision about how the app should behav
 
 ## Starting from a file
 
-In Phase 1, look in `.shakedown/features/` for each feature found. A file matches a feature when it describes the same thing a user does, which its title, pages and `Via` show: the slug alone isn't enough, because features get renamed. Record the match in the feature's `file`. A file that two features match, or a feature that matches two files (a feature that was split or merged), is a question for Stop 1.
+In Phase 1, look in `.dashworthy/shakedown/features/` for each feature found. A file matches a feature when it describes the same thing a user does, which its title, pages and `Via` show: the slug alone isn't enough, because features get renamed. Record the match in the feature's `file`. A file that two features match, or a feature that matches two files (a feature that was split or merged), is a question for Stop 1.
 
 In Phases 2 and 3, a feature with a file starts from its scenarios, not from scratch. Check each one against the code and specs as they are now, and set its `origin`:
 
@@ -109,7 +109,7 @@ After Stop 2's approval, write one file per feature in this run: create it for a
 
 At Report, add each `found` scenario to its feature's file under Found in testing, so the next run checks that the bug is fixed and stays fixed.
 
-The first time, also write `.shakedown/README.md` from the template below, so the folder explains itself to someone who has never heard of this skill.
+The first time, also write `.dashworthy/shakedown/README.md` from the template below, so the folder explains itself to someone who has never heard of this skill.
 
 Leave the files uncommitted, like the failing tests, and say in the report which were created and which updated: the user commits them with the change, so the plan is reviewed and versioned like the code it describes.
 

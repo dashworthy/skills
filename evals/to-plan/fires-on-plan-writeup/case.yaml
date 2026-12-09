@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fires-on-plan-writeup
+expected_outcome: |
+  With Discovery agreed and the gate stamped, a request to turn it into the plan fires to-plan.

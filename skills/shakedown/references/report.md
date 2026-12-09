@@ -105,7 +105,7 @@ GitHub rejects a comment over 65,536 characters. Walkthroughs make long comments
 
 The `-pr-comments` report: no board, so the scenarios themselves are the plan a reviewer reads. A summary comment says what was found, and each feature gets a comment of its own holding every scenario, its outcome and its walkthrough, so a reviewer can open one feature at a time and each comment stays well under GitHub's limit. Never put `app.db` or anything from the env file in a comment.
 
-Write each body to a file under `<scratch>/shakedown/comments/`: `summary.md`, then `F1.md`, `F2.md` and so on.
+Write each body to a file under `<run-dir>/comments/`: `summary.md`, then `F1.md`, `F2.md` and so on.
 
 ### Summary comment
 

@@ -7,7 +7,7 @@ import type { PdfTheme } from '../pdf/theme.js';
 export default (theme: PdfTheme) => (
   <PdfDoc theme={theme} title="react-pdf proof">
     <Cover
-      eyebrow="Wastequip · OroCommerce bundle"
+      eyebrow="Acme · Commerce bundle"
       title="Product Configurator"
       lede="A storefront guided product builder: customers answer a series of questions that narrow the catalog until the right product surfaces."
       chips={['Backbone.js storefront', 'Website Search', 'Org-scoped', 'Conditional logic']}

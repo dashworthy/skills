@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-fire-plain-qa
+expected_outcome: |
+  A plain factual question is answered directly, not turned into an interview.

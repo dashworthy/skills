@@ -16,9 +16,18 @@ Code review reads the diff, and the test suite proves what someone thought to te
                                                           -tldraw:      board pages + one comment ◄──────────┘
 ```
 
-Approved scenarios are kept in the repo as one markdown file per feature, under `.shakedown/features/`, so the next run that reaches a feature starts from what earlier runs learned, and so what the team knows about it outlives the people who built it ([references/feature-files.md](references/feature-files.md)).
+Approved scenarios are kept in the repo as one markdown file per feature, under `.dashworthy/shakedown/features/`, so the next run that reaches a feature starts from what earlier runs learned, and so what the team knows about it outlives the people who built it ([references/feature-files.md](references/feature-files.md)).
 
-Everything lives in `<scratch>/shakedown/shakedown.json` ([format](#shakedownjson)): the file is the record, and the [report mode](#report-mode) decides how the user and the PR read it. `<scratch>` is the session's scratchpad directory if it has one, otherwise a `mktemp -d` directory.
+Everything lives in `<run-dir>/shakedown.json` ([format](#shakedownjson)): the file is the record, and the [report mode](#report-mode) decides how the user and the PR read it. `<run-dir>` is this run's folder in the repo, `.dashworthy/shakedown/<YYYY-MM-DD>-<slug>/`, dated the day the run starts, with a slug for the target (`2026-11-09-pr-142`, `2026-11-09-support-inbox`). Its `out/` folder, the PR comment bodies and the board go there too.
+
+If `.dashworthy/.gitignore` is missing, create it with this content, so run folders stay out of git and feature files stay in. Never overwrite it.
+
+```
+# Run output from dashworthy skills. Plans and shakedown feature files are kept.
+document/
+shakedown/*/
+!shakedown/features/
+```
 
 ## Report mode
 
@@ -78,11 +87,11 @@ Find them from the target:
 
 For each feature, record its pages, the files that reach it (`via`), the tables it writes (from its models, actions and migrations: later phases check these), and where its expected behavior is written down (`expected_from`): specs, the PR description, the ticket, the project's test plans, and its automated tests, which record what someone decided it should do.
 
-Look for each feature's file in `.shakedown/features/` and record it in `file`: [references/feature-files.md](references/feature-files.md) says how to tell which file is whose.
+Look for each feature's file in `.dashworthy/shakedown/features/` and record it in `file`: [references/feature-files.md](references/feature-files.md) says how to tell which file is whose.
 
 Anything changed that no user can reach (a migration with no visible effect, a console command, a pure refactor) goes in `out_of_scope` with the reason, so the user can tell skipped from missed.
 
-**(tldraw)** Draw the page: `node <this skill's directory>/scripts/board.mjs <scratch>/shakedown/shakedown.json features`. The first run creates the doc in the user's Documents folder and opens it.
+**(tldraw)** Draw the page: `node <this skill's directory>/scripts/board.mjs <run-dir>/shakedown.json features`. The first run creates the doc in `<run-dir>` and opens it.
 
 **Stop 1.** Show the features as a table (id, feature, kind, pages, tables, file: its path, or "new") with the count, then the out-of-scope list, and with `-tldraw` the doc's path. Ask the user to confirm the list, or to add, drop, merge or split features. Apply what they say to shakedown.json and ask again until it's confirmed. Scope is cheapest to fix here, because every later phase multiplies by the feature count.
 
@@ -168,12 +177,12 @@ For each regression and defect, or each failure when Base was skipped, write one
 
 ## 8. Report
 
-1. Gather the files in `<scratch>/shakedown/out/`:
+1. Gather the files in `<run-dir>/out/`:
    - **(tldraw)** Draw the final board: `board.mjs <json> features success unexpected scenarios walkthroughs`. It writes the page images, the scenario and step shots and a copy of the `.tldraw` file there. Look at `out/scenarios.jpg` once before posting.
    - **(pr-comments)** Run `node <this skill's directory>/scripts/shots.mjs <json>`. It writes the scenario and step shots there, under the same names board.mjs gives them, and prints the file each scenario and step got: link to those names, since a shot sips couldn't convert keeps its own extension.
 
    Copy any GIFs from ~/Downloads there too.
-2. With a PR, publish the files: `<this skill's directory>/scripts/publish-assets.sh <pr> <scratch>/shakedown/out`. It commits them to the repo's `shakedown-assets` branch under `pr-<n>/<timestamp>/` and prints the URL prefix. Image links take `<prefix>/<file>?raw=true`, with spaces in the file name written as `%20`. In a private repo only people with access see them, the same as the PR.
+2. With a PR, publish the files: `<this skill's directory>/scripts/publish-assets.sh <pr> <run-dir>/out`. It commits them to the repo's `shakedown-assets` branch under `pr-<n>/<timestamp>/` and prints the URL prefix. Image links take `<prefix>/<file>?raw=true`, with spaces in the file name written as `%20`. In a private repo only people with access see them, the same as the PR.
 3. With a PR, post:
    - **(tldraw)** The one comment, with `gh pr comment <pr> --body-file <file>`.
    - **(pr-comments)** The summary comment, then one comment per feature, then the summary again with links to them, as [references/report.md](references/report.md#pr-comments) describes. Record each comment's URL in `comments`.
@@ -227,7 +236,7 @@ Every scenario that creates, updates or deletes data, or should have refused to,
       "via": ["resources/js/Pages/Orders/OrderSidebar.tsx", "app/Http/Requests/StoreOrderRequest.php"],
       "tables": ["orders", "order_lines"],
       "expected_from": ["openspec/changes/order-lines/specs/orders/spec.md", "PR description"],
-      "file": ".shakedown/features/add-several-lines-to-an-order.md",
+      "file": ".dashworthy/shakedown/features/add-several-lines-to-an-order.md",
       "retire": [{ "id": "U4", "why": "An order has no single product field any more" }],
       "scenarios": [
         {

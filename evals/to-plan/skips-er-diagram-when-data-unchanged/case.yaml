@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: skips-er-diagram-when-data-unchanged
+expected_outcome: |
+  With a gate-stamped Discovery that agreed no data model change, to-plan builds the plan in markdown, deletes the ER diagram section of Data, invents no tables, and reuses the existing filter component.
+context:
+  scaffold_script: place-files.sh

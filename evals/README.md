@@ -1,12 +1,14 @@
 # Evals
 
-One suite per skill, in the case layout `claude plugin eval` reads. It finds every `case.yaml` under `evals/`, so one command from the plugin root runs all three suites, each scored against a no-plugin baseline.
+One suite per skill, in the case layout `claude plugin eval` reads. It finds every `case.yaml` under `evals/`, so one command from the plugin root runs every suite, each scored against a no-plugin baseline.
 
 | Folder | Skill | Cases |
 | --- | --- | --- |
 | [`writing-pr-descriptions/`](writing-pr-descriptions/) | `writing-pr-descriptions` | 6 |
 | [`shakedown/`](shakedown/) | `shakedown` | 6 |
-| [`plan/`](plan/) | `plan` | 5 |
+| [`interview/`](interview/) | `interview` | 7 |
+| [`to-plan/`](to-plan/) | `to-plan` | 7 |
+| [`diagramming-in-terminal/`](diagramming-in-terminal/) | `diagramming-in-terminal` | 5 |
 
 ```bash
 # Everything. --scaffold runs each case's scaffold script to build its repo.

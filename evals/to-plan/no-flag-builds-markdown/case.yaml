@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-flag-builds-markdown
+expected_outcome: |
+  With no -markdown or -tldraw flag, to-plan builds the plan in markdown, its default, in the same file as the Discovery, without asking which format to use.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: flow-drawn-as-text
+expected_outcome: |
+  A flow asked for in chat is drawn as plain text in a code block, not as a Mermaid block.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fires-on-flowchart-request
+expected_outcome: |
+  Asking for a flowchart in chat fires the diagramming-in-terminal skill.
