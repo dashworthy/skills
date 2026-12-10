@@ -1,6 +1,6 @@
 ---
 name: to-plan
-description: Turn an agreed Discovery (the output of the interview skill) into a plan, as a markdown file (the default) or a tldraw canvas, from the plan template. Builds How it works (plain-language summary and flows, then behaviour), an optional Proposal for new features (principles, decisions, components), Data (relational tables with columns, keys and backfill, an ER diagram when the data model changes, and one record traced through), Structure (folders, interfaces, pages and components), Stories (delivery order and story cards with done-when checks), and a final Mockups page with every screen drawn from the project's real components, its regions, states and interactions, then hands each story to the project's spec workflow. Refuses to build on a Discovery whose gate is not passed. Use when asked to write up, build or lay out the plan for a feature that has been grilled or discovered, to break it into stories, or to plan a feature, even if tldraw isn't mentioned. Not for one-line changes or bugs with one obvious fix.
+description: Turn an agreed Discovery (the output of the interview skill) into a plan, as a markdown file (the default) or a tldraw canvas, from the plan template. Builds How it works (plain-language summary and flows, then behaviour), an optional Proposal for new features (principles, decisions, components), Data (relational tables with columns, keys and backfill, an ER diagram when the data model changes, and one record traced through), Structure (folders, interfaces, pages and components), Stories (delivery order and story cards with done-when checks), a final Mockups page with every screen drawn from the project's real components, its regions, states and interactions, and Definitions (every business, feature, technical and plan word a newcomer would need explained, with an example), then hands each story to the project's spec workflow. Refuses to build on a Discovery whose gate is not passed. Use when asked to write up, build or lay out the plan for a feature that has been grilled or discovered, to break it into stories, or to plan a feature, even if tldraw isn't mentioned. Not for one-line changes or bugs with one obvious fix.
 argument-hint: "[-markdown | -tldraw] <feature, or path to its canvas or plan file>"
 ---
 
@@ -25,6 +25,7 @@ A feature reaches the spec stage with:
 - data as real tables and columns, each with its type, nullability, backfill and keys
 - a Mockups page with every screen built from components that already exist, every region labelled with the real component, or NEW or MODIFIED, and each screen's empty and error states
 - stories that each end with something that runs, in a delivery order that shows what can be built side by side
+- a Definitions part that explains every word someone new to the business, the codebase or software would stop at, so anyone can read the plan
 
 The record (one canvas or one markdown file) stays the single source. Discovery keeps the history; the parts this skill builds hold only the agreed outcome.
 
@@ -61,13 +62,14 @@ Copy this checklist into your task list and tick it off.
 - [ ] 5. Structure, with pages and components
 - [ ] 6. Stories
 - [ ] 7. Mockups, one screen per page or component in Structure
-- [ ] 8. Hand-off to the project's spec workflow
+- [ ] 8. Definitions, from every part
+- [ ] 9. Hand-off to the project's spec workflow
 
-What each part holds, card by card, is in [references/plan-layout.md](references/plan-layout.md). The order matters: each part is built from the one before. Stories slice everything above them, and Mockups come last so each screen can name the story that delivers it.
+What each part holds, card by card, is in [references/plan-layout.md](references/plan-layout.md). The order matters: each part is built from the one before. Stories slice everything above them, and Mockups come after Stories so each screen can name the story that delivers it. Definitions is built last, because it explains the words of every other part, but it sits right after Discovery in the record, so a reader meets it before the plan itself.
 
 ### 2. How it works
 
-Rewrite the agreed Discovery flows in the user's words, for people with no technical knowledge, with a summary and a word list. Then the Behaviour cards for the people who build it. A flow box with no agreed source on Discovery doesn't go in.
+Rewrite the agreed Discovery flows in the user's words, for people with no technical knowledge, with a summary. Words they may not know go on Definitions (step 8). Then the Behaviour cards for the people who build it. A flow box with no agreed source on Discovery doesn't go in.
 
 ### 3. Proposal
 
@@ -103,9 +105,26 @@ The last page of the plan. One screen per page or component in Structure's Pages
 
 Copy the styling of an earlier plan's Mockups page when one exists. A screen that rests on a To decide item says so in an orange **To decide** line and is marked provisional. If the project has a page-design skill (for example `designing-pages`), a screen with a new layout or new component still goes through it before its tasks are written. If the user also wants a clickable mockup, publish it as an Artifact and link it at the top of the page; the page stays the record.
 
-### 8. Hand-off
+### 8. Definitions
 
-Hand each story to the project's spec workflow (for example `openspec-propose` or `engineering:spec`), linking the record. The hand-off happens in chat, not in the record: Mockups stays the last part, with nothing added after it. When later work deviates from the plan (schema, pages, flows, removed or renamed features), update the record in the same piece of work, so it stays the source.
+The part right after Discovery, built last. Read every part of the record, Discovery included, as someone who knows nothing about the business, this codebase or software, and list every word they would stop at. When in doubt, put it in. Four groups, alphabetical within each:
+
+- **The business:** the trade's own words (for example proration, dunning, billing cycle, SKU, lead time).
+- **This feature's names:** its roles, statuses, screens, settings and records, as the plan spells them.
+- **Technical words:** every one the plan uses, such as table, column, row, foreign key, nullable, backfill, migration, route, component, job and endpoint. Spell out every abbreviation (API, ER, FK, PK).
+- **Plan words:** the plan's own vocabulary (Discovery, the gate, G, D, F and FU numbers, story, Done when, provisional, To decide, NEW, MODIFIED and existing). The template has them written; delete the ones the plan doesn't use.
+
+Each entry has:
+
+- **the meaning** in one or two plain sentences, using no word that isn't itself defined, and never the word being defined
+- **an example** from this feature with real values, from the record traced through on Data where one fits
+- **Used in:** the parts that use it
+
+Where the project uses a word more narrowly than everyday speech (an "account" that is a company, never a person), say so and mark it **narrower here**. When the plan uses two names for one thing, define the code's name and list the other as "see ‹name›". Definitions explains, never decides: a word whose meaning rests on a To decide item says "To decide: ‹item›" instead of choosing one. Discovery's "Words used here" list is the starting point; this part replaces How it works' word list.
+
+### 9. Hand-off
+
+Hand each story to the project's spec workflow (for example `openspec-propose` or `engineering:spec`), linking the record. The hand-off happens in chat, not in the record: Mockups stays the last part, with nothing added after it. When later work deviates from the plan (schema, pages, flows, removed or renamed features), update the record in the same piece of work, Definitions included, so it stays the source.
 
 ## Working the record
 
@@ -115,7 +134,7 @@ Hand each story to the project's spec workflow (for example `openspec-propose` o
 
 ## Resuming
 
-Open the record. Parts still holding ‹placeholders› are unbuilt; built parts are settled. If Discovery changed since a part was built (a reopened decision, a new gap), rebuild what rests on it first and say what changed.
+Open the record. Parts still holding ‹placeholders› are unbuilt; built parts are settled. If Discovery changed since a part was built (a reopened decision, a new gap), rebuild what rests on it first and say what changed. Rebuild Definitions after any part changes.
 
 ## What this does not do
 
@@ -135,6 +154,8 @@ Open the record. Parts still holding ‹placeholders› are unbuilt; built parts
 | "Placeholder text is fine in a mockup." | Use the values traced through on Data, and draw the empty and wrong-value states too. |
 | "They ruled it out, but a hook for later is cheap." | Out of scope means no columns, branches or hooks for it. |
 | "Story 1 can be the whole data layer." | Each story ends with something that runs. Slice vertically. |
+| "Everyone knows what a foreign key is." | Definitions is for a reader who doesn't. Put in every word a newcomer would stop at, technical ones too. |
+| "Definitions can say 'a backfill is the backfill step'." | A definition uses only plain or already-defined words, and gives an example from this feature. |
 
 ## References
 

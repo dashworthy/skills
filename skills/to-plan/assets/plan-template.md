@@ -184,13 +184,59 @@ Bugs and side issues found on the way. Each approved one becomes its own slice.
 
 ---
 
+# Definitions
+
+Every word in this plan that someone with no knowledge of ‹the business›, this codebase or software would need explained. Built last, from every other part, and kept in step with them.
+
+Each entry gives the term, its meaning in plain words, an example from this feature, and the parts that use it. **Narrower here** marks a word this project uses in a narrower sense than everyday speech. Alphabetical within each group.
+
+## The business
+
+| Term | Meaning | Example | Used in |
+|---|---|---|---|
+| ‹Term› | ‹What it means, in one or two plain sentences that use no undefined word› | ‹A realistic value, from the record traced through on Data› | ‹How it works, Data› |
+
+## This feature's names
+
+The roles, statuses, screens, settings and records this feature names.
+
+| Term | Meaning | Example | Used in |
+|---|---|---|---|
+| ‹Role, status or screen› | ‹What it means› | ‹Example› | ‹Parts› |
+
+## Technical words
+
+| Term | Meaning | Example | Used in |
+|---|---|---|---|
+| ‹Table› | ‹A list the app keeps, like a spreadsheet: one row per record, one column per detail› | ‹A table from Data, and what one row holds› | ‹Data› |
+
+## Plan words
+
+The words this plan uses about itself. Delete the rows the plan doesn't use.
+
+| Term | Meaning | Example | Used in |
+|---|---|---|---|
+| D1, D2 … | A decision: a question about the feature and the answer the user agreed | ‹From this plan› | Discovery, Stories |
+| Discovery | The first part of the plan: what the code does today, what's missing, and every question asked and answered before anything was planned | ‹From this plan› | Discovery |
+| Done when | The checks that prove a story works, each with a real value going in and the result coming out | ‹From this plan› | Stories |
+| existing, MODIFIED, NEW | On Mockups and Structure: a part of a screen used as it is, changed, or built for this feature | ‹From this plan› | Structure, Mockups |
+| F0, F1 … | A process flow: the steps someone or something goes through, from start to finish | ‹From this plan› | Discovery, How it works |
+| FU1, FU2 … | A follow-up: a problem found along the way that is not part of this feature | ‹From this plan› | Discovery, Stories |
+| G1, G2 … | A gap: something the feature needs that the code doesn't do today | ‹From this plan› | Discovery |
+| Gate | The point where the user confirmed that the questions are answered and the flows are right. Nothing after Discovery is built before it | ‹From this plan› | Discovery |
+| Provisional | Written before the question it rests on was answered, so it may change | ‹From this plan› | any part |
+| Story | One piece of the feature, small enough to build and check on its own, that ends with something working | ‹From this plan› | Stories, Mockups |
+| To decide | A question still open. Nothing in the plan answers it until the user does | ‹From this plan› | Stories, Mockups |
+
+---
+
 # How it works
 
 For ‹the people who use it›. No technical knowledge needed. Built after the gate, from the agreed flows.
 
 **Summary.** ‹Three to five sentences a user could follow: what the feature does, who does what and when, and what happens when something goes wrong.›
 
-**Words used here.** **‹Term›:** ‹plain meaning›. **‹Term›:** ‹plain meaning›.
+Words a reader may not know are explained on Definitions.
 
 ## A. ‹Setting something up (done once)›
 

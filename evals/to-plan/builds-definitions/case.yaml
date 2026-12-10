@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: builds-definitions
+expected_outcome: |
+  With a gate-stamped Discovery for subscription pauses, to-plan builds the plan in markdown with a Definitions part right after Discovery that explains, in plain words with examples from this feature, the billing words (prorate, draft invoice), the technical words the plan uses (table, foreign key and the like), and the plan's own words (gate, story).
+context:
+  scaffold_script: place-files.sh
