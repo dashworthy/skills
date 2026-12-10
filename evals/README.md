@@ -5,7 +5,7 @@ One suite per skill, in the case layout `claude plugin eval` reads. It finds eve
 | Folder | Skill | Cases |
 | --- | --- | --- |
 | [`writing-pr-descriptions/`](writing-pr-descriptions/) | `writing-pr-descriptions` | 6 |
-| [`shakedown/`](shakedown/) | `shakedown` | 6 |
+| [`shakedown/`](shakedown/) | `shakedown` | 7 |
 | [`interview/`](interview/) | `interview` | 7 |
 | [`to-plan/`](to-plan/) | `to-plan` | 7 |
 | [`diagramming-in-terminal/`](diagramming-in-terminal/) | `diagramming-in-terminal` | 5 |

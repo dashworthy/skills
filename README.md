@@ -76,14 +76,14 @@ A repo's own `.github/PULL_REQUEST_TEMPLATE/story.md` or `bug.md` takes preceden
 ## shakedown
 
 ```
-/dashworthy:shakedown [-pr-comments | -tldraw] [PR, branch, spec or feature] [app URL]
+/dashworthy:shakedown [-pr-comments | -tldraw] [-agents <n>] [PR, branch, spec or feature] [app URL]
 ```
 
 1. **Features.** Every feature in scope, from a diff (including pages reached only through shared code), a spec, or a feature area. **Stop:** you confirm the list.
 2. **Success.** Every way to prove each feature works, create, update and delete included.
 3. **Unexpected use.** Every way a user could make it misbehave, grounded in the validation, constraints and permission checks in the code.
 4. **Scenarios.** Both lists compiled into one per feature. **Stop:** you answer the open questions and approve.
-5. **Test.** Each scenario in Chrome, with a screenshot of every step and a read-only database query proving what was stored.
+5. **Test.** Each scenario in Chrome, with a screenshot of every step and a read-only database query proving what was stored. Fanned out to up to `-agents <n>` agents at a time (default 3), each in its own tab; see below.
 6. **Base.** Each failure repeated on the base branch: regression, already broken, or a defect in new behavior.
 7. **Prove.** A failing browser test for each confirmed bug, left uncommitted.
 8. **Report.** Where the option says.
@@ -98,6 +98,10 @@ A repo's own `.github/PULL_REQUEST_TEMPLATE/story.md` or `bug.md` takes preceden
 | Also leaves | | A `.tldraw` doc with Features, Success, Unexpected use, Scenarios and Walkthroughs pages |
 
 Pass neither and it asks, recommending `-pr-comments` when there's a PR. Screenshots are committed to a `shakedown-assets` branch in the same repo, so a private repo's images stay private.
+
+### Fanning out
+
+Each feature's scenarios form a lane, joined with any feature whose setup reuses its records, and each lane goes to its own agent in its own Chrome tab, up to `-agents` at a time. The session you started coordinates: it is the only one that talks to you, writes `shakedown.json` or draws the board, and it merges each agent's results from `lanes/<lane>.json`. Scenarios that can't share the app (totals, global settings, signing in as someone else) are marked serial and run on their own after the lanes. Before fanning out it checks two agents can each drive their own tab; if not, or with `-agents 1`, everything runs in one session as before. Stop 2 shows the lanes and the wall-time estimate.
 
 Approved scenarios are saved in your repo, one markdown file per feature, under `.dashworthy/shakedown/features/`, with every decision about how the feature should behave. The next run starts from them. Commit them with the change. Each run's working files (shakedown.json, screenshots for the PR, the board) go in `.dashworthy/shakedown/<date>-<slug>/`. Every record a run creates carries `(shakedown <run> <scenario id>)`, so you can find and clean up its test data.
 
