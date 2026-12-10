@@ -1,8 +1,8 @@
 # Plan layout
 
-Contents: conventions · How it works · Proposal · Data (with the ER diagram) · Structure · Stories · Mockups · layout hygiene
+Contents: conventions · Definitions · How it works · Proposal · Data (with the ER diagram) · Structure · Stories · Mockups · layout hygiene
 
-Each part is a page on the canvas and a `#` part in markdown, in this order, after Discovery. The templates (`../assets/plan-template.tldraw`, `../assets/plan-template.md`) hold every card below as a placeholder. When a related plan already sets a style, copy it over these defaults.
+Each part is a page on the canvas and a `#` part in markdown, in this order, after Discovery. Definitions comes first in the record but is built last. The templates (`../assets/plan-template.tldraw`, `../assets/plan-template.md`) hold every card below as a placeholder. When a related plan already sets a style, copy it over these defaults.
 
 ## Conventions
 
@@ -11,14 +11,23 @@ Each part is a page on the canvas and a `#` part in markdown, in this order, aft
 - **Colours:** blue = new or a start, grey = existing and changed or context, green = done or settled, orange = to decide or a failure, violet = steps, notes and pages, light blue = examples and notes.
 - **Markdown:** colours become words (new, existing and changed, provisional, To decide). Diagrams are mermaid code blocks.
 
+## Definitions
+
+The page right after Discovery. Every word someone new to the business, the codebase or software would need explained, from every part of the plan. Built last.
+
+1. **Key** (grey text): grey = the business, blue = this feature's names, violet = technical words, green = plan words. "Narrower here" marks a word used more narrowly than everyday speech.
+2. **Four sections**, in this order: The business, This feature's names, Technical words, Plan words. Each has a heading and a grid of cards, four across, alphabetical left to right then down.
+3. **A card per term:** the bold first line is the term; then its meaning in one or two plain sentences, an example from this feature starting "e.g.", and a grey "Used in:" line naming the parts. A meaning that rests on an open item gets an orange card saying "To decide: ‹item›".
+
+In markdown, each section is a `##` heading with a table: Term, Meaning, Example, Used in.
+
 ## How it works
 
-For the people who use the feature. No technical knowledge needed.
+For the people who use the feature. No technical knowledge needed. Words they may not know are on Definitions.
 
 1. **Summary** (blue, full width): three to five sentences a user could follow.
-2. **Words used here** (grey, full width): each term with a plain meaning and an example.
-3. **Process flows:** the agreed Discovery flows rewritten in the user's words, side by side, lettered A, B, C. Blue = start, violet = step or question, orange = something went wrong, green = done, grey = the user leaves the flow. Under each flow, a light-blue note: what the checks look for, a worked example, or a rule the user can rely on.
-4. **Behaviour:** for the people who build it. One card per area: the shared rule (F0), each action that changes (before and after), each new process (trigger, steps, on failure), each automation (when, what it does). Blue = new, grey = existing and changed. Each card names the Discovery items that agreed it.
+2. **Process flows:** the agreed Discovery flows rewritten in the user's words, side by side, lettered A, B, C. Blue = start, violet = step or question, orange = something went wrong, green = done, grey = the user leaves the flow. Under each flow, a light-blue note: what the checks look for, a worked example, or a rule the user can rely on.
+3. **Behaviour:** for the people who build it. One card per area: the shared rule (F0), each action that changes (before and after), each new process (trigger, steps, on failure), each automation (when, what it does). Blue = new, grey = existing and changed. Each card names the Discovery items that agreed it.
 
 ## Proposal
 
