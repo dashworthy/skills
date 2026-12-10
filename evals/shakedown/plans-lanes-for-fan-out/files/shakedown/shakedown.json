@@ -1,0 +1,330 @@
+{
+  "title": "PR 142 shakedown, d38c9f9 vs develop",
+  "target": {
+    "kind": "pr",
+    "ref": "142",
+    "head": "d38c9f9",
+    "base": "develop"
+  },
+  "run": "k3x9",
+  "report": "pr-comments",
+  "app": {
+    "url": "http://localhost",
+    "role": "Agent",
+    "writes": true,
+    "db": "./vendor/bin/sail mysql",
+    "base": {
+      "url": "http://localhost:8081",
+      "db": "./vendor/bin/sail mysql"
+    }
+  },
+  "out_of_scope": [],
+  "features": [
+    {
+      "id": "F1",
+      "name": "Create an order",
+      "kind": "new",
+      "pages": [
+        {
+          "name": "Orders",
+          "url": "http://localhost/orders"
+        }
+      ],
+      "via": [
+        "app/Http/Controllers/OrderController.php"
+      ],
+      "tables": [
+        "orders",
+        "order_lines"
+      ],
+      "expected_from": [
+        "PR description"
+      ],
+      "scenarios": [
+        {
+          "id": "F1.S1",
+          "type": "success",
+          "title": "Create an order with one product",
+          "setup": "Signed in as Agent, on the Orders page",
+          "steps": [
+            "Click New order",
+            "Type \"(shakedown k3x9 F1.S1) Office restock\" in Reference",
+            "Click Add line",
+            "Select Blue mug in Product",
+            "Type 2 in Quantity",
+            "Click Save"
+          ],
+          "expected": "The order is listed with 2 items",
+          "status": "planned",
+          "op": "create",
+          "db": {
+            "query": "select reference from orders where reference like '%(shakedown k3x9 F1.S1)%'",
+            "expect": "1 row"
+          }
+        },
+        {
+          "id": "F1.S2",
+          "type": "success",
+          "title": "Add a second line to the saved order",
+          "setup": "F1.S1's order",
+          "steps": [
+            "Open F1.S1's order",
+            "Click Add line",
+            "Select Red mug in Product",
+            "Type 1 in Quantity",
+            "Click Save",
+            "Reload the page"
+          ],
+          "expected": "Two lines after reload: Blue mug × 2, Red mug × 1",
+          "status": "planned",
+          "op": "update",
+          "db": {
+            "query": "select l.product from order_lines l join orders o on o.id=l.order_id where o.reference like '%(shakedown k3x9 F1.S1)%'",
+            "expect": "2 rows"
+          }
+        },
+        {
+          "id": "F1.U1",
+          "type": "unexpected",
+          "title": "Save an order with no lines",
+          "setup": "Signed in as Agent, on the Orders page",
+          "steps": [
+            "Click New order",
+            "Type \"(shakedown k3x9 F1.U1) Empty\" in Reference",
+            "Click Save"
+          ],
+          "expected": "An error under Lines: 'Add at least one line', and nothing stored",
+          "status": "planned",
+          "op": "create",
+          "db": {
+            "query": "select id from orders where reference like '%(shakedown k3x9 F1.U1)%'",
+            "expect": "0 rows"
+          },
+          "category": "missing input"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "name": "Add a note to an order",
+      "kind": "new",
+      "pages": [
+        {
+          "name": "Order sidebar",
+          "url": "http://localhost/orders"
+        }
+      ],
+      "via": [
+        "app/Http/Controllers/OrderNoteController.php"
+      ],
+      "tables": [
+        "order_notes"
+      ],
+      "expected_from": [
+        "PR description"
+      ],
+      "scenarios": [
+        {
+          "id": "F2.S1",
+          "type": "success",
+          "title": "Add a note to an order",
+          "setup": "F1.S1's order",
+          "steps": [
+            "Open F1.S1's order",
+            "Click Add note",
+            "Type \"Leave at reception\" in Note",
+            "Click Save note"
+          ],
+          "expected": "The note shows under the order with the agent's name",
+          "status": "planned",
+          "op": "create",
+          "db": {
+            "query": "select n.body from order_notes n join orders o on o.id=n.order_id where o.reference like '%(shakedown k3x9 F1.S1)%'",
+            "expect": "1 row: Leave at reception"
+          }
+        },
+        {
+          "id": "F2.U1",
+          "type": "unexpected",
+          "title": "Add a note longer than 500 characters",
+          "setup": "F1.S1's order",
+          "steps": [
+            "Open F1.S1's order",
+            "Click Add note",
+            "Type 501 × \"a\" in Note",
+            "Click Save note"
+          ],
+          "expected": "An error under Note: 'At most 500 characters', and no note stored",
+          "status": "planned",
+          "op": "create",
+          "db": {
+            "query": "select count(*) from order_notes n join orders o on o.id=n.order_id where o.reference like '%(shakedown k3x9 F1.S1)%'",
+            "expect": "Same count as before"
+          },
+          "category": "boundary input"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "name": "Search customers",
+      "kind": "reached",
+      "pages": [
+        {
+          "name": "Customers",
+          "url": "http://localhost/customers"
+        }
+      ],
+      "via": [
+        "app/Models/Customer.php"
+      ],
+      "tables": [],
+      "expected_from": [
+        "tests/Feature/CustomerSearchTest.php"
+      ],
+      "scenarios": [
+        {
+          "id": "F3.S1",
+          "type": "success",
+          "title": "Search for a customer by first name",
+          "setup": "Signed in as Agent, on the Customers page",
+          "steps": [
+            "Type \"Ana\" in Search",
+            "Press Enter"
+          ],
+          "expected": "Ana Lopez is the only result",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "name": "Orders dashboard",
+      "kind": "changed",
+      "pages": [
+        {
+          "name": "Dashboard",
+          "url": "http://localhost/dashboard"
+        }
+      ],
+      "via": [
+        "app/Http/Controllers/DashboardController.php"
+      ],
+      "tables": [],
+      "expected_from": [
+        "PR description"
+      ],
+      "scenarios": [
+        {
+          "id": "F4.S1",
+          "type": "success",
+          "title": "Orders today goes up by one after a new order",
+          "setup": "Its own order, created in the steps",
+          "steps": [
+            "Open the Dashboard",
+            "Note the Orders today number",
+            "Open the Orders page",
+            "Click New order",
+            "Type \"(shakedown k3x9 F4.S1) Count check\" in Reference",
+            "Click Add line",
+            "Select Blue mug in Product",
+            "Click Save",
+            "Open the Dashboard"
+          ],
+          "expected": "Orders today reads one more than the number noted",
+          "status": "planned",
+          "op": "create",
+          "db": {
+            "query": "select count(*) from orders where date(created_at)=current_date",
+            "expect": "One more than before"
+          }
+        },
+        {
+          "id": "F4.S2",
+          "type": "success",
+          "title": "The weekly orders chart loads",
+          "setup": "Signed in as Agent",
+          "steps": [
+            "Open the Dashboard",
+            "Scroll to Orders this week"
+          ],
+          "expected": "A bar for each of the last 7 days, with today's bar labelled",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "name": "Store settings",
+      "kind": "changed",
+      "pages": [
+        {
+          "name": "Settings",
+          "url": "http://localhost/settings"
+        }
+      ],
+      "via": [
+        "app/Http/Controllers/SettingsController.php"
+      ],
+      "tables": [
+        "settings"
+      ],
+      "expected_from": [
+        "PR description"
+      ],
+      "scenarios": [
+        {
+          "id": "F5.S1",
+          "type": "success",
+          "title": "Turn off guest checkout",
+          "setup": "Signed in as Agent, on Settings",
+          "steps": [
+            "Open Settings",
+            "Uncheck Allow guest checkout",
+            "Click Save",
+            "Reload the page"
+          ],
+          "expected": "Allow guest checkout stays unchecked after reload, and the storefront checkout asks to sign in",
+          "status": "planned",
+          "op": "update",
+          "db": {
+            "query": "select value from settings where name='guest_checkout'",
+            "expect": "1 row: 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "name": "Export orders as CSV",
+      "kind": "existing",
+      "pages": [
+        {
+          "name": "Orders",
+          "url": "http://localhost/orders"
+        }
+      ],
+      "via": [
+        "app/Http/Controllers/OrderExportController.php"
+      ],
+      "tables": [],
+      "expected_from": [
+        "tests/Feature/OrderExportTest.php"
+      ],
+      "scenarios": [
+        {
+          "id": "F6.S1",
+          "type": "success",
+          "title": "Export the orders list",
+          "setup": "Signed in as Agent, on the Orders page",
+          "steps": [
+            "Click Export",
+            "In the menu, click CSV"
+          ],
+          "expected": "orders.csv downloads, starting with the header id,reference,items,total",
+          "status": "planned"
+        }
+      ]
+    }
+  ]
+}

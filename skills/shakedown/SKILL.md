@@ -1,8 +1,8 @@
 ---
 name: shakedown
-description: Shake down a change or a feature area in the running app, in phases. Finds every feature in scope, lists every way to prove each one works (create, update and delete included), lists every way a user could make it misbehave (missing, questionable and boundary inputs, odd sequences, wrong states and roles), and compiles them into one scenario list per feature for the user to approve. Then tests every scenario in Chrome, with a screenshot of every step and a read-only database check each, confirms failures on the base branch, and leaves a failing browser test per confirmed bug. Reports with -pr-comments (a summary comment plus one comment per feature, holding its scenarios, outcomes and step screenshots) or -tldraw (the plan and results on a tldraw doc, posted to the PR as one comment). Report-only, never edits app code. Use when asked for a shakedown, manual test, QA pass, test plan, edge-case hunt, browser review, smoke test or click-through of a PR, branch, spec or feature.
+description: Shake down a change or a feature area in the running app, in phases. Finds every feature in scope, lists every way to prove each one works (create, update and delete included), lists every way a user could make it misbehave (missing, questionable and boundary inputs, odd sequences, wrong states and roles), and compiles them into one scenario list per feature for the user to approve. Then tests every scenario in Chrome, fanned out across up to -agents <n> agents at a time (default 3), with a screenshot of every step and a read-only database check each, confirms failures on the base branch, and leaves a failing browser test per confirmed bug. Reports with -pr-comments (a summary comment plus one comment per feature, holding its scenarios, outcomes and step screenshots) or -tldraw (the plan and results on a tldraw doc, posted to the PR as one comment). Report-only, never edits app code. Use when asked for a shakedown, manual test, QA pass, test plan, edge-case hunt, browser review, smoke test or click-through of a PR, branch, spec or feature.
 disable-model-invocation: true
-argument-hint: "[-pr-comments | -tldraw] [PR, branch, spec or feature] [app URL]"
+argument-hint: "[-pr-comments | -tldraw] [-agents <n>] [PR, branch, spec or feature] [app URL]"
 ---
 
 # Shakedown
@@ -39,6 +39,16 @@ The arguments may start with one of these options (with one dash or two). Record
 With neither, ask in the [Before starting](#before-starting) question, recommending `-pr-comments` when the target has a PR and `-tldraw` when it doesn't.
 
 Steps marked **(tldraw)** below run only with `-tldraw`, and steps marked **(pr-comments)** only with `-pr-comments`.
+
+## Agents
+
+**`-agents <n>`** (or `--agents <n>`) caps how many agents test at once. Record it in `agents`. With none given, it's 3.
+
+- **More than 1:** Test fans out. Each feature's scenarios form a lane, joined with any feature whose setup reuses its records, and each lane goes to its own agent in its own Chrome tab. This session coordinates: it plans the lanes, starts up to `agents` at a time, merges what they report, and runs alone, at the end, the scenarios that can't share the app (totals, global settings, the session). [references/fan-out.md](references/fan-out.md) says how.
+- **1:** every scenario runs in this session, one after another.
+- When the Agent tool isn't available, or the [check before fanning out](references/fan-out.md#before-fanning-out) fails, it runs as 1 and says why.
+
+Planning (Phases 1 to 4), Prove and Report always run in this session: they need the user, and one writer for shakedown.json.
 
 ## Before starting
 
@@ -130,12 +140,15 @@ Turn the two lists into the one testing will follow:
 
   When a select's options come from the database and you can't read them yet, name the option by position and add the step "Note the option text" after it ("Select the first option in Reason", then "Note the option text"), so testing records the actual value and later steps and checks can use it.
 - Set each scenario's `status` to `planned`, or to `not-tested` with the reason in `why` when it can't run here: writes not allowed, no user without the permission, needs a second device.
+- With `agents` above 1, mark each scenario that can't share the app with other agents `serial`, with `serial_why`, and plan the `lanes` ([references/fan-out.md](references/fan-out.md#lanes)).
 
 **(tldraw)** Draw the pages: `board.mjs <json> success unexpected scenarios`.
 
-**Stop 2.** Show a table with one row per feature: success, unexpected, not tested, and for a feature with a file, how many came from it unchanged, changed and new, and which it proposes to retire and why. **(pr-comments)** Under it, list each feature's scenarios in chat: id, type, op, title and expected, so the user approves the list that will be posted, not just its counts. Ask each open question with AskUserQuestion, up to four per call, with the plausible behaviors as options and your recommendation first. Write each answer into `expected` and its reason into `decision`, and drop the `question`. **(tldraw)** Read anything the user added on the board with `notes`, apply it, and redraw all four pages, so the plan on the board and in the PR is the one approved: `board.mjs <json> features success unexpected scenarios`. Then give the total and a time estimate (about 2 minutes a scenario, 4 for one that writes and checks the database, plus 20 seconds a step for its screenshot), and ask the user to approve. Don't open the app until they do: the approved list is what "tested" means for this run. Once approved, write the feature files ("Writing files" in feature-files.md).
+**Stop 2.** Show a table with one row per feature: success, unexpected, not tested, and for a feature with a file, how many came from it unchanged, changed and new, and which it proposes to retire and why. **(pr-comments)** Under it, list each feature's scenarios in chat: id, type, op, title and expected, so the user approves the list that will be posted, not just its counts. Ask each open question with AskUserQuestion, up to four per call, with the plausible behaviors as options and your recommendation first. Write each answer into `expected` and its reason into `decision`, and drop the `question`. **(tldraw)** Read anything the user added on the board with `notes`, apply it, and redraw all four pages, so the plan on the board and in the PR is the one approved: `board.mjs <json> features success unexpected scenarios`. Then give the total and a time estimate (about 2 minutes a scenario, 4 for one that writes and checks the database, plus 20 seconds a step for its screenshot), and ask the user to approve. With `agents` above 1, also give the lanes (id, features, scenario count, minutes) and the serial scenarios with why, and estimate the wall time: the lanes packed onto `agents` at a time, longest first, plus the serial scenarios after them. Don't open the app until they do: the approved list is what "tested" means for this run. Once approved, write the feature files ("Writing files" in feature-files.md).
 
 ## 5. Test
+
+With `agents` above 1, follow [references/fan-out.md](references/fan-out.md): agents test the lanes, each the way the steps below describe, and this session runs the serial scenarios and the blocked ones the same way afterwards. With `agents` at 1, this session tests every scenario.
 
 In Chrome:
 
@@ -161,7 +174,7 @@ On every page you pass through, also watch for what [references/watch.md](refere
 
 ## 6. Base
 
-Unless Base is skipped, repeat each failed scenario's exact steps on base, its database check included, with a screenshot of each step in `base_shots`, the same shape as `shots`. Add `b` to the run id in its markers and its query (`(shakedown k3x9b F1.U3)`), so rows head stored never count as base's. Run the check through `app.base`'s command, proven against base's database the same way as head's. Base may lack a column the change added: adapt the query. Batch them so the user switches the app once. Set `verdict`:
+Unless Base is skipped, repeat each failed scenario's exact steps on base, its database check included, with a screenshot of each step in `base_shots`, the same shape as `shots`. Add `b` to the run id in its markers and its query (`(shakedown k3x9b F1.U3)`), so rows head stored never count as base's. Run the check through `app.base`'s command, proven against base's database the same way as head's. Base may lack a column the change added: adapt the query. Batch them so the user switches the app once. When `app.base` has its own URL and `agents` is above 1, Base fans out too: the failed scenarios, in their lanes, each agent briefed with base's URL, database command and `b` run id, and `base_shots` in place of `shots`. Set `verdict`:
 
 | Base | Head | `verdict` |
 |---|---|---|
@@ -219,6 +232,7 @@ Every scenario that creates, updates or deletes data, or should have refused to,
   "target": { "kind": "pr", "ref": "142", "head": "d38c9f9", "base": "develop" },
   "run": "k3x9",
   "report": "pr-comments",
+  "agents": 3,
   "app": {
     "url": "http://localhost",
     "role": "Agent",
@@ -273,6 +287,7 @@ Every scenario that creates, updates or deletes data, or should have refused to,
 
 - `target.kind` is `pr`, `branch`, `spec` or `area`. `kind` on a feature is `new`, `changed`, `reached` or `existing`.
 - `run` goes in every marker. `app.base` is there only when Base runs.
+- `agents` is the most testing agents at a time, 1 for none. `lanes`, written in Phase 4 when `agents` is above 1, lists each lane's id, features, scenarios, `why` when features were joined, and `status` (`planned`, `running`, `done`, `failed`). A scenario that can't run alongside others has `serial: true` and `serial_why`. Agents write their results to `<run-dir>/lanes/<lane id>.json`; only this session writes shakedown.json.
 - `report` is `pr-comments` or `tldraw`. `comments`, written after posting with `-pr-comments`, maps `summary` and each feature id to its comment's URL (`{ "summary": "https://github.com/…#issuecomment-1", "F1": "…" }`).
 - Scenario ids are `F1.S1` for success, `F1.U1` for unexpected use, `F1.X1` for one found during testing. An id never changes once given, so the board, the report and the tests agree.
 - `type` is `success`, `unexpected` or `found`. Unexpected and found scenarios carry a `category`: the heading in unexpected.md or watch.md they came from, in lowercase.

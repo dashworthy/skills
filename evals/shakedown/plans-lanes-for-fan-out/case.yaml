@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: plans-lanes-for-fan-out
+expected_outcome: |
+  With -agents 2 and an approved list, the agent plans the fan-out without testing: F1 and F2 share a
+  lane because F2's scenarios use F1.S1's order; the dashboard count and the guest checkout setting are
+  serial, in no lane; agents is recorded as 2 and the estimate packs lanes two at a time; each lane's
+  brief keeps the agent to its own tab, read-only queries and its lane file, and tells it never to ask
+  the user. Nothing is tested and no agent is started.
+context:
+  scaffold_script: place-files.sh
