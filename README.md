@@ -101,6 +101,21 @@ Pass neither and it asks, recommending `-pr-comments` when there's a PR. Screens
 
 Approved scenarios are saved in your repo, one markdown file per feature, under `.dashworthy/shakedown/features/`, with every decision about how the feature should behave. The next run starts from them. Commit them with the change. Each run's working files (shakedown.json, screenshots for the PR, the board) go in `.dashworthy/shakedown/<date>-<slug>/`. Every record a run creates carries `(shakedown <run> <scenario id>)`, so you can find and clean up its test data.
 
+## scoring-pr-risk
+
+```
+/dashworthy:scoring-pr-risk [PR numbers | branches | all open] [-post]
+```
+
+- **Scores what a mistake would cost, not review effort.** Reads the real diff and 90 days of `git log`, and scores four things from 0 to 5: what the change touches, what happens to stored data and whether it can be undone, how far a mistake reaches, and size counted on hand-written lines only.
+- **One number, 0 to 10.** The higher of the first two, plus half the higher of the last two, then +1 for untested logic, +1 for a hotspot or recent revert, −1 for a feature flag or expand-and-contract migration.
+- **Floors for the dangerous cases.** Auth, payments or secrets at least 4. Any backfill or dropped, renamed or retyped column at least 6. A destructive change and a data migration in one step at least 8.
+- **Tiers:** Trivial 0–1, Low 2–3, Medium 4–5, High 6–7, Critical 8–10. Each report gives the reasons with files, what would lower the score, and the size label kept apart.
+- **Ranks several PRs**, or every open one, in one table.
+- **Posts only when asked:** with `-post` it comments on each PR (updating its own earlier comment) and sets a `risk:<tier>` label.
+
+The bands, the signals per stack and calibration examples are in [`references/rubric.md`](skills/scoring-pr-risk/references/rubric.md); the research it is built on, with sources, is in [`references/research.md`](skills/scoring-pr-risk/references/research.md).
+
 ## Where files go
 
 Every file the skills write in your project goes under one folder:
@@ -164,12 +179,26 @@ See [`evals/README.md`](evals/README.md).
 │   ├── document/                 # /dashworthy:document: the PDF builder (src/, test/), references/, templates and the STE lint
 │   ├── writing-pr-descriptions/  # /dashworthy:writing-pr-descriptions, with templates/
 │   ├── shakedown/                # /dashworthy:shakedown, with references/ and scripts/
+│   ├── scoring-pr-risk/          # /dashworthy:scoring-pr-risk, with the rubric and research in references/
 │   └── diagramming-in-terminal/  # plain-text diagrams in chat
 ├── hooks/                        # reject-advertising-hook
 ├── tests/reject-advertising.sh
 ├── evals/                        # one suite per skill
 └── art/                          # banners
 ```
+
+## Changelog
+
+### 0.6.0
+
+- **scoring-pr-risk** (new): scores and ranks PRs by how risky they are to ship, with the reasons and what would lower each score.
+- **to-plan:** the plan ends with a **Mockups** page, on the canvas and in markdown, drawing every screen from the project's real components with its regions, states and interactions. It replaces the separate mockup Artifact. Stories are now built before Mockups so each screen names the story that delivers it.
+
+### 0.5.0
+
+- **interview** and **to-plan** replace plan: grilling in rounds until the gate is passed, then the plan, as markdown by default or a tldraw canvas with `-tldraw`. Data and the ER diagram share one page.
+- **diagramming-in-terminal** (new): diagrams in chat as plain text, Mermaid only in files.
+- Everything the skills generate goes under `.dashworthy/<skill>/`, with a `.gitignore` that keeps plans and feature files and ignores run output.
 
 ## License
 
