@@ -193,6 +193,11 @@ See [`evals/README.md`](evals/README.md).
 
 ## Changelog
 
+### 0.7.0
+
+- **shakedown:** `-agents <n>` (default 3) tests scenarios with several agents at once, one lane per feature, each in its own Chrome tab. Scenarios that read shared totals, change app-wide settings or switch users run alone afterwards. `-agents 1` runs everything in one session, as before.
+- **to-plan:** a **Definitions** part, right after Discovery, explains every business, feature, technical and plan word someone new to the subject would need, each with an example from the feature. It replaces How it works' word list.
+
 ### 0.6.0
 
 - **scoring-pr-risk** (new): scores and ranks PRs by how risky they are to ship, with the reasons and what would lower each score.

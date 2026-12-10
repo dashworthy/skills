@@ -1,6 +1,6 @@
 {
   "name": "dashworthy",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Dashworthy's toolkit: PR descriptions from story and bug templates, feature interviews and plans on a tldraw canvas or in markdown, designed PDFs and feature docs, and shakedowns of a change in the running app.",
   "author": {
     "name": "Andrew Leach"
