@@ -200,6 +200,8 @@ See [`evals/README.md`](evals/README.md).
 │   ├── writing-pr-descriptions/  # /dashworthy:writing-pr-descriptions, with templates/
 │   ├── shakedown/                # /dashworthy:shakedown, with references/ and scripts/
 │   ├── scoring-pr-risk/          # /dashworthy:scoring-pr-risk, with the rubric and research in references/
+│   ├── component-root-audit/     # /dashworthy:component-root-audit
+│   ├── root-component-check/     # fires on its own when a component is added or changed
 │   └── diagramming-in-terminal/  # plain-text diagrams in chat
 ├── hooks/                        # reject-advertising-hook
 ├── tests/reject-advertising.sh
