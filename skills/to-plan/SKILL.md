@@ -48,22 +48,24 @@ The templates are in this skill's `assets/`: `plan-template.tldraw` and `plan-te
 
 ## Requirements
 
-- **For a canvas:** tldraw Desktop and the `tldraw-offline` skill. Load it before the first canvas call. Hand long edits (a whole part, the story cards) to the `tldraw-offline` subagent with short instructions.
+- **For a canvas:** tldraw Desktop and the `tldraw-offline` skill. Load it before the first canvas call. Read [references/canvas-pages.md](references/canvas-pages.md) before the first page: it is how every page is built and checked. A long page can go to the `tldraw-offline` subagent, one page per call, with the brief there.
 - **For markdown:** nothing extra. Mermaid diagrams are fine in the file.
 
 ## Workflow
 
-Copy this checklist into your task list and tick it off.
+Copy this checklist into your task list, one task per line, and tick each off as it finishes. Steps 2 to 8 are one part each: one page on a canvas, one `#` part in markdown.
 
 - [ ] 1. Gate read; format set (markdown unless `-tldraw`)
-- [ ] 2. How it works
-- [ ] 3. Proposal (new features only)
-- [ ] 4. Data, with its ER diagram when the data model changes
-- [ ] 5. Structure, with pages and components
-- [ ] 6. Stories
-- [ ] 7. Mockups, one screen per page or component in Structure
-- [ ] 8. Definitions, from every part
+- [ ] 2. How it works page
+- [ ] 3. Proposal page (new features only; otherwise deleted)
+- [ ] 4. Data page, with its ER diagram when the data model changes
+- [ ] 5. Structure page, with pages and components
+- [ ] 6. Stories page
+- [ ] 7. Mockups page, one screen per page or component in Structure
+- [ ] 8. Definitions page, from every part
 - [ ] 9. Hand-off to the project's spec workflow
+
+**One page per step, in order.** A step is done only when its page is filled, checked, saved and reported, and only then does the next one start. Never fill two pages in one edit, one snippet or one subagent call, and never leave a page for later to come back to. On a canvas, each page follows [the page step](references/canvas-pages.md#the-page-step): fill the template's cards in place, run `scripts/page-check.js` until the page is `ok` (no ‹placeholders›, nothing off the house style, no lints), look at a screenshot, save, then report one line. In markdown, a part is done when none of its ‹placeholders› are left and it is saved.
 
 What each part holds, card by card, is in [references/plan-layout.md](references/plan-layout.md). The order matters: each part is built from the one before. Stories slice everything above them, and Mockups come after Stories so each screen can name the story that delivers it. Definitions is built last, because it explains the words of every other part, but it sits right after Discovery in the record, so a reader meets it before the plan itself.
 
@@ -128,13 +130,13 @@ Hand each story to the project's spec workflow (for example `openspec-propose` o
 
 ## Working the record
 
-- **Canvas:** draw diagrams with tldraw-offline's mermaid recipe, never node by node. End every edit by running the lints, fixing every new one and saving. Screenshot after layout changes. Say "lints are clean and the canvas is saved" only when both are true.
+- **Canvas:** keep the template's house style ([canvas-pages.md](references/canvas-pages.md#house-style)): fill and duplicate template cards rather than creating shapes, which take tldraw's handwritten defaults. Draw diagrams with tldraw-offline's mermaid recipe followed by `scripts/house-style.js`, never node by node. Say "the page check is ok and the canvas is saved" only when both are true.
 - **Markdown:** keep the template's headings and order. One `#` part per canvas page.
 - **Write as you go.** Save after each part, not at the end. A session can end at any turn.
 
 ## Resuming
 
-Open the record. Parts still holding ‹placeholders› are unbuilt; built parts are settled. If Discovery changed since a part was built (a reopened decision, a new gap), rebuild what rests on it first and say what changed. Rebuild Definitions after any part changes.
+Open the record. Parts still holding ‹placeholders› are unbuilt; built parts are settled. On a canvas, run `scripts/page-check.js`: it lists the placeholders left on each page, so the first page that isn't `ok` is where to pick up. If Discovery changed since a part was built (a reopened decision, a new gap), rebuild what rests on it first and say what changed. Rebuild Definitions after any part changes.
 
 ## What this does not do
 
@@ -154,10 +156,17 @@ Open the record. Parts still holding ‹placeholders› are unbuilt; built parts
 | "Placeholder text is fine in a mockup." | Use the values traced through on Data, and draw the empty and wrong-value states too. |
 | "They ruled it out, but a hook for later is cheap." | Out of scope means no columns, branches or hooks for it. |
 | "Story 1 can be the whole data layer." | Each story ends with something that runs. Slice vertically. |
+| "I'll fill the remaining pages in one pass." | One page per step: filled, checked, saved and reported before the next. Batched pages are where steps get skipped. |
+| "A quick `createShape` is fine for this card." | It comes out handwritten, black and unfilled. Duplicate a template card, or set every house-style property. |
+| "The mermaid diagram is drawn, so the flow's done." | Mermaid draws in tldraw's defaults. Run `scripts/house-style.js` on it, then the page check. |
+| "The subagent said the page is clean." | Run the page check yourself before ticking the step. |
 | "Everyone knows what a foreign key is." | Definitions is for a reader who doesn't. Put in every word a newcomer would stop at, technical ones too. |
 | "Definitions can say 'a backfill is the backfill step'." | A definition uses only plain or already-defined words, and gives an example from this feature. |
 
 ## References
 
 - [references/plan-layout.md](references/plan-layout.md): every part after Discovery, card by card, for canvas and markdown.
+- [references/canvas-pages.md](references/canvas-pages.md): the page step, the house style, diagrams, subagent briefs and the page check.
+- `scripts/page-check.js`: checks each canvas page for placeholders, off-style shapes and lints.
+- `scripts/house-style.js`: puts a mermaid-drawn diagram into the house style.
 - `assets/plan-template.tldraw`, `assets/plan-template.md`: the templates.
