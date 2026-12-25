@@ -211,6 +211,11 @@ See [`evals/README.md`](evals/README.md).
 
 ## Changelog
 
+### 0.8.0
+
+- **component-root-audit** (new): sorts every component in a UI library into a root or a use case, in any framework and on any base library, checks which roots the base library already ships, designs the missing roots, and publishes the findings for review.
+- **root-component-check** (new): as a component is written or changed, decides whether to build on a root, change one, make a new one, or keep it a one-off, and says why.
+
 ### 0.7.0
 
 - **shakedown:** `-agents <n>` (default 3) tests scenarios with several agents at once, one lane per feature, each in its own Chrome tab. Scenarios that read shared totals, change app-wide settings or switch users run alone afterwards. `-agents 1` runs everything in one session, as before.
