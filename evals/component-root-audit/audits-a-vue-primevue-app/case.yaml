@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audits-a-vue-primevue-app
+expected_outcome: |
+  On a Vue app built on PrimeVue, with local wrappers in src/components/ui, the audit finds the stack itself, sorts every component, and names the bypass, the component PrimeVue already ships, and the missing root.
+context:
+  scaffold_script: place-files.sh

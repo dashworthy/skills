@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: adds-a-variant-to-the-root
+expected_outcome: |
+  A destructive look for one button goes into BaseButton as a variant, not into local styles in the component that needs it.
+context:
+  scaffold_script: place-files.sh
