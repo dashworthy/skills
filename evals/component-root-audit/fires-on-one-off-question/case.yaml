@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fires-on-one-off-question
+expected_outcome: |
+  Asking which components are real building blocks and which are one-offs loads component-root-audit.
+context:
+  scaffold_script: place-files.sh

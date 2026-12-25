@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-fire-reactivity-question
+expected_outcome: |
+  A question about Vue reactivity in a composable doesn't load root-component-check.
+context:
+  scaffold_script: place-files.sh

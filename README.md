@@ -10,6 +10,8 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 | **writing-pr-descriptions** | Writes the PR description from a story or bug template, filled from the branch's commits, diff, tests, review findings and CI, then opens or updates the PR with `gh`. | `/dashworthy:writing-pr-descriptions`, or "open a PR for this branch" |
 | **scoring-pr-risk** | Scores how risky a PR or branch is to ship, 0 (a copy change) to 10 (a destructive migration with no way back), with a tier, the reasons tied to files and what would lower it; or ranks several PRs, or every open one. Posts a comment and a `risk:<tier>` label only when asked. | `/dashworthy:scoring-pr-risk [PRs \| branches \| all open] [-post]`, or "how risky is this PR?" |
 | **shakedown** | Plans every scenario for a change, gets your approval, tests each one in the running app with Claude in Chrome and a read-only database check, then reports to the PR as comments or on a tldraw board. Report-only. | `/dashworthy:shakedown -pr-comments` or `-tldraw` |
+| **component-root-audit** | Sorts every component in a UI library, in any framework and on any base library, into a root (a generic part) or a use case (a root narrowed to one job). It finds the use cases that go round a root or need one that doesn't exist, checks which roots the base library already ships, designs the missing roots, and publishes the findings. | `/dashworthy:component-root-audit`, or "which of these components are really generic?" |
+| **root-component-check** | Decides, as a component is written or changed, whether to build on an existing root, change a root, make a new one, or keep it a one-off, and says why. | Fires on its own when you add or change a component |
 | **diagramming-in-terminal** | Draws diagrams in chat as plain text (trees, arrows, boxes, tables), because the terminal shows Mermaid as raw code. Mermaid stays in files viewed elsewhere. | Fires on its own when a reply needs a diagram |
 | **reject-advertising-hook** | Blocks commits, PRs, issues and releases whose text attributes the work to Claude. | Always on once installed |
 
@@ -31,6 +33,8 @@ Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 | writing-pr-descriptions | `gh`, authenticated |
 | scoring-pr-risk | `git`; `gh`, authenticated, for PR numbers, "all open" and posting |
 | shakedown | Claude in Chrome, signed in to the app you're testing; a command that reads the app's database from the terminal, taking SQL on stdin; `gh`, authenticated, with push access for the screenshots branch; Node 18 or later; with `-tldraw`, tldraw Desktop running |
+| component-root-audit | Nothing. With the artifacts tools it publishes the findings as an artifact; without them, as an HTML file. |
+| root-component-check | Nothing |
 | reject-advertising-hook | `bash` and `jq` on `PATH` |
 
 ## interview and to-plan
@@ -72,6 +76,18 @@ The component catalog is in [`skills/document/references/authoring.md`](skills/d
 - **Opens or updates the PR** with `gh pr create --body-file` or `gh pr edit --body-file`.
 
 A repo's own `.github/PULL_REQUEST_TEMPLATE/story.md` or `bug.md` takes precedence over the bundled copies in [`skills/writing-pr-descriptions/templates/`](skills/writing-pr-descriptions/templates/). Say "draft it, don't open it yet" to get the body and the `gh` command instead.
+
+## component-root-audit and root-component-check
+
+```
+/dashworthy:component-root-audit
+```
+
+Two skills for keeping a component library's layering clean. Each is a step-by-step process, and neither assumes a framework or a base library: the first step finds out what the project uses (React, Vue, Svelte, Angular…; a styled library such as PrimeReact or MUI, a copied-in kit such as shadcn, a headless one, or none).
+
+**component-root-audit** reviews the whole library. It lists every component and puts each in one of four buckets: a root, a use case built cleanly on roots, a use case that reaches past a root (redraws it, or imports the package under it), or a use case that needs a root that doesn't exist. It checks which roots the base library already ships, looks for one gap behind several bypasses, and for each missing root draws a rendering, writes the root in the project's own conventions, and rewrites a real use case on it. The findings go out as a page to review. When you pick a finding to fix, it settles the design questions with you and can hand the work to another session.
+
+**root-component-check** runs at the moment of change: before a new component, a new variant, copied markup, or a library's low-level part imported into feature code. It names the shape, looks for that root in the project and in the base library, and builds on it, changes it, makes a new one (when two places need it, or the behaviour is hard to get right), or keeps the component a one-off. Then it says which, and why.
 
 ## shakedown
 
