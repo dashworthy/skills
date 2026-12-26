@@ -8,6 +8,7 @@ Each part is a page on the canvas and a `#` part in markdown, in this order, aft
 
 - **Headings:** each page opens with a title (xl), a grey subtitle carrying the date and one sentence on what the page is for, and a colour key under each section heading.
 - **Cards:** the words go in the card's own label, bold first line as its heading. A long label gets a bigger card, never a separate text shape.
+- **House style:** every shape matches the template's (sans font, size s cards, semi fill). The exact properties, and how to keep them when adding shapes, are in [canvas-pages.md](canvas-pages.md#house-style).
 - **Colours:** blue = new or a start, grey = existing and changed or context, green = done or settled, orange = to decide or a failure, violet = steps, notes and pages, light blue = examples and notes.
 - **Markdown:** colours become words (new, existing and changed, provisional, To decide). Diagrams are mermaid code blocks.
 

@@ -92,8 +92,9 @@ Layout, card templates and card states are in [references/discovery-layout.md](r
 
 Load the `tldraw-offline` skill before the first canvas call. Hand long edits (drawing all the flows, renumbering after a removal) to the `tldraw-offline` subagent with short instructions.
 
-- **Draw flows and the decision tree with tldraw-offline's mermaid recipe**, never node by node. Flows get redrawn often here, and hand-placed nodes lose their arrow bindings.
-- **End every edit by running the canvas lints**, fixing every new one, then saving. Say "lints are clean and the canvas is saved" only when both are true.
+- **Keep the template's house style.** Fill and duplicate the template's cards; a shape made with `createShape` comes out in tldraw's handwritten, unfilled defaults. The properties are in the to-plan skill's [canvas-pages.md](../to-plan/references/canvas-pages.md#house-style).
+- **Draw flows and the decision tree with tldraw-offline's mermaid recipe**, never node by node, then run to-plan's `scripts/house-style.js` on what it drew (see [Diagrams](../to-plan/references/canvas-pages.md#diagrams)). Flows get redrawn often here, and hand-placed nodes lose their arrow bindings.
+- **End every edit by running to-plan's `scripts/page-check.js`** and fixing everything it lists for the Discovery page under `offStyle` and `lints`, then saving. Placeholders in sections not reached yet are expected until the gate. Say "the page check is clean and the canvas is saved" only when both are true.
 - **Screenshot after any layout change**, and fix overflowing cards and overlapping sections before reporting.
 - **Related canvases are read-only.** Read them for context and style; edit them only when the user asks.
 
