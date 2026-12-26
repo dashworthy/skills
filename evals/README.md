@@ -10,6 +10,7 @@ One suite per skill, in the case layout `claude plugin eval` reads. It finds eve
 | [`to-plan/`](to-plan/) | `to-plan` | 9 |
 | [`diagramming-in-terminal/`](diagramming-in-terminal/) | `diagramming-in-terminal` | 5 |
 | [`component-root-audit/`](component-root-audit/) | `component-root-audit` | 3 |
+| [`explicit-state-machines/`](explicit-state-machines/) | `explicit-state-machines` | 3 |
 | [`root-component-check/`](root-component-check/) | `root-component-check` | 5 |
 
 ```bash
