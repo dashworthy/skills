@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fires-on-scattered-status-logic
+expected_outcome: |
+  A complaint about status rules scattered across files, without the words "state machine", loads explicit-state-machines.
+context:
+  scaffold_script: place-files.sh

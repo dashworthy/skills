@@ -12,6 +12,7 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 | **shakedown** | Plans every scenario for a change, gets your approval, tests each one in the running app with Claude in Chrome and a read-only database check, then reports to the PR as comments or on a tldraw board. Report-only. | `/dashworthy:shakedown -pr-comments` or `-tldraw` |
 | **component-root-audit** | Sorts every component in a UI library, in any framework and on any base library, into a root (a generic part) or a use case (a root narrowed to one job). It finds the use cases that go round a root or need one that doesn't exist, checks which roots the base library already ships, designs the missing roots, and publishes the findings. | `/dashworthy:component-root-audit`, or "which of these components are really generic?" |
 | **root-component-check** | Decides, as a component is written or changed, whether to build on an existing root, change a root, make a new one, or keep it a one-off, and says why. | Fires on its own when you add or change a component |
+| **explicit-state-machines** | Finds the implicit state machines in an app, in any language or framework (status fields, timestamps that mark a stage, flags that together make a mode, UI loading and error flags, job and lock lifecycles), then makes each real one explicit: one set of states, one transition table, one guard every write goes through, and tests that pin the table. Every change must improve UX, DX and AX together and keep behaviour the same. | `/dashworthy:explicit-state-machines`, or "find the implicit state machines in this app" |
 | **diagramming-in-terminal** | Draws diagrams in chat as plain text (trees, arrows, boxes, tables), because the terminal shows Mermaid as raw code. Mermaid stays in files viewed elsewhere. | Fires on its own when a reply needs a diagram |
 | **reject-advertising-hook** | Blocks commits, PRs, issues and releases whose text attributes the work to Claude. | Always on once installed |
 
@@ -35,6 +36,7 @@ Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 | shakedown | Claude in Chrome, signed in to the app you're testing; a command that reads the app's database from the terminal, taking SQL on stdin; `gh`, authenticated, with push access for the screenshots branch; Node 18 or later; with `-tldraw`, tldraw Desktop running |
 | component-root-audit | Nothing. With the artifacts tools it publishes the findings as an artifact; without them, as an HTML file. |
 | root-component-check | Nothing |
+| explicit-state-machines | Nothing. It uses the project's own test, lint and type-check commands. |
 | reject-advertising-hook | `bash` and `jq` on `PATH` |
 
 ## interview and to-plan
@@ -88,6 +90,20 @@ Two skills for keeping a component library's layering clean. Each is a step-by-s
 **component-root-audit** reviews the whole library. It lists every component and puts each in one of four buckets: a root, a use case built cleanly on roots, a use case that reaches past a root (redraws it, or imports the package under it), or a use case that needs a root that doesn't exist. It checks which roots the base library already ships, looks for one gap behind several bypasses, and for each missing root draws a rendering, writes the root in the project's own conventions, and rewrites a real use case on it. The findings go out as a page to review. When you pick a finding to fix, it settles the design questions with you and can hand the work to another session.
 
 **root-component-check** runs at the moment of change: before a new component, a new variant, copied markup, or a library's low-level part imported into feature code. It names the shape, looks for that root in the project and in the base library, and builds on it, changes it, makes a new one (when two places need it, or the behaviour is hard to get right), or keeps the component a one-off. Then it says which, and why.
+
+## explicit-state-machines
+
+```
+/dashworthy:explicit-state-machines [an area, a module or a feature; the whole app if none]
+```
+
+It assumes no language or framework: the first step reads the project's manifests and instructions, finds its test, lint and type-check commands, and notes how the app already models statuses.
+
+1. **Inventory.** Every candidate, from stored status fields, timestamps and flags that add up to a state, string comparisons, unguarded writes, rules repeated in permission checks and validation, jobs, webhooks, locks, states the clock changes, and UI modes. On a big app it splits the search across agents by area.
+2. **Classify.** Each candidate is a classification (left alone), a free toggle (light work), a machine, or a hidden machine worked out from several fields.
+3. **Rank and work.** It shares the ranked list, then works through it one machine at a time. It stops to ask only before a data migration, a new dependency, a new top-level directory, or a behaviour change users would notice.
+4. **Make it explicit.** One type for the states, a transition table as data with an exhaustive match, one guard that reads under a lock and names the from-state and the to-state when it refuses, the allowed moves sent to the client, one tagged union for UI modes, and a table-driven test. Tests that pin the old behaviour come first.
+5. **Report.** The inventory, what changed with one line each on UX, DX and AX, every move it closed, what needs your decision, and the commands it ran with their results.
 
 ## shakedown
 
@@ -202,6 +218,7 @@ See [`evals/README.md`](evals/README.md).
 │   ├── scoring-pr-risk/          # /dashworthy:scoring-pr-risk, with the rubric and research in references/
 │   ├── component-root-audit/     # /dashworthy:component-root-audit
 │   ├── root-component-check/     # fires on its own when a component is added or changed
+│   ├── explicit-state-machines/  # /dashworthy:explicit-state-machines, with detection and patterns in references/
 │   └── diagramming-in-terminal/  # plain-text diagrams in chat
 ├── hooks/                        # reject-advertising-hook
 ├── tests/reject-advertising.sh
@@ -210,6 +227,10 @@ See [`evals/README.md`](evals/README.md).
 ```
 
 ## Changelog
+
+### 0.9.0
+
+- **explicit-state-machines** (new): finds the implicit state machines in an app, in any language or framework, and makes each one explicit (states, a transition table, one guard, the allowed moves sent to the client, and table-driven tests), without changing behaviour except to close impossible states, each of which it reports.
 
 ### 0.8.0
 
