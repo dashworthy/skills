@@ -1,7 +1,7 @@
 {
   "name": "dashworthy",
   "version": "0.9.0",
-  "description": "Dashworthy's toolkit: PR descriptions from story and bug templates, feature interviews and plans on a tldraw canvas or in markdown, designed PDFs and feature docs, and shakedowns of a change in the running app.",
+  "description": "Dashworthy's toolkit: PR descriptions from story and bug templates, feature interviews and plans on a tldraw canvas or in markdown, designed PDFs and feature docs, shakedowns of a change in the running app, and read-only project audits.",
   "author": {
     "name": "Andrew Leach"
   },
@@ -25,13 +25,15 @@
     "components",
     "design-system",
     "state-machine",
-    "refactoring"
+    "refactoring",
+    "audit",
+    "code-quality"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Dashworthy",
-    "shortDescription": "PR descriptions and risk scores, interviews and plans, designed documents and shakedowns.",
-    "longDescription": "writing-pr-descriptions picks the story or bug template, fills it from the branch's commits, diff, tests, review findings and CI, and opens or updates the PR with gh. interview grills you on a feature or idea in rounds until you share one understanding, recording gaps, flows and decisions on a tldraw canvas or in markdown; to-plan turns the agreed interview into data, structure, mockups and stories. document authors designed PDFs from JSX with a ShadCN-styled component library and writes feature or architecture handoffs in Simplified Technical English. shakedown plans every scenario for a change and tests each one in the running app; it needs a browser automation tool and is written for Claude Code with Claude in Chrome. scoring-pr-risk scores and ranks PRs by how risky they are to ship. component-root-audit sorts a UI library's components into roots and use cases, in any framework and on any base library, and designs the missing roots; root-component-check decides, as a component is written or changed, whether it should build on a root, change one or become one. explicit-state-machines finds the implicit state machines in an app, in any language or framework (status fields, timestamps that mark a stage, flags that make a mode), and makes each one explicit with one set of states, one transition table, one guard and tests, without changing behaviour. diagramming-in-terminal draws diagrams in chat as plain text instead of Mermaid. The attribution hook is Claude Code only.",
+    "shortDescription": "PR descriptions and risk scores, interviews and plans, designed documents, shakedowns and project audits.",
+    "longDescription": "writing-pr-descriptions picks the story or bug template, fills it from the branch's commits, diff, tests, review findings and CI, and opens or updates the PR with gh. interview grills you on a feature or idea in rounds until you share one understanding, recording gaps, flows and decisions on a tldraw canvas or in markdown; to-plan turns the agreed interview into data, structure, mockups and stories. document authors designed PDFs from JSX with a ShadCN-styled component library and writes feature or architecture handoffs in Simplified Technical English. shakedown plans every scenario for a change and tests each one in the running app; it needs a browser automation tool and is written for Claude Code with Claude in Chrome. scoring-pr-risk scores and ranks PRs by how risky they are to ship. component-root-audit sorts a UI library's components into roots and use cases, in any framework and on any base library, and designs the missing roots; root-component-check decides, as a component is written or changed, whether it should build on a root, change one or become one. explicit-state-machines finds the implicit state machines in an app, in any language or framework (status fields, timestamps that mark a stage, flags that make a mode), and makes each one explicit with one set of states, one transition table, one guard and tests, without changing behaviour. audit runs a read-only audit of the whole project, one auditor per technology and concern, and writes one prioritized report; it fans auditors out where the host can start agents and runs them one at a time where it can't. diagramming-in-terminal draws diagrams in chat as plain text instead of Mermaid. The attribution hook is Claude Code only.",
     "developerName": "Andrew Leach",
     "category": "developer-tools",
     "capabilities": [

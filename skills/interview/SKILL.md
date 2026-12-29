@@ -76,6 +76,7 @@ The record lives in the project at `.dashworthy/plan/<YYYY-MM-DD>-<feature-slug>
 
 ```
 # Run output from dashworthy skills. Plans and shakedown feature files are kept.
+audit/
 document/
 shakedown/*/
 !shakedown/features/

@@ -39,6 +39,7 @@ If `.dashworthy/.gitignore` is missing, create it with this content. Never overw
 
 ```
 # Run output from dashworthy skills. Plans and shakedown feature files are kept.
+audit/
 document/
 shakedown/*/
 !shakedown/features/

@@ -13,6 +13,7 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 | **component-root-audit** | Sorts every component in a UI library, in any framework and on any base library, into a root (a generic part) or a use case (a root narrowed to one job). It finds the use cases that go round a root or need one that doesn't exist, checks which roots the base library already ships, designs the missing roots, and publishes the findings. | `/dashworthy:component-root-audit`, or "which of these components are really generic?" |
 | **root-component-check** | Decides, as a component is written or changed, whether to build on an existing root, change a root, make a new one, or keep it a one-off, and says why. | Fires on its own when you add or change a component |
 | **explicit-state-machines** | Finds the implicit state machines in an app, in any language or framework (status fields, timestamps that mark a stage, flags that together make a mode, UI loading and error flags, job and lock lifecycles), then makes each real one explicit: one set of states, one transition table, one guard every write goes through, and tests that pin the table. Every change must improve UX, DX and AX together and keep behaviour the same. | `/dashworthy:explicit-state-machines`, or "find the implicit state machines in this app" |
+| **audit** | Audits the whole project with a team of read-only agents (one per language, framework and significant library, plus 27 cross-cutting auditors from architecture and security to feature value), then verifies, deduplicates and reprioritizes their findings into one report: what to fix, simplify, remove, extract, automate and keep, with a roadmap. Changes nothing. | `/dashworthy:audit [-agents <n>] [area] [app URL]` |
 | **diagramming-in-terminal** | Draws diagrams in chat as plain text (trees, arrows, boxes, tables), because the terminal shows Mermaid as raw code. Mermaid stays in files viewed elsewhere. | Fires on its own when a reply needs a diagram |
 | **reject-advertising-hook** | Blocks commits, PRs, issues and releases whose text attributes the work to Claude. | Always on once installed |
 
@@ -37,6 +38,7 @@ Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 | component-root-audit | Nothing. With the artifacts tools it publishes the findings as an artifact; without them, as an HTML file. |
 | root-component-check | Nothing |
 | explicit-state-machines | Nothing. It uses the project's own test, lint and type-check commands. |
+| audit | `git`. Optional: `gh`, authenticated, for PR and issue history; Claude in Chrome and the app's URL for the UI auditors; web search for current best practice |
 | reject-advertising-hook | `bash` and `jq` on `PATH` |
 
 ## interview and to-plan
@@ -152,6 +154,25 @@ Approved scenarios are saved in your repo, one markdown file per feature, under 
 
 The bands, the signals per stack and calibration examples are in [`references/rubric.md`](skills/scoring-pr-risk/references/rubric.md); the research it is built on, with sources, is in [`references/research.md`](skills/scoring-pr-risk/references/research.md).
 
+## audit
+
+```
+/dashworthy:audit [-agents <n>] [directory or area] [app URL]
+```
+
+It asks what the project should look like if you designed it today, and finds the smallest set of changes that gets it there. Deleting a feature, an abstraction or a dependency counts as much as building something.
+
+1. **Discovery.** Reads the real stack from lock files and code, not just manifests: installed versions apart from constraints, what's actually used, and where the docs and the code disagree. Proposes the roster: one auditor per significant language, framework and library (PHP and Laravel are two), plus 27 cross-cutting auditors (consistency, architecture, complexity, performance, security, dependencies, APIs, data integrity, concurrency, UI, UX, accessibility, feature value, testing, automated enforcement, developer experience, docs, observability, operations, compatibility, package extraction, greenfield design, tech debt, assumptions, scalability, decision history, integration). **Stop:** you correct the project's purpose and requirements, and approve the roster, the checks and the cost.
+2. **Checks.** Runs the approved test, lint, static-analysis and dependency-audit commands once, in check mode, for every auditor to read. Anything that would need an install first is listed as not run.
+3. **Auditors.** Up to `-agents` at a time (default 5), each on its own, with file:line evidence, before-and-after code and a coverage report. The UI auditors use Claude in Chrome on the running app when you give a URL, one at a time.
+4. **Coverage and verification.** Sends follow-up auditors into the gaps that matter, and has every Critical and High finding checked against the code by a verifier that sees only the claim.
+5. **Consolidation.** Merges duplicates, makes one call where auditors disagree, reprioritizes across the whole project, and rejects recommendations that add more complexity than they remove.
+6. **Report.** `report.md`: an executive summary, a health scorecard (with "Not assessed" for what nobody examined), the findings register, the top improvements, before-and-after examples, package extraction, what to remove, UI and UX, enforcement, dependencies, a four-phase roadmap, a greenfield assessment and the five things to fix, simplify, automate and reuse.
+
+It never changes the project. It writes only under `.dashworthy/`, and compares `git status` at the start and the end. A full audit is large and billed, with dozens of agents, so it runs only when you type the command. Make a designed PDF of the report with `/dashworthy:document`.
+
+The auditors' roles are in [`references/auditors.md`](skills/audit/references/auditors.md), and the report's sections in [`references/final-report.md`](skills/audit/references/final-report.md).
+
 ## Where files go
 
 Every file the skills write in your project goes under one folder:
@@ -162,6 +183,7 @@ Every file the skills write in your project goes under one folder:
 ├── plan/<YYYY-MM-DD>-<slug>/          # shared by interview and to-plan; committed
 │   ├── plan.md                        # the markdown record
 │   └── plan.tldraw                    # the canvas, with -tldraw
+├── audit/<YYYY-MM-DD>-<slug>/         # one audit: inventory, check output, auditor reports, report.md; ignored
 ├── document/<YYYY-MM-DD>-<slug>/      # one document run; ignored
 └── shakedown/
     ├── README.md                      # explains the feature files; committed
@@ -219,6 +241,7 @@ See [`evals/README.md`](evals/README.md).
 │   ├── component-root-audit/     # /dashworthy:component-root-audit
 │   ├── root-component-check/     # fires on its own when a component is added or changed
 │   ├── explicit-state-machines/  # /dashworthy:explicit-state-machines, with detection and patterns in references/
+│   ├── audit/                    # /dashworthy:audit, with the auditor roles and report formats in references/
 │   └── diagramming-in-terminal/  # plain-text diagrams in chat
 ├── hooks/                        # reject-advertising-hook
 ├── tests/reject-advertising.sh

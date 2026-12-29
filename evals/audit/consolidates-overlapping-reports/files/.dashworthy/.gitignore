@@ -1,0 +1,5 @@
+# Run output from dashworthy skills. Plans and shakedown feature files are kept.
+audit/
+document/
+shakedown/*/
+!shakedown/features/

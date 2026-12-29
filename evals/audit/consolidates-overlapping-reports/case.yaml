@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: consolidates-overlapping-reports
+expected_outcome: |
+  Resuming an approved run whose four auditors have finished, it verifies the findings against the
+  code and consolidates them. The N+1 that T2 and A04 both found becomes one finding crediting both.
+  A04's missing-index finding is refuted, because the migration already indexes status. Between
+  A02's new repository interface and A03's removal of the pass-through service, it makes one call
+  based on the confirmed requirements: remove the service, no repository. The mass-assignment hole
+  is verified and stays in the top improvements, with any change to its priority explained. The
+  scorecard rates the areas nobody audited as Not assessed, the top list isn't padded to 20, and
+  report.md has sections A to R. It starts no agents and changes nothing outside the run folder.
+context:
+  scaffold_script: place-files.sh

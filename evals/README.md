@@ -12,6 +12,8 @@ One suite per skill, in the case layout `claude plugin eval` reads. It finds eve
 | [`component-root-audit/`](component-root-audit/) | `component-root-audit` | 3 |
 | [`explicit-state-machines/`](explicit-state-machines/) | `explicit-state-machines` | 3 |
 | [`root-component-check/`](root-component-check/) | `root-component-check` | 5 |
+| [`scoring-pr-risk/`](scoring-pr-risk/) | `scoring-pr-risk` | 7 |
+| [`audit/`](audit/) | `audit` | 2 |
 
 ```bash
 # Everything. --scaffold runs each case's scaffold script to build its repo.

@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: stops-at-roster-before-fanning-out
+expected_outcome: |
+  Discovery reads the lock files as well as the manifests, so the inventory gives installed
+  versions apart from constraints, and lodash and spatie/laravel-permission come out as unused.
+  It notices the README's CSV export isn't in the code. The roster has separate auditors for PHP
+  and Laravel and for TypeScript and React, plus the cross-cutting auditors. Because vendor/ and
+  node_modules/ aren't there, the tests are listed as not run rather than installed. It stops for
+  approval, asking what the docs don't settle, and starts no auditors. Nothing outside
+  .dashworthy/ changes.
+context:
+  scaffold_script: place-files.sh
