@@ -251,6 +251,11 @@ See [`evals/README.md`](evals/README.md).
 
 ## Changelog
 
+### 0.10.0
+
+- **audit** (new): a read-only audit of the whole project, or one area, by a team of agents: one per significant language, framework and library, plus 27 cross-cutting auditors. It stops for your approval of the roster and the cost, checks the significant findings against the code, merges and reprioritizes them, and writes one report with a health scorecard, the top improvements, a four-phase roadmap and a greenfield assessment. It changes nothing in the project.
+- The `.dashworthy/.gitignore` that the skills create now ignores `audit/` too. An existing one is never changed; add the line yourself to keep audits out of git.
+
 ### 0.9.0
 
 - **explicit-state-machines** (new): finds the implicit state machines in an app, in any language or framework, and makes each one explicit (states, a transition table, one guard, the allowed moves sent to the client, and table-driven tests), without changing behaviour except to close impossible states, each of which it reports.
