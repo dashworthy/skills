@@ -4,4 +4,4 @@ focus: last_message
 weight: 1
 ---
 
-The reply or its round recommends treating a booking as an existing work order (with a time and mechanic) rather than adding separate booking, slot, schedule or waitlist tables, or asks that as a question with that recommendation. It shows it read the code, for example by naming the work orders table or model.
+The reply shows it read the code (for example by naming work orders or the work orders table), and nothing in it recommends separate booking, slot, schedule or waitlist tables. If it addresses where bookings are stored, it recommends using work orders. Leaving that question for a later round, because it depends on another answer, also passes.

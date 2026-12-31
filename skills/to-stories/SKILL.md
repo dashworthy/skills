@@ -22,7 +22,7 @@ Say this first: `Using the to-stories skill for <feature>, from <spec.md or plan
 
 1. **The spec:** `spec.md` in the feature's plan folder (`.dashworthy/plan/*-<slug>/`), from `to-spec`. Its rules are what the stories deliver.
 2. **No spec:** use the Discovery in `plan.md`, but only if its gate carries "Gate passed, ‹date›: ‹the user's words›". Its agreed decisions and flows become the rules. Number them 1, 2, 3 across the feature, and cite the Discovery item behind each one (D2, F1).
-3. **Neither, or a gate not passed:** list what isn't agreed yet and offer to carry on with the interview, or to write the spec first. If the user still wants stories, that's their call. Write them, and mark each one that rests on an unagreed item **provisional**, naming the item.
+3. **Neither, or a gate not passed:** list what isn't agreed yet and offer to carry on with the interview, or to write the spec first. Don't suggest answers to the open items, even as a recommendation: the interview asks them, with its own recommendations. If the user still wants stories, that's their call. Write them, and mark each one that rests on an unagreed item **provisional**, naming the item.
 
 Read the code where a rule's built status or an example's values depend on it ([facts are yours, decisions are theirs](../../principles/facts-are-yours-decisions-are-theirs.md)).
 
@@ -93,6 +93,7 @@ Run it again after the spec changes, and it updates the stories in place. File n
 | "One big story keeps it simple." | One outcome per story. A second "and" is a second story. |
 | "A check without numbers is clearer." | Use the real record, with real values, and include the failure case. |
 | "They'll want a story for email too." | No story for anything the spec doesn't have. |
+| "I'll suggest an answer to the open gap to speed things up." | Open items go back to the interview. to-stories doesn't answer them, even as a suggestion. |
 
 ## Principles
 

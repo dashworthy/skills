@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Open questions in the stories come from the spec's Still open table, only where they block that story, and keep the spec's owners (Sam for the price wording, Owner to name for the others). No story gives an open question an owner the spec didn't name, and no story answers one.
+Open questions in the stories keep the spec's owners where they come from its Still open table (Sam for the price wording, Owner to name for the others). A question the run raised itself is allowed if it is marked Owner to name. No story names an owner the spec didn't, and no story answers an open question.

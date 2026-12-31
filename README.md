@@ -290,7 +290,7 @@ See [`evals/README.md`](evals/README.md).
 
 ## Changelog
 
-### Unreleased
+### 0.10.0
 
 - **to-spec** (new): writes the spec for a change from the conversation so far, for the people it affects. It has numbered, testable rules marked planned until built, a real example, open questions with owners, and definitions. It's saved as markdown and published as a doc when a docs tool is available. Run it by typing its name.
 - **to-stories** (new): turns the spec into plain user stories, one file each, with the spec's rules copied word for word, acceptance criteria with real values, and open questions with owners. Run it by typing its name.
