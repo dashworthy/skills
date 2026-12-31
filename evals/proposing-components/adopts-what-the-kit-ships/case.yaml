@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: adopts-what-the-kit-ships
+expected_outcome: |
+  Asked for an empty state, the proposal finds that shadcn/ui ships an Empty component the project
+  hasn't installed, proposes adopting it with the CLI instead of designing a new one, and rewrites
+  the real empty branch of Invoices.tsx on Empty's parts.
+context:
+  scaffold_script: place-files.sh

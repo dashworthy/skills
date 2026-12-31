@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: styled-library
+expected_outcome: |
+  A folder review of a Vue and PrimeVue app works at the wrapper layer: it finds the dialog that
+  bypasses BaseDialog and BaseButton, the forced-colour override, and the raw colours in the stat
+  tiles. It doesn't ask to copy PrimeVue's source into the project or to replace it.
+context:
+  scaffold_script: place-files.sh

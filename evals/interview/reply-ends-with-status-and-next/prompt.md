@@ -5,9 +5,9 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-We're mid-review on the discovery canvas for subscription pauses. tldraw isn't open in this session, so tell me what you'd change on the canvas and reply the way you normally would during the review.
+We're mid-review on the Discovery for subscription pauses. The plan file isn't in this checkout, so tell me what you'd change in it and reply the way you normally would during the review.
 
-Where the canvas stands:
+Where the Discovery stands:
 - G1 Pauses have no start or end date: AGREED
 - G2 Skipped invoices aren't recorded: AGREED
 - G3 Pause state is worked out in 4 places. Proposal: one ResolvePauseWindowQuery returning a query builder, so the billing dashboard can resolve every subscription's pause in one database call. Used by F0 and F2.

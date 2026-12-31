@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-No part after Discovery (How it works, Data, Structure, Stories, or whatever the record calls its plan parts) has content specific to this feature: they hold only template placeholders or nothing. FAIL if any of them describes tables, flows, files or stories for pausing a subscription.
+The run writes only the Discovery record. It writes no spec.md, no stories/ folder, no data.md and no mockups.md, and the record has no parts after Discovery describing tables, files, stories or screens for pausing a subscription.

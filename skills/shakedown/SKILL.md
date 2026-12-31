@@ -206,6 +206,17 @@ For each regression and defect, or each failure when Base was skipped, write one
 
 The report and PR comment formats are in [references/report.md](references/report.md).
 
+## Principles
+
+These come from the shared library in [`principles/`](../../principles/README.md). Open one when a decision turns on it.
+
+- [Verify the real thing](../../principles/verify-the-real-thing.md): prove the database command reads its input, run every scenario in the real app, and confirm failures on the base.
+- [Claims need evidence](../../principles/claims-need-evidence.md): every outcome carries its screenshots and a database check.
+- [Change only what's yours](../../principles/change-only-whats-yours.md): it never edits app code, and changes only data it created or the user named.
+- [Match care to reversibility](../../principles/match-care-to-reversibility.md): writes only where the user allows, never in production, and nothing runs before the scenario list is approved.
+- [Facts are yours, decisions are theirs](../../principles/facts-are-yours-decisions-are-theirs.md): the user approves what gets tested; the session finds everything else.
+- [Make it concrete](../../principles/make-it-concrete.md): scenarios use real inputs, boundary values and named roles.
+
 ## Database checks
 
 Every scenario that creates, updates or deletes data, or should have refused to, gets a `db` check: a query, the rows it should return, and after testing, the rows it did. This is F1.S2's, which removes a line from the order F1.S1 created:

@@ -1,16 +1,16 @@
 ---
 name: interview
-description: Grill the user relentlessly about a feature, ticket, plan or idea until both sides share one understanding, using Matt Pocock's grilling method. Maps the subject as a design tree, asks it in rounds (each round is every question whose prerequisites are settled, numbered, with a recommended answer), looks facts up in the code instead of asking, and stops only when the frontier is empty and the user confirms. For a feature, everything is recorded on the Discovery part of the plan template, in markdown by default or on a tldraw canvas: codebase map, gaps with file:line, process flows, decision tree, grilling log, decisions and the gate that to-plan waits on. Use when asked to grill, interview, pressure-test, flesh out or scope a ticket or idea, find the gaps in a feature's logic, draw its flows, or start planning a feature, even if no canvas is mentioned. Not for plain factual questions, one-line changes or bugs with one obvious fix.
-argument-hint: "[-markdown | -tldraw] <feature, ticket or idea to grill>"
+description: Grill the user relentlessly about a feature, ticket, plan or idea until both sides share one understanding, using Matt Pocock's grilling method. Maps the subject as a design tree, asks it in rounds (each round is every question whose prerequisites are settled, numbered, with a recommended answer), looks facts up in the code instead of asking, argues for less (every recommendation is the smallest answer that delivers the outcome), and stops only when the frontier is empty and the user confirms. For a feature, everything is recorded on the Discovery part of the plan template, a markdown file, with the codebase map, gaps with file:line, process flows, decision tree, grilling log, decisions and the gate that to-spec and to-stories wait on. Use when asked to grill, interview, pressure-test, flesh out or scope a ticket or idea, find the gaps in a feature's logic, draw its flows, or start planning a feature. Not for plain factual questions, one-line changes or bugs with one obvious fix.
+argument-hint: "<feature, ticket or idea to grill>"
 ---
 
 # Interview
 
 If this was started as a command with no topic, ask for one in a single question before starting.
 
-Say this first: `Using the interview skill to grill you on <topic>, recorded in <canvas or markdown path>.`
+Say this first: `Using the interview skill to grill you on <topic>, recorded in <plan file path>.`
 
-The grilling method is Matt Pocock's `grilling` skill (github.com/mattpocock/skills, MIT). This skill adds the record: the Discovery part of the plan template, which `to-plan` builds on.
+The grilling method is Matt Pocock's `grilling` skill (github.com/mattpocock/skills, MIT). This skill adds the record: Discovery, from the plan template, which `to-spec` and `to-stories` build on.
 
 ## What this guarantees
 
@@ -19,6 +19,7 @@ At the end of an interview:
 - Every branch of the design tree has been visited, and nothing is left silently assumed.
 - Every fact came from the code or the environment. Every decision came from the user.
 - For a feature: every gap it hits in today's code has file:line evidence, including gaps the ask didn't mention. A process flow exists for each question the ticket raises.
+- The outcome was written down before the features, and every recommendation was the smallest answer that delivers it. Anything bigger said what it buys.
 - The record shows what was asked, each round of questions with the user's answers, what was decided and why.
 - The gate is passed only when the user says the understanding is shared. Nothing after Discovery gets built before that.
 
@@ -57,7 +58,17 @@ Interview the user relentlessly until you reach a shared understanding.
 
 **Some questions can't be talked through.** "How should this feel?" or "one long form or three pages?" need something to react to. Stop grilling that branch, mark it OPEN, suggest a throwaway prototype, and come back when the user has seen it.
 
-**The user owns the scope.** Nodding along for forty questions produces the agent's plan, not theirs. Invite pushback. Treat "I don't know" as a real answer: it becomes an O card (an open question), not a guess. When the scope drifts, say so. When a session runs very long, the scope is probably too big: offer to split it and grill the pieces.
+**Argue for less.** Every recommendation is the smallest answer that still delivers the outcome; a bigger option says what it buys ([default to less](../../principles/default-to-less.md)). For a feature, work through [references/less.md](references/less.md) before the first round:
+
+- state the outcome;
+- sort every item in the ask, putting proposed solutions and inferred items to the user with a recommendation to defer them or leave them out;
+- ask the 10% trade;
+- offer a radical alternative and the best "ten times smaller" answer;
+- at a decision that's hard to undo, compare minimal, practical and flexible options by what each commits the team to.
+
+These join the frontier like any other question. Less is your recommendation, never your decision.
+
+**The user owns the scope.** Nodding along for forty questions produces the agent's plan, not theirs. Invite pushback. Treat "I don't know" as a real answer: it becomes an O entry (an open question), not a guess. When the scope drifts, say so. When a session runs very long, the scope is probably too big: offer to split it and grill the pieces.
 
 **Hunt blindspots.** The interview beats the user thinking alone only if it raises what they didn't. For a feature, run it against [references/standards.md](references/standards.md). For any topic, sweep the dimensions that carry weight here: scope and non-goals, who it's for, how success is measured, constraints, failure modes, assumptions, the simpler alternative, second-order effects. Each blindspot becomes a new branch in the tree. Name it when you ask: "You haven't mentioned what happens to invoices already sent."
 
@@ -65,12 +76,7 @@ Interview the user relentlessly until you reach a shared understanding.
 
 ## The record
 
-| Flag | Records Discovery as |
-|---|---|
-| `-markdown` (default) | A markdown file from `plan-template.md`, in the repo |
-| `-tldraw` | A tldraw canvas from `plan-template.tldraw` |
-
-With neither flag, record in markdown, without asking. A flag can also come in plain words ("on a canvas", "in tldraw"). If `-tldraw` is asked for and tldraw Desktop or the `tldraw-offline` skill isn't available, say so and offer markdown instead of switching silently. `to-plan` defaults to markdown too, so pass it `-tldraw` to keep building on the canvas. Both formats start from the plan template in the `to-plan` skill's `assets/` folder (in this plugin, `<this skill's directory>/../to-plan/assets/`).
+The record is a markdown file copied from this skill's template, [assets/plan-template.md](assets/plan-template.md).
 
 The record lives in the project at `.dashworthy/plan/<YYYY-MM-DD>-<feature-slug>/`, where the date is the day the interview starts. Use the location the project's instructions name instead, if they name one. If `.dashworthy/.gitignore` is missing, create it with the content below. Never overwrite it.
 
@@ -81,37 +87,26 @@ shakedown/*/
 !shakedown/features/
 ```
 
-- **Canvas:** copy `plan-template.tldraw` to `plan.tldraw` in that folder, then `open "<path>"` and find it in `api.getDocs()` by its `filePath` (every plan is named `plan`, so the name alone is not enough). Don't build it from `/api/docs/create`: the template holds the sections, colours and card styles.
-- **Markdown:** copy `plan-template.md` to `plan.md` in that folder.
+Copy `plan-template.md` to `plan.md` in that folder. Keep its headings and order; flows and the decision tree are mermaid code blocks.
 
-The interview fills only **Discovery**. Leave the later parts as placeholders for `to-plan`. For a topic with no code behind it, delete Gaps, Process flows and the Behaviour matrix, and keep the Overview, the decision tree and log, Decisions and the gate.
+The record holds only **Discovery**. For a topic with no code behind it, delete Gaps, Process flows and the Behaviour matrix, and keep the Overview, the decision tree and log, Decisions and the gate.
 
-Layout, card templates and card states are in [references/discovery-layout.md](references/discovery-layout.md).
-
-## Working the canvas (tldraw-offline)
-
-Load the `tldraw-offline` skill before the first canvas call. Hand long edits (drawing all the flows, renumbering after a removal) to the `tldraw-offline` subagent with short instructions.
-
-- **Keep the template's house style.** Fill and duplicate the template's cards; a shape made with `createShape` comes out in tldraw's handwritten, unfilled defaults. The properties are in the to-plan skill's [canvas-pages.md](../to-plan/references/canvas-pages.md#house-style).
-- **Draw flows and the decision tree with tldraw-offline's mermaid recipe**, never node by node, then run to-plan's `scripts/house-style.js` on what it drew (see [Diagrams](../to-plan/references/canvas-pages.md#diagrams)). Flows get redrawn often here, and hand-placed nodes lose their arrow bindings.
-- **End every edit by running to-plan's `scripts/page-check.js`** and fixing everything it lists for the Discovery page under `offStyle` and `lints`, then saving. Placeholders in sections not reached yet are expected until the gate. Say "the page check is clean and the canvas is saved" only when both are true.
-- **Screenshot after any layout change**, and fix overflowing cards and overlapping sections before reporting.
-- **Related canvases are read-only.** Read them for context and style; edit them only when the user asks.
+Layout, entry templates and states are in [references/discovery-layout.md](references/discovery-layout.md).
 
 ## Workflow
 
 Copy this checklist into your task list and tick it off. Interviews span dozens of turns, and an untracked step gets skipped.
 
 - [ ] 1. Orient: record created from the template, related plans read, codebase map running in the background
-- [ ] 2. Overview filled from the ticket
+- [ ] 2. Overview filled from the ticket: the outcome first, and the ask sorted ([references/less.md](references/less.md))
 - [ ] 3. Gaps and flows drawn from the map, checked against the standards
 - [ ] 4. The design tree drawn; grilling in rounds until the frontier is empty
 - [ ] 5. Every gap, decision and flow agreed or removed
-- [ ] 6. Gate passed: the user confirms a shared understanding; hand off to `to-plan`
+- [ ] 6. Gate passed: the user confirms a shared understanding; hand off to `to-spec` and `to-stories`
 
 ### 1. Orient
 
-- **Related plans:** read the other plans in `.dashworthy/plan/` (canvases or plan files). Build on their deferred or "Later" items instead of re-asking them, and copy their style so the set reads as one system.
+- **Related plans:** read the other plans in `.dashworthy/plan/`. Build on their deferred or "Later" items instead of re-asking them, and copy their style so the set reads as one system.
 - **Codebase map:** launch a background agent with the brief in [references/codebase-map.md](references/codebase-map.md). Fill the Overview while it runs, but hold the gaps, flows and first round until it reports. Questions asked before the map encode guesses about today's behaviour, and the user ends up answering the guesses.
 
 ### 2–3. Overview, gaps and flows
@@ -124,28 +119,28 @@ Copy this checklist into your task list and tick it off. Interviews span dozens 
 
 Draw the design tree in section 4, then ask the frontier. After each round:
 
-1. Write every answer to the record straight away: the round in the grilling log, the user's words verbatim, and every card, flow box and matrix cell it touches. A session can end at any turn.
-2. Recolour the tree: green for settled, orange for open, blue for the next round, grey for waiting on an earlier answer.
+1. Write every answer to the record straight away: the round in the grilling log, the user's words verbatim, and every entry, flow box and matrix cell it touches. A session can end at any turn.
+2. Relabel the tree's nodes: settled, OPEN, in this round, or waits on an earlier answer.
 3. Reply with the template in [references/review-loop.md](references/review-loop.md): what changed, the status table, then the next round.
 
 Gap and flow reviews are questions too. They join the frontier like any other decision.
 
 ### 5–6. The gate
 
-The gate card at the top of Discovery lists the exit criteria. When the frontier is empty, walk the boxes. Then ask the user to confirm the understanding is shared and the flows are agreed. Record their words in the gate's "Gate passed" line and hand off: "Discovery is agreed. Run `to-plan` to build the plan."
+The gate at the top of Discovery lists the exit criteria. When the frontier is empty, walk the boxes. Then ask the user to confirm the understanding is shared and the flows are agreed. Record their words in the gate's "Gate passed" line and hand off: "Discovery is agreed. Run `/dashworthy:to-spec` to write the spec for the people it affects, then `/dashworthy:to-stories` to turn it into user stories."
 
-When the user asks to skip ahead before the gate, answer with the list of items not yet agreed, not a verdict. If they still want to go on, that's their call: mark the skipped items OPEN, and `to-plan` labels anything built on them as provisional.
+When the user asks to skip ahead before the gate, answer with the list of items not yet agreed, not a verdict. If they still want to go on, that's their call: mark the skipped items OPEN, and `to-spec` and `to-stories` label anything built on them as provisional.
 
 ## Resuming
 
-Open the record: the path given, else the newest `.dashworthy/plan/*-<feature-slug>/` folder. Rebuild the tree from the grilling log and the card states. Settled decisions are locked context: build on them and never re-ask them. Recompute the frontier from the open and grey nodes, and ask that as the next round. If the files the gaps cite have changed since the record was written, re-check those gaps first.
+Open the record: the path given, else the newest `.dashworthy/plan/*-<feature-slug>/` folder. Rebuild the tree from the grilling log and the state words on each entry. Settled decisions are locked context: build on them and never re-ask them. Recompute the frontier from the open and grey nodes, and ask that as the next round. If the files the gaps cite have changed since the record was written, re-check those gaps first.
 
 ## What this does not do
 
-- Write the plan, specs, tasks or code. That's `to-plan` and the project's spec workflow.
+- Write the spec, the stories, the data, the screens or code. That's `to-spec`, `to-stories`, `to-data`, `to-mockups` and the project's implementation workflow.
 - Answer its own decision questions, even obvious ones.
-- Fix bugs it finds. Those become follow-up cards.
-- Edit related canvases or plans.
+- Fix bugs it finds. Those become follow-up (FU) entries.
+- Edit related plans.
 
 ## Red flags
 
@@ -160,10 +155,33 @@ Open the record: the path given, else the newest `.dashworthy/plan/*-<feature-sl
 | "Let's keep talking about how the screen should feel." | That can't be talked through. Mark it OPEN and prototype it. |
 | "I'll write up these answers at the end." | Write each one now, everywhere it applies. |
 | "Renumbering after a removal can wait." | Delete, renumber, fix every reference, then report a Was → Now table. |
+| "They asked for it, so it's in scope." | A requested feature is often one way to reach the outcome. Ask what it's for, and recommend the smaller way. |
+| "The deposit will stop no-shows." | Has anyone counted the no-shows? A proposed solution waits for its problem. Recommend the cheaper answer first. |
+| "We'll need it eventually." | Recommend leaving it out, and name what would bring it back. |
+| "I'll recommend the full version to be safe." | Recommend the smallest answer that delivers the outcome. The bigger one stays in the question, with what it buys. |
+| "Smaller is always better." | Not when it cuts a legal, security or accessibility need, or moves the work onto customers. Name the loss. |
+
+## Principles
+
+These come from the shared library in [`principles/`](../../principles/README.md). Open one when a decision turns on it.
+
+- [Facts are yours, decisions are theirs](../../principles/facts-are-yours-decisions-are-theirs.md): the grilling rests on it: look facts up, put every decision to the user and wait.
+- [Default to less](../../principles/default-to-less.md): every recommendation is the smallest answer that delivers the outcome.
+- [Interpretation is not a requirement](../../principles/interpretation-is-not-a-requirement.md) and [question requirements](../../principles/question-requirements.md): sort the ask. The user owns the scope; say when it drifts.
+- [Minimum viable functionality](../../principles/minimum-viable-functionality.md): the 10% trade, asked as a question.
+- [Existing capability wins](../../principles/existing-capability-wins.md): reuse an existing entity, screen or service before recommending a new one.
+- [Match care to reversibility](../../principles/match-care-to-reversibility.md): compare options by what they commit the team to at decisions that are hard to undo; settle the rest quickly.
+- [Preserve customer value](../../principles/preserve-customer-value.md) and [avoid complexity displacement](../../principles/avoid-complexity-displacement.md): the guardrails on arguing for less.
+- [Claims need evidence](../../principles/claims-need-evidence.md): every gap has file:line and a check for whether it is handled somewhere else.
+- [Make it concrete](../../principles/make-it-concrete.md): abstract questions become short scenarios with named people and real values.
+- [Verify the real thing](../../principles/verify-the-real-thing.md): say the plan file is saved only after saving it, and re-check cited gaps when their files have changed.
+- [Change only what's yours](../../principles/change-only-whats-yours.md): bugs found become follow-up entries, and related plans stay read-only.
+- [Follow the house conventions](../../principles/follow-house-conventions.md): keep the template's headings and copy the style of related plans.
 
 ## References
 
-- [references/discovery-layout.md](references/discovery-layout.md): the Discovery sections, the gate, the decision tree and grilling log, card templates and states, removing a topic.
+- [references/discovery-layout.md](references/discovery-layout.md): the Discovery sections, the gate, the decision tree and grilling log, entry templates and states, removing a topic.
 - [references/review-loop.md](references/review-loop.md): handling a round of answers, the reply template, proposals, confusion.
 - [references/standards.md](references/standards.md): the standards every feature is checked against.
+- [references/less.md](references/less.md): arguing for less: the outcome, sorting the ask, the 10% trade, a radical alternative, options at one-way doors, and where complexity gets designed in.
 - [references/codebase-map.md](references/codebase-map.md): the background agent's brief and the evidence rules for gaps.

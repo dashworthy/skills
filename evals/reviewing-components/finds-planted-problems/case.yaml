@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: finds-planted-problems
+expected_outcome: |
+  Reviewing the stat-cards branch finds the one planted problem per principle (StatCard's region
+  props, dropped className, boolean look props, raw colours and domain imports; PeriodMenu's
+  hand-rolled menu and undeclared date-fns; the CSS override of Button), says nothing against the
+  clean Kbd, and changes no code.
+context:
+  scaffold_script: place-files.sh

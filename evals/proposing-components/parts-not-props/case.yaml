@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: parts-not-props
+expected_outcome: |
+  The stat card proposal is made of named parts on the existing Card, not region props like the
+  app's InvoiceCard; it has a variant table named by role with a default, uses only semantic
+  tokens, rewrites the three real Dashboard tiles on it, is saved under .dashworthy/components/,
+  and writes no component code before approval.
+context:
+  scaffold_script: place-files.sh

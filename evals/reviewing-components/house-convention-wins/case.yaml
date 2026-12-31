@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: house-convention-wins
+expected_outcome: |
+  The project names every look axis `tone`, not `variant`. Reviewing the branch follows the house:
+  it finds the raw colours in the new Callout, doesn't report `tone` as a finding on each file,
+  and at most raises the naming once as a question.
+context:
+  scaffold_script: place-files.sh

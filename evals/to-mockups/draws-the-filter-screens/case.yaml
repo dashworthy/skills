@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: draws-the-filter-screens
+expected_outcome: |
+  For a customer filter on an existing invoices page, to-mockups writes mockups.md beside the plan:
+  the invoices page as a MODIFIED screen with a text wireframe, the reused FilterSelect, realistic
+  values, an empty state, and interactions tied to the agreed flow, without a remembered filter.
+context:
+  scaffold_script: place-files.sh

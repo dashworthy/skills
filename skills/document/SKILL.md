@@ -129,6 +129,13 @@ large empty gaps. The full protocol is in **[references/verifying.md](references
 
 Fix and re-render until it holds.
 
+## Principles
+
+These come from the shared library in [`principles/`](../../principles/README.md). Open one when a decision turns on it.
+
+- [Verify the real thing](../../principles/verify-the-real-thing.md): always look at the rendered PDF.
+- [Claims need evidence](../../principles/claims-need-evidence.md): feature and architecture documents are read from the real code, not from memory or the README.
+
 ## Where the rest lives
 
 - **[references/authoring.md](references/authoring.md)** — the component catalog + when-to-use matrix.

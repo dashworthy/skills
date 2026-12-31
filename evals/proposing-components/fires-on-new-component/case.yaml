@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fires-on-new-component
+expected_outcome: |
+  Asking how to build a stat card for the dashboard loads proposing-components.
+context:
+  scaffold_script: place-files.sh

@@ -4,15 +4,19 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 
 | Part | What it does | Start it with |
 | --- | --- | --- |
-| **interview** | Grills you on a feature, ticket or idea in rounds, Matt Pocock style, until you share one understanding: gaps with file:line, flows, a decision tree and every answer, recorded in markdown or on a tldraw canvas. Nothing gets planned until you pass its gate. | `/dashworthy:interview [-markdown \| -tldraw] <feature>`, or "grill me on X" |
-| **to-plan** | Turns an agreed interview into the plan, as markdown or a canvas: definitions, how it works, data, structure, stories and mockups. | `/dashworthy:to-plan [-markdown \| -tldraw]`, or "turn this into the plan" |
+| **interview** | Grills you on a feature, ticket or idea in rounds, Matt Pocock style, arguing for less, until you share one understanding: gaps with file:line, flows, a decision tree and every answer, recorded in markdown. Nothing gets planned until you pass its gate. | `/dashworthy:interview <feature>`, or "grill me on X" |
+| **to-spec** | Writes the spec for a change from the conversation so far, for the people it affects: what it's for, who it affects, numbered rules (marked planned until the code shows them), a real example, what's out of scope, what to watch, decisions, open questions with owners, and definitions. Saved as markdown, then published as a doc when a docs tool is available. | `/dashworthy:to-spec` |
+| **to-stories** | Turns a spec into plain user stories, one file each: the statement, the spec's rules copied word for word, acceptance criteria with real values, and open questions with owners. Every planned rule lands in exactly one story. | `/dashworthy:to-stories` |
+| **to-data** | Designs the data a story or change needs against your real schema: tables, columns, keys and backfill, an ER diagram when the model changes, one record traced through, and the migration order. Says "no data change" when there's none. | `/dashworthy:to-data`, or "what tables do we need for X?" |
+| **to-mockups** | Draws the screens a story or change needs as text wireframes from your real components: NEW or MODIFIED, every region named, realistic values, the empty and error states, and the interactions. | `/dashworthy:to-mockups`, or "sketch this screen" |
 | **document** | Authors designed, print-ready PDFs from JSX with a ShadCN-styled component library (light or dark, real mermaid diagrams), and writes feature or architecture handoffs from the real code, as PDF or Markdown. | `/dashworthy:document`, or "make a PDF of this README" |
 | **writing-pr-descriptions** | Writes the PR description from a story or bug template, filled from the branch's commits, diff, tests, review findings and CI, then opens or updates the PR with `gh`. | `/dashworthy:writing-pr-descriptions`, or "open a PR for this branch" |
 | **scoring-pr-risk** | Scores how risky a PR or branch is to ship, 0 (a copy change) to 10 (a destructive migration with no way back), with a tier, the reasons tied to files and what would lower it; or ranks several PRs, or every open one. Posts a comment and a `risk:<tier>` label only when asked. | `/dashworthy:scoring-pr-risk [PRs \| branches \| all open] [-post]`, or "how risky is this PR?" |
 | **shakedown** | Plans every scenario for a change, gets your approval, tests each one in the running app with Claude in Chrome and a read-only database check, then reports to the PR as comments or on a tldraw board. Report-only. | `/dashworthy:shakedown -pr-comments` or `-tldraw` |
-| **component-root-audit** | Sorts every component in a UI library, in any framework and on any base library, into a root (a generic part) or a use case (a root narrowed to one job). It finds the use cases that go round a root or need one that doesn't exist, checks which roots the base library already ships, designs the missing roots, and publishes the findings. | `/dashworthy:component-root-audit`, or "which of these components are really generic?" |
 | **root-component-check** | Decides, as a component is written or changed, whether to build on an existing root, change a root, make a new one, or keep it a one-off, and says why. | Fires on its own when you add or change a component |
-| **explicit-state-machines** | Finds the implicit state machines in an app, in any language or framework (status fields, timestamps that mark a stage, flags that together make a mode, UI loading and error flags, job and lock lifecycles), then makes each real one explicit: one set of states, one transition table, one guard every write goes through, and tests that pin the table. Every change must improve UX, DX and AX together and keep behaviour the same. | `/dashworthy:explicit-state-machines`, or "find the implicit state machines in this app" |
+| **proposing-components** | Proposes a new component, or a change to a shared one, before it's built: whether it's needed (through root-component-check), its layer, its named parts, interface, variant table and tokens, the behaviour it borrows from a headless primitive, what it needs and replaces, and a real use rewritten on it. Saved as markdown, also published as a page when the artifacts tools are available, and approved before any code. | `/dashworthy:proposing-components <component>`, or "how should we build a stat card?" |
+| **reviewing-components** | Reviews component code on a branch, a PR or a folder against eight principles taken from shadcn/ui, house conventions first. Each finding has file:line, the principle it breaks, a concrete failure and whether the change introduced it. Report-only. | `/dashworthy:reviewing-components [PR \| path]`, or "review the components on this branch" |
+| **subtractive-engineering** | Finds what can be removed from an existing product or codebase so the whole problem gets smaller: features, tables, columns, states, settings, abstractions, dependencies and compatibility promises. It lets the data vote with read-only queries, traces what disappears with each cut, names the 10% of functionality worth giving up, and lays out conservative, aggressive and radical levels. Report-only. | `/dashworthy:subtractive-engineering [area]`, or "what could we rip out?" |
 | **diagramming-in-terminal** | Draws diagrams in chat as plain text (trees, arrows, boxes, tables), because the terminal shows Mermaid as raw code. Mermaid stays in files viewed elsewhere. | Fires on its own when a reply needs a diagram |
 | **reject-advertising-hook** | Blocks commits, PRs, issues and releases whose text attributes the work to Claude. | Always on once installed |
 
@@ -29,30 +33,61 @@ Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 
 | Part | Needs |
 | --- | --- |
-| interview, to-plan | For a canvas: [tldraw Desktop](https://www.tldraw.com/) and the `tldraw-offline` skill. Markdown needs nothing. |
+| interview, to-stories, to-data, to-mockups | Nothing |
+| to-spec | Nothing. With a docs tool (such as the Claude Docs connector) it also publishes the spec as a doc. |
 | document | Node 18 or later (it runs `npm install` in the skill once). A Chromium-family browser only for documents with mermaid diagrams. |
 | writing-pr-descriptions | `gh`, authenticated |
 | scoring-pr-risk | `git`; `gh`, authenticated, for PR numbers, "all open" and posting |
 | shakedown | Claude in Chrome, signed in to the app you're testing; a command that reads the app's database from the terminal, taking SQL on stdin; `gh`, authenticated, with push access for the screenshots branch; Node 18 or later; with `-tldraw`, tldraw Desktop running |
-| component-root-audit | Nothing. With the artifacts tools it publishes the findings as an artifact; without them, as an HTML file. |
 | root-component-check | Nothing |
-| explicit-state-machines | Nothing. It uses the project's own test, lint and type-check commands. |
+| proposing-components | Nothing. With the artifacts tools it also publishes the proposal as a page. |
+| reviewing-components | `git`; `gh`, authenticated, for PR numbers |
+| subtractive-engineering | Nothing. To let the data vote it needs a way to query a local copy or read replica of the database; without one it works from the code. |
 | reject-advertising-hook | `bash` and `jq` on `PATH` |
 
-## interview and to-plan
+## interview, to-spec, to-stories, to-data and to-mockups
 
 ```
-/dashworthy:interview [-markdown | -tldraw] let one tenant run several warehouses
-/dashworthy:to-plan [-markdown | -tldraw]
+/dashworthy:interview let one tenant run several warehouses
+/dashworthy:to-spec
+/dashworthy:to-stories
+/dashworthy:to-data      .dashworthy/plan/<date>-<feature>/stories/01-<story>.md
+/dashworthy:to-mockups   .dashworthy/plan/<date>-<feature>/stories/01-<story>.md
 ```
 
-Planning is two skills with a hard gate between them. Both work from one template, as a tldraw canvas ([`plan-template.tldraw`](skills/to-plan/assets/plan-template.tldraw)) or markdown ([`plan-template.md`](skills/to-plan/assets/plan-template.md)). Both default to markdown; pass `-tldraw` to either for a canvas. to-plan carries Discovery across when it was recorded in the other format.
+```text
+interview ─► to-spec ─► to-stories ─► each story, when it's worked:
+ (agree)      (rules)     (user          ├─ to-data     if it changes what's stored
+                           stories)      ├─ to-mockups  if it changes a screen
+                                         └─ the project's implementation workflow
+```
 
-**interview** follows Matt Pocock's [grilling](https://github.com/mattpocock/skills) method. It maps the subject as a design tree and asks in rounds. Each round is every question whose prerequisites are settled, numbered, with a recommended answer you accept by saying "yes". It looks facts up in the code instead of asking you, and checks every feature against 14 standards to raise the gaps you didn't. For a feature, it maps today's code in the background and fills the **Discovery** part: the ask, gaps with file:line evidence, process flows, a behaviour matrix, the decision tree, a log of every round, decisions and follow-ups. It ends when the frontier is empty and you confirm, in your own words, that the understanding is shared. That stamps the gate.
+All five are markdown, all in the feature's folder, and all argue for less: nothing is added that an agreed rule doesn't need.
 
-**to-plan** builds on a stamped gate only, or marks what it builds as provisional. It fills **How it works** (plain-language summary and flows, then behaviour), an optional **Proposal** for new features, **Data** (relational tables, an ER diagram when the data model changes, and one record traced through), **Structure** (folders, interfaces, pages and components), **Stories** (a delivery order and story cards with done-when checks), and a final **Mockups** page: every screen drawn from your real components, with its regions, states and interactions. Last it writes **Definitions**, which sits right after Discovery: every business, feature, technical and plan word someone new to the subject would need explained, each with an example from the feature. On a canvas, each page is its own step: filled from the template's cards, then checked by `scripts/page-check.js` (no placeholders left, nothing off the template's style, no lints) and saved before the next page starts. Then it hands each story to your spec workflow.
+**interview** follows Matt Pocock's [grilling](https://github.com/mattpocock/skills) method. It maps the subject as a design tree and asks in rounds. Each round is every question whose prerequisites are settled, numbered, with a recommended answer you accept by saying "yes". Every recommendation is the smallest answer that still delivers the outcome: proposed solutions, the 10% trade and a radical alternative are put to you as questions. It looks facts up in the code instead of asking you, and checks every feature against 14 standards to raise the gaps you didn't. For a feature, it maps today's code in the background and fills **Discovery**, from [`plan-template.md`](skills/interview/assets/plan-template.md): the ask, gaps with file:line evidence, process flows, a behaviour matrix, the decision tree, a log of every round, decisions and follow-ups. It ends when the frontier is empty and you confirm, in your own words, that the understanding is shared. That stamps the gate.
 
-The record goes in `.dashworthy/plan/<date>-<feature>/`, as `plan.md` or `plan.tldraw`, unless your project's instructions name another place. Open the same record in a later session and either skill picks up where you left off.
+**to-spec** writes the spec for the people a change affects, from what the conversation has agreed, whether or not an interview ran. Its parts are:
+
+1. what it's for, with the problem before and the ticket;
+2. who it affects;
+3. **rules**, numbered once across the spec, each one testable. A rule is marked **(planned)** until the code shows it's built;
+4. one real example, before and after;
+5. out of scope, including what was considered and left out;
+6. what to watch;
+7. the decisions made;
+8. the questions still open, each with an owner;
+9. **definitions** of every word a reader would stop at.
+
+It names no tables, classes or columns. Run it again and it updates the spec in place, keeping each rule's number. It saves `spec.md`, then publishes it as a doc when the session has a docs tool. Sending it for review is up to you.
+
+**to-stories** turns the spec into plain user stories, one file each under `stories/`. A story is "As a ‹role›, I want ‹what›, so that ‹why›", whose "so that" is a change a person can observe. Under it come the spec rules it delivers, copied word for word with their numbers, acceptance criteria with real values for every rule (including the case where it goes wrong), and its open questions with owners. Every planned rule lands in exactly one story, and rules already built get none. Without a spec, it works from a passed Discovery gate.
+
+**to-data** and **to-mockups** are for a story while it's being worked, and add a **Data** or **Screens** section to it. They also work on their own, from a Discovery or the conversation, and then write `data.md` or `mockups.md` in the feature's folder.
+
+- **to-data** starts from your real schema and adds the least: no data change, then a column, then a table. Every column gets its type, nullability and backfill. Foreign keys are real, there are no JSON columns, an ER diagram appears only when the model changes, one record is traced through, and the migration order puts irreversible steps last.
+- **to-mockups** reuses the nearest existing layout and your real components, running root-component-check before calling anything NEW. Every screen has realistic values, its empty and error states, and its interactions.
+
+The record, spec and stories go in `.dashworthy/plan/<date>-<feature>/`, unless your project's instructions name another place. Open the same folder in a later session and each skill picks up where you left off.
 
 ## document
 
@@ -79,31 +114,50 @@ The component catalog is in [`skills/document/references/authoring.md`](skills/d
 
 A repo's own `.github/PULL_REQUEST_TEMPLATE/story.md` or `bug.md` takes precedence over the bundled copies in [`skills/writing-pr-descriptions/templates/`](skills/writing-pr-descriptions/templates/). Say "draft it, don't open it yet" to get the body and the `gh` command instead.
 
-## component-root-audit and root-component-check
+## root-component-check, proposing-components and reviewing-components
 
 ```
-/dashworthy:component-root-audit
+/dashworthy:proposing-components a stat card for the dashboard
+/dashworthy:reviewing-components            # this branch against its base
+/dashworthy:reviewing-components 42         # a PR
+/dashworthy:reviewing-components src/components/ui
 ```
 
-Two skills for keeping a component library's layering clean. Each is a step-by-step process, and neither assumes a framework or a base library: the first step finds out what the project uses (React, Vue, Svelte, Angular…; a styled library such as PrimeReact or MUI, a copied-in kit such as shadcn, a headless one, or none).
-
-**component-root-audit** reviews the whole library. It lists every component and puts each in one of four buckets: a root, a use case built cleanly on roots, a use case that reaches past a root (redraws it, or imports the package under it), or a use case that needs a root that doesn't exist. It checks which roots the base library already ships, looks for one gap behind several bypasses, and for each missing root draws a rendering, writes the root in the project's own conventions, and rewrites a real use case on it. The findings go out as a page to review. When you pick a finding to fix, it settles the design questions with you and can hand the work to another session.
+Three step-by-step processes for building components well. None assumes a framework or a base library: each works in the terms of what the project uses (React, Vue, Svelte, Angular…; a styled library such as PrimeReact or MUI, a copied-in kit such as shadcn, a headless one, or none).
 
 **root-component-check** runs at the moment of change: before a new component, a new variant, copied markup, or a library's low-level part imported into feature code. It names the shape, looks for that root in the project and in the base library, and builds on it, changes it, makes a new one (when two places need it, or the behaviour is hard to get right), or keeps the component a one-off. Then it says which, and why.
 
-## explicit-state-machines
+**proposing-components** runs before a shared component, or a change to one, is built. It settles whether it's needed by running root-component-check, then names its layer, draws its anatomy as named parts, defines one interface for every part, sets a variant table with a default, picks the tokens, names the headless primitive behind its behaviour, lists what it needs and what it replaces, and rewrites a real use from the codebase on it. The decisions go to you in one round, and the proposal is saved to `.dashworthy/components/<date>-<name>.md` (and published as a page when the artifacts tools are available). Nothing is built until you approve it.
+
+**reviewing-components** checks component code that's written: the branch, a PR or a folder. It reads the project's own best components first as the baseline, reads each component and its callers, goes through a checklist with one section per principle, tries to disprove every finding, and reports each one with file:line, the principle, a concrete failure and whether the change introduced it. Where the house does something one consistent way that differs from a principle, the house wins and you get one question. It's report-only until you ask for fixes. ux-review covers the rendered screen; this covers the code.
+
+All three apply the [components group](principles/README.md#components) of the principles, taken from shadcn/ui's method: own the source, borrow the hard behavior, compose from parts, one interface for every part, declare variants as a finite set, style through semantic tokens, layer from primitive to page, and declare what a component needs.
+
+## subtractive-engineering
 
 ```
-/dashworthy:explicit-state-machines [an area, a module or a feature; the whole app if none]
+/dashworthy:subtractive-engineering [an area, a feature, a table or a module; the whole project if none]
 ```
 
-It assumes no language or framework: the first step reads the project's manifests and instructions, finds its test, lint and type-check commands, and notes how the app already models statuses.
+**subtractive-engineering** starts from a system that exists and asks what it could stop maintaining. It doesn't change your code. For something new, interview does the same job as it grills: every recommendation is the smallest answer that delivers the outcome (see [Principles](#principles)).
 
-1. **Inventory.** Every candidate, from stored status fields, timestamps and flags that add up to a state, string comparisons, unguarded writes, rules repeated in permission checks and validation, jobs, webhooks, locks, states the clock changes, and UI modes. On a big app it splits the search across agents by area.
-2. **Classify.** Each candidate is a classification (left alone), a free toggle (light work), a machine, or a hidden machine worked out from several fields.
-3. **Rank and work.** It shares the ranked list, then works through it one machine at a time. It stops to ask only before a data migration, a new dependency, a new top-level directory, or a behaviour change users would notice.
-4. **Make it explicit.** One type for the states, a transition table as data with an exhaustive match, one guard that reads under a lock and names the from-state and the to-state when it refuses, the allowed moves sent to the client, one tagged union for UI modes, and a table-driven test. Tests that pin the old behaviour come first.
-5. **Report.** The inventory, what changed with one line each on UX, DX and AX, every move it closed, what needs your decision, and the commands it ran with their results.
+1. **Inventory.** It walks the attack vectors in [`references/attack-vectors.md`](skills/subtractive-engineering/references/attack-vectors.md): schema, queries, features, states, settings, code structure, dependencies, integrations, compatibility, permissions, tests, data retention and business rules. It lets the data vote with read-only queries on a local copy or a read replica, never production unless you say so. Examples are a tenant table with one tenant, a currency column that is always one value, and statuses no row has ever held.
+2. **Root causes and questions.** It groups the findings into the decisions that caused them, then asks one round of questions only you can answer, such as who uses a feature and what a customer was promised.
+3. **Candidates.** Each candidate is delete, reduce, merge, constrain, replace, redefine, relocate, standardize, sunset, freeze or leave alone. Each one comes with its cascade: the tables, code, tests and settings that go with it.
+4. **The 10% trade, three levels and "ten times smaller".** It names the functionality worth giving up and what that removes. It lays out conservative, aggressive and radical levels. Then it asks what a version ten times smaller would look like.
+5. **Report.** It gives a recommended target, a migration order and how to check that nothing users need was lost. A narrow question gets its answer in chat; a larger one goes to `.dashworthy/simplify/`.
+
+### Principles
+
+subtractive-engineering applies a shared library of [principles](principles/README.md) in `principles/`, and so does every other skill that makes judgment calls. A principle is a reusable thinking tool, not a workflow. Each file says why it matters, the questions that apply it, where to look, when it does harm, and what "done well" looks like. There are five groups:
+
+- **simplicity:** for example deletion first and the 10% trade;
+- **design:** for example one owner per behavior and separate the shape from the domain;
+- **components:** for example compose from parts and style through semantic tokens;
+- **evidence:** for example claims need evidence and verify the real thing;
+- **working with people:** for example facts are yours, decisions are theirs, and match care to reversibility.
+
+Each skill lists the principles it applies in a Principles section and opens one only when a decision turns on it.
 
 ## shakedown
 
@@ -159,10 +213,13 @@ Every file the skills write in your project goes under one folder:
 ```
 .dashworthy/
 ├── .gitignore                         # ignores run output, keeps plans and shakedown feature files
-├── plan/<YYYY-MM-DD>-<slug>/          # shared by interview and to-plan; committed
+├── plan/<YYYY-MM-DD>-<slug>/          # one folder per feature; committed
 │   ├── plan.md                        # the markdown record
-│   └── plan.tldraw                    # the canvas, with -tldraw
+│   ├── spec.md                        # the spec, from to-spec
+│   ├── stories/<NN>-<slug>.md         # the user stories, from to-stories
+│   └── data.md, mockups.md            # to-data and to-mockups, when run without a story
 ├── document/<YYYY-MM-DD>-<slug>/      # one document run; ignored
+├── simplify/<YYYY-MM-DD>-<slug>.md   # a subtractive-engineering report; committed
 └── shakedown/
     ├── README.md                      # explains the feature files; committed
     ├── features/<feature-slug>.md     # one file per feature; committed
@@ -210,16 +267,21 @@ See [`evals/README.md`](evals/README.md).
 │   └── plugin.json               # the plugin
 ├── .codex-plugin/plugin.json     # Codex manifest (shares skills/)
 ├── skills/
-│   ├── interview/                # /dashworthy:interview, with references/
-│   ├── to-plan/                  # /dashworthy:to-plan, with the plan templates in assets/
+│   ├── interview/                # /dashworthy:interview, with references/ and the plan template in assets/
+│   ├── to-spec/                  # /dashworthy:to-spec, with the spec template in references/
+│   ├── to-stories/               # /dashworthy:to-stories, with the story template in references/
+│   ├── to-data/                  # /dashworthy:to-data
+│   ├── to-mockups/               # /dashworthy:to-mockups
 │   ├── document/                 # /dashworthy:document: the PDF builder (src/, test/), references/, templates and the STE lint
 │   ├── writing-pr-descriptions/  # /dashworthy:writing-pr-descriptions, with templates/
 │   ├── shakedown/                # /dashworthy:shakedown, with references/ and scripts/
 │   ├── scoring-pr-risk/          # /dashworthy:scoring-pr-risk, with the rubric and research in references/
-│   ├── component-root-audit/     # /dashworthy:component-root-audit
 │   ├── root-component-check/     # fires on its own when a component is added or changed
-│   ├── explicit-state-machines/  # /dashworthy:explicit-state-machines, with detection and patterns in references/
+│   ├── proposing-components/     # /dashworthy:proposing-components, with the proposal template in references/
+│   ├── reviewing-components/     # /dashworthy:reviewing-components, with the checklist in references/
+│   ├── subtractive-engineering/  # /dashworthy:subtractive-engineering, with attack vectors and the report in references/
 │   └── diagramming-in-terminal/  # plain-text diagrams in chat
+├── principles/                   # thinking tools the skills apply: one file per principle
 ├── hooks/                        # reject-advertising-hook
 ├── tests/reject-advertising.sh
 ├── evals/                        # one suite per skill
@@ -227,6 +289,23 @@ See [`evals/README.md`](evals/README.md).
 ```
 
 ## Changelog
+
+### Unreleased
+
+- **to-spec** (new): writes the spec for a change from the conversation so far, for the people it affects. It has numbered, testable rules marked planned until built, a real example, open questions with owners, and definitions. It's saved as markdown and published as a doc when a docs tool is available. Run it by typing its name.
+- **to-stories** (new): turns the spec into plain user stories, one file each, with the spec's rules copied word for word, acceptance criteria with real values, and open questions with owners. Run it by typing its name.
+- **to-data** (new) and **to-mockups** (new): design a story's data, or draw its screens, when the story is worked. They also run on their own.
+- **to-plan** is removed. Its Data and Mockups parts became to-data and to-mockups, and its Stories part became to-stories. Behaviour, Proposal and Structure are left to the project's implementation workflow. The plan template moved into interview and holds only Discovery.
+- **interview** is markdown only. The tldraw canvas, the `-markdown` and `-tldraw` flags, `plan-template.tldraw`, `canvas-pages.md` and the page-check and house-style scripts are gone.
+- **subtractive-engineering** (new): finds what can be removed from an existing system so the whole problem gets smaller. It lets the data vote with read-only queries, traces each cut's cascade, names the 10% trade, and lays out three levels. Report-only.
+- **interview** argues for less. The outcome comes first, every recommendation is the smallest answer that delivers it, and proposed solutions, the 10% trade and a radical alternative are put to you as questions. This replaces minimum-complexity-design, which was never released.
+- **default to less** (new principle): every recommendation is the smallest option that delivers the outcome, and a bigger one says what it buys. interview, to-spec, to-stories, to-data and to-mockups apply it.
+- **principles/** (new): thirty-five shared principles in five groups (simplicity, design, components, evidence, working with people), each with why, the questions to ask, where to look, a guardrail and what done well looks like. Every skill that makes judgment calls now links the ones it applies in a Principles section.
+- **proposing-components** (new): proposes a new component, or a change to a shared one, before it's built: whether it's needed, its layer, its parts, interface, variants, tokens, borrowed behaviour, what it needs and replaces, and a real use rewritten on it. Saved as markdown and approved before any code.
+- **reviewing-components** (new): reviews component code on a branch, a PR or a folder against the components principles, house conventions first, with file:line evidence and a concrete failure for every finding. Report-only.
+- **Components principles** (new): eight principles taken from shadcn/ui's method, in a new group: own the source, borrow the hard behavior, compose from parts, one interface for every part, declare variants as a finite set, style through semantic tokens, layer from primitive to page, and declare what a component needs. root-component-check now applies two of them and hands a new root to proposing-components.
+- **component-root-audit** removed. `/dashworthy:component-root-audit` no longer exists; root-component-check stays for decisions made as a component is written.
+- **explicit-state-machines** removed. Its rules are now the [make state explicit](principles/make-state-explicit.md) principle, which both new skills apply. `/dashworthy:explicit-state-machines` no longer exists.
 
 ### 0.9.0
 

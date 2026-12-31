@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fires-on-table-design
+expected_outcome: |
+  Asking what tables and columns a new feature needs loads to-data.

@@ -20,14 +20,14 @@ Send this, filled in, as the agent's prompt (an Explore or general-purpose agent
 
 Add the ticket's questions to item 4 one by one. Name the related plans too, so the agent can say what they already cover.
 
-## Evidence rules for gap cards
+## Evidence rules for gap entries
 
-A gap card goes up only with:
+A gap entry goes in only with:
 
 1. **Today:** what the code does, with path:line. Cite every location that matters, not just the first one found.
 2. **A disconfirming check:** before posting, look for why the gap might be wrong. Is it handled in another module, a config value or a framework default? Is there a comment, test or commit explaining it? Grep the callers. If the check undercuts the gap, drop it or say what you found.
 3. **A proposal** naming the flow and decision that handle it.
 
-When the map reports something as missing, confirm it with one search of your own before it becomes a red card. "Nothing does X" is the claim most often wrong.
+When the map reports something as missing, confirm it with one search of your own before it becomes a gap that blocks the ask. "Nothing does X" is the claim most often wrong.
 
-Bugs the map finds that the feature didn't cause become follow-up cards, with path:line and one line on what breaks.
+Bugs the map finds that the feature didn't cause become follow-up entries, with path:line and one line on what breaks.

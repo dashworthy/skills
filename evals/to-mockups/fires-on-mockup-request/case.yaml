@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fires-on-mockup-request
+expected_outcome: |
+  Asking for a rough wireframe of a changed page loads to-mockups.
