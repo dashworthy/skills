@@ -4,13 +4,13 @@
     "name": "Andrew Leach"
   },
   "metadata": {
-    "description": "Dashworthy's Claude Code toolkit: interviews and planning, designed PDFs and feature docs, PR descriptions, PR risk scores, component library audits, explicit state machines, shakedowns in the running app, and a hook against attribution text."
+    "description": "Dashworthy's Claude Code toolkit: interviews and planning, designed PDFs and feature docs, PR descriptions, PR risk scores, component library audits, explicit state machines, shakedowns in the running app, scope, reuse and deduplication checks, and a hook against attribution text."
   },
   "plugins": [
     {
       "name": "dashworthy",
       "source": "./",
-      "description": "writing-pr-descriptions (PR descriptions from story and bug templates), interview (grills you on a feature or idea until it's agreed), to-plan (turns it into a plan, as a tldraw canvas or markdown), document (designed PDFs and feature or architecture docs), shakedown (plan and test every scenario in the running app, reported as PR comments or on a tldraw board), scoring-pr-risk (scores and ranks PRs by how risky they are to ship), component-root-audit (sorts a component library into roots and use cases, and designs the missing roots), root-component-check (decides whether a new component should be a root), explicit-state-machines (finds implicit state machines and makes them explicit without changing behaviour), diagramming-in-terminal (plain-text diagrams in chat, not Mermaid) and reject-advertising-hook (blocks attribution text in commits, PRs, issues and releases)."
+      "description": "writing-pr-descriptions (PR descriptions from story and bug templates), interview (grills you on a feature or idea until it's agreed), to-plan (turns it into a plan, as a tldraw canvas or markdown), document (designed PDFs and feature or architecture docs), shakedown (plan and test every scenario in the running app, reported as PR comments or on a tldraw board), scoring-pr-risk (scores and ranks PRs by how risky they are to ship), component-root-audit (sorts a component library into roots and use cases, and designs the missing roots), root-component-check (decides whether a new component should be a root), explicit-state-machines (finds implicit state machines and makes them explicit without changing behaviour), scope-reduction (cuts a plan to the smallest change that delivers what was asked), reinvention-checks (proves the stack doesn't already provide a capability before building it or adding a dependency), deduplication (removes duplicated behaviour and proves it still works), diagramming-in-terminal (plain-text diagrams in chat, not Mermaid) and reject-advertising-hook (blocks attribution text in commits, PRs, issues and releases)."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "dashworthy",
-  "version": "0.9.0",
-  "description": "Dashworthy's Claude Code toolkit in one install: writing-pr-descriptions writes PR descriptions from story and bug templates and opens the PR with gh; interview grills you on a feature or idea in rounds until you share one understanding, recording gaps, flows and decisions on a tldraw canvas or in markdown; to-plan turns the agreed interview into data, structure, mockups and stories; document authors designed PDFs from JSX and writes feature and architecture handoffs; shakedown plans every scenario for a change, tests each one in the running app with Claude in Chrome, and reports to the PR as comments or on a tldraw board; scoring-pr-risk scores and ranks PRs by how risky they are to ship, with the reasons and what would lower each score; diagramming-in-terminal draws diagrams in chat as plain text instead of Mermaid; component-root-audit sorts a UI library's components into roots and use cases, in any framework, and designs the missing roots; root-component-check decides, as a component is written, whether it should build on a root, change one or become one; explicit-state-machines finds the implicit state machines in an app, in any stack, and makes each one explicit without changing behaviour; and a hook blocks commits, PRs, issues and releases whose text attributes the work to Claude.",
+  "version": "0.11.0",
+  "description": "Dashworthy's Claude Code toolkit in one install: writing-pr-descriptions writes PR descriptions from story and bug templates and opens the PR with gh; interview grills you on a feature or idea in rounds until you share one understanding, recording gaps, flows and decisions on a tldraw canvas or in markdown; to-plan turns the agreed interview into data, structure, mockups and stories; document authors designed PDFs from JSX and writes feature and architecture handoffs; shakedown plans every scenario for a change, tests each one in the running app with Claude in Chrome, and reports to the PR as comments or on a tldraw board; scoring-pr-risk scores and ranks PRs by how risky they are to ship, with the reasons and what would lower each score; diagramming-in-terminal draws diagrams in chat as plain text instead of Mermaid; component-root-audit sorts a UI library's components into roots and use cases, in any framework, and designs the missing roots; root-component-check decides, as a component is written, whether it should build on a root, change one or become one; explicit-state-machines finds the implicit state machines in an app, in any stack, and makes each one explicit without changing behaviour; scope-reduction cuts a request, spec or plan to the smallest change that delivers what was asked; reinvention-checks proves the app, the framework or an installed package doesn't already provide a capability before writing it or adding a dependency; deduplication finds duplicated behaviour, gives it one owner and removes the other copies; and a hook blocks commits, PRs, issues and releases whose text attributes the work to Claude.",
   "author": {
     "name": "Andrew Leach",
     "email": "7387639+andyleach@users.noreply.github.com"
@@ -35,6 +35,11 @@
     "design-system",
     "ui-library",
     "state-machine",
-    "refactoring"
+    "refactoring",
+    "scope",
+    "minimum-viable",
+    "reuse",
+    "dependencies",
+    "deduplication"
   ]
 }

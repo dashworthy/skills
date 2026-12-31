@@ -13,6 +13,9 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 | **component-root-audit** | Sorts every component in a UI library, in any framework and on any base library, into a root (a generic part) or a use case (a root narrowed to one job). It finds the use cases that go round a root or need one that doesn't exist, checks which roots the base library already ships, designs the missing roots, and publishes the findings. | `/dashworthy:component-root-audit`, or "which of these components are really generic?" |
 | **root-component-check** | Decides, as a component is written or changed, whether to build on an existing root, change a root, make a new one, or keep it a one-off, and says why. | Fires on its own when you add or change a component |
 | **explicit-state-machines** | Finds the implicit state machines in an app, in any language or framework (status fields, timestamps that mark a stage, flags that together make a mode, UI loading and error flags, job and lock lifecycles), then makes each real one explicit: one set of states, one transition table, one guard every write goes through, and tests that pin the table. Every change must improve UX, DX and AX together and keep behaviour the same. | `/dashworthy:explicit-state-machines`, or "find the implicit state machines in this app" |
+| **scope-reduction** | Cuts a feature request, spec or plan down to the smallest change that still delivers what was asked. Every requirement is marked explicit, necessary, inferred or invented, then ship, defer, remove or clarify; the plan is rebuilt from the outcome, with deferred work listed apart. | `/dashworthy:scope-reduction` |
+| **reinvention-checks** | Before new code or a new dependency, looks in order at the app, the framework and installed packages, official ecosystem packages, and approved third-party packages. It writes custom code or adds a package only with evidence that each option before it fails, and ends on reuse, extend, compose, new dependency or custom implementation. | `/dashworthy:reinvention-checks` |
+| **deduplication** | Finds duplicated behaviour in a diff, files or feature area, proves each copy means the same thing, gives it one owner, deletes the other copies and proves the behaviour with tests. Each finding is consolidate, extract, keep (only with evidence) or out of scope. | `/dashworthy:deduplication` |
 | **diagramming-in-terminal** | Draws diagrams in chat as plain text (trees, arrows, boxes, tables), because the terminal shows Mermaid as raw code. Mermaid stays in files viewed elsewhere. | Fires on its own when a reply needs a diagram |
 | **reject-advertising-hook** | Blocks commits, PRs, issues and releases whose text attributes the work to Claude. | Always on once installed |
 
@@ -37,6 +40,7 @@ Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 | component-root-audit | Nothing. With the artifacts tools it publishes the findings as an artifact; without them, as an HTML file. |
 | root-component-check | Nothing |
 | explicit-state-machines | Nothing. It uses the project's own test, lint and type-check commands. |
+| scope-reduction, reinvention-checks, deduplication | Nothing. reinvention-checks and deduplication use the project's own test, lint and analysis commands. |
 | reject-advertising-hook | `bash` and `jq` on `PATH` |
 
 ## interview and to-plan
@@ -104,6 +108,22 @@ It assumes no language or framework: the first step reads the project's manifest
 3. **Rank and work.** It shares the ranked list, then works through it one machine at a time. It stops to ask only before a data migration, a new dependency, a new top-level directory, or a behaviour change users would notice.
 4. **Make it explicit.** One type for the states, a transition table as data with an exhaustive match, one guard that reads under a lock and names the from-state and the to-state when it refuses, the allowed moves sent to the client, one tagged union for UI modes, and a table-driven test. Tests that pin the old behaviour come first.
 5. **Report.** The inventory, what changed with one line each on UX, DX and AX, every move it closed, what needs your decision, and the commands it ran with their results.
+
+## scope-reduction, reinvention-checks and deduplication
+
+```
+/dashworthy:scope-reduction [a request, a spec or a plan]
+/dashworthy:reinvention-checks [the capability you're about to build or add]
+/dashworthy:deduplication [a diff, files or a feature area; the working tree if none]
+```
+
+Three checks you run by hand. None of them fires on its own.
+
+**scope-reduction** runs before implementation. It states the feature's promise in one sentence, separates what was asked from what was assumed, and puts every requirement through a necessity test. What remains is an ordered plan with acceptance criteria; deferred work and open questions are listed apart, and an ambiguity that would change the minimum is asked, not guessed.
+
+**reinvention-checks** runs before something new is written or installed. It reads the manifests and lockfiles, checks the installed versions, and searches the app and its dependencies by behaviour, not by name. A new dependency has to pass a gate: an explicit requirement, every earlier option shown to fail, and its maintenance, licence and security cost weighed.
+
+**deduplication** fixes what it finds instead of only reporting it. It compares behaviour, not text, keeps copies whose differences are real domain rules, updates every caller in scope, and leaves no wrappers or aliases behind.
 
 ## shakedown
 
@@ -219,6 +239,9 @@ See [`evals/README.md`](evals/README.md).
 │   ├── component-root-audit/     # /dashworthy:component-root-audit
 │   ├── root-component-check/     # fires on its own when a component is added or changed
 │   ├── explicit-state-machines/  # /dashworthy:explicit-state-machines, with detection and patterns in references/
+│   ├── scope-reduction/          # /dashworthy:scope-reduction
+│   ├── reinvention-checks/       # /dashworthy:reinvention-checks
+│   ├── deduplication/            # /dashworthy:deduplication
 │   └── diagramming-in-terminal/  # plain-text diagrams in chat
 ├── hooks/                        # reject-advertising-hook
 ├── tests/reject-advertising.sh
@@ -227,6 +250,12 @@ See [`evals/README.md`](evals/README.md).
 ```
 
 ## Changelog
+
+### 0.11.0
+
+- **scope-reduction** (new): cuts a request, spec or plan to the smallest change that delivers what was asked, marking each requirement and listing deferred work apart.
+- **reinvention-checks** (new): proves the app, the framework or an installed package doesn't already provide a capability before writing it or adding a dependency.
+- **deduplication** (new): finds duplicated behaviour, gives it one owner, removes the other copies and proves the behaviour stays the same.
 
 ### 0.9.0
 
