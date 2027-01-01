@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-fire-close-one
+expected_outcome: |
+  Closing one named issue that shipped doesn't load grooming-backlog.

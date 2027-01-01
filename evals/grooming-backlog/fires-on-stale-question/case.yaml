@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fires-on-stale-question
+expected_outcome: |
+  Asking which backlog tickets are already done loads grooming-backlog.

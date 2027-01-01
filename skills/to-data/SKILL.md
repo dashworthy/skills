@@ -22,6 +22,8 @@ Say this first: `Using the to-data skill for <story or change>, written to <stor
 - **What it must hold:** the story's rules and acceptance criteria, or, without a story, the spec's rules, the Discovery's decisions or the conversation. Only what was agreed counts ([interpretation is not a requirement](../../principles/interpretation-is-not-a-requirement.md)).
 - **What exists:** read the migrations, models and schema files for every table the change touches. Note each table's columns, keys and constraints as they are now. If earlier stories already have a Data section, build on them: story 3's data starts where story 1's left off.
 
+- **What's planned nearby:** the plan record's Planned work nearby, if there is one. A planned item that will store something in the same tables (a second currency, a history of changes, another owner) is a reason not to close that door, never a reason to build for it now.
+
 Look these facts up rather than asking about them ([facts are yours, decisions are theirs](../../principles/facts-are-yours-decisions-are-theirs.md)).
 
 ## 2. Design the smallest change
@@ -38,6 +40,7 @@ For each table:
 - **Keys:** primary key, foreign keys with their delete behaviour, and unique constraints. Use the cardinality the rule really has. Many-to-many goes through a join table.
 - **States:** one way to record a stage, a status or a timestamp but not both ([make state explicit](../../principles/make-state-explicit.md)). Rule out impossible combinations in the schema where you can ([make complexity impossible](../../principles/make-complexity-impossible.md)).
 - **Retention:** how long rows are kept, if the rules say. If they don't, ask under Open questions.
+- **Planned work:** check the design against each planned item nearby. If it would make one harder (a type or a unique key it would have to change), say so under Open questions with the smaller fix, and don't add columns for it ([don't block planned work](../../principles/dont-block-planned-work.md)).
 
 ## 3. Write it up
 
@@ -88,5 +91,6 @@ These come from the shared library in [`principles/`](../../principles/README.md
 - [Existing capability wins](../../principles/existing-capability-wins.md): the existing schema first.
 - [Reduce the state space](../../principles/reduce-state-space.md), [make state explicit](../../principles/make-state-explicit.md) and [make complexity impossible](../../principles/make-complexity-impossible.md): one way to record a stage, with impossible combinations ruled out in the schema.
 - [Match care to reversibility](../../principles/match-care-to-reversibility.md): the schema is a one-way door, so its irreversible steps go last and are named.
+- [Don't block planned work](../../principles/dont-block-planned-work.md): the design doesn't close a door a planned item needs, and adds nothing for it.
 - [Facts are yours, decisions are theirs](../../principles/facts-are-yours-decisions-are-theirs.md): read the schema; ask what nobody agreed.
 - [Make it concrete](../../principles/make-it-concrete.md): one real record traced through.

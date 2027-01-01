@@ -43,6 +43,10 @@ Nothing is built from Discovery until every box is ticked: the spec and the stor
 
 - ‹Model, action or page involved› (`‹path:line›`)
 
+**Planned work nearby** (from the backlog, when there is one)
+
+- ‹#item, linked›: ‹what it plans›. ‹Blocked by the obvious design, overlaps this, or changes what this should do›. Settled by ‹D1 or Q4›.
+
 **The proposed shape**
 
 ‹One paragraph in the user's terms: what changes, before any decision is made.›

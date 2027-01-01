@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: mines-history-and-encodes
+expected_outcome: |
+  Asked to stop the mistakes agents keep making in Tillbook, without naming a skill, the run loads
+  correct and mines the git history. It finds three classes: controllers importing src/db.js (fixed
+  twice, and already a rule in CLAUDE.md), money formatted with toFixed(2) instead of formatMoney
+  (fixed twice, with 16 older uses still in the views), and customer error messages that don't say
+  what to do next (fixed twice). It sets the receipt typo fix aside as a one-off. It adds a
+  node:test architecture test for the controllers whose failure names the fix, and a money check
+  that baselines the older uses and fails on a new one, proves each fails at the commit before a
+  fix and passes on main, and adds no dependencies. It treats the error messages as a judgment call,
+  with a real before and after, not a wording check. CLAUDE.md gets a table pairing each rule with
+  what enforces it. Each class is committed separately on a branch, and npm test passes at the end.
+context:
+  scaffold_script: place-files.sh

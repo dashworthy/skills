@@ -6,7 +6,7 @@ One suite per skill, in the case layout `claude plugin eval` reads. It finds eve
 | --- | --- | --- |
 | [`writing-pr-descriptions/`](writing-pr-descriptions/) | `writing-pr-descriptions` | 6 |
 | [`shakedown/`](shakedown/) | `shakedown` | 7 |
-| [`interview/`](interview/) | `interview` | 11 |
+| [`interview/`](interview/) | `interview` | 12 |
 | [`to-spec/`](to-spec/) | `to-spec` | 1 |
 | [`to-stories/`](to-stories/) | `to-stories` | 2 |
 | [`to-data/`](to-data/) | `to-data` | 3 |
@@ -17,6 +17,8 @@ One suite per skill, in the case layout `claude plugin eval` reads. It finds eve
 | [`proposing-components/`](proposing-components/) | `proposing-components` | 4 |
 | [`reviewing-components/`](reviewing-components/) | `reviewing-components` | 4 |
 | [`subtractive-engineering/`](subtractive-engineering/) | `subtractive-engineering` | 3 |
+| [`correct/`](correct/) | `correct` | 4 |
+| [`grooming-backlog/`](grooming-backlog/) | `grooming-backlog` | 5 |
 
 ```bash
 # Everything. --scaffold runs each case's scaffold script to build its repo.

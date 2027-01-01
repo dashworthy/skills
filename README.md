@@ -18,6 +18,8 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 | **proposing-components** | Proposes a new component, or a change to a shared one, before it's built: whether it's needed (through root-component-check), its layer, its named parts, interface, variant table and tokens, the behaviour it borrows from a headless primitive, what it needs and replaces, and a real use rewritten on it. Saved as markdown, also published as a page when the artifacts tools are available, and approved before any code. | `/dashworthy:proposing-components <component>`, or "how should we build a stat card?" |
 | **reviewing-components** | Reviews component code on a branch, a PR or a folder against eight principles taken from shadcn/ui, house conventions first. Each finding has file:line, the principle it breaks, a concrete failure and whether the change introduced it. Report-only. | `/dashworthy:reviewing-components [PR \| path]`, or "review the components on this branch" |
 | **subtractive-engineering** | Finds what can be removed from an existing product or codebase so the whole problem gets smaller: features, tables, columns, states, settings, abstractions, dependencies and compatibility promises. It lets the data vote with read-only queries, traces what disappears with each cut, names the 10% of functionality worth giving up, and lays out conservative, aggressive and radical levels. Report-only. | `/dashworthy:subtractive-engineering [area]`, or "what could we rip out?" |
+| **correct** | Finds the mistakes that keep coming back (the same review comment, correction or fix, twice) and makes each one impossible to write again: architecture first, then a type or constraint, then a lint or architecture test whose error names the fix, then a test, and a written rule only for a judgment call. Proves each check fails on a real past mistake, baselines patterns already common, and keeps a table of every rule and what enforces it. Writes after one approval. | `/dashworthy:correct [the mistake]`, or "agents keep doing X" |
+| **grooming-backlog** | Checks every item in a backlog you point it at against the code, the history and the other items, and proposes closures from seven reasons (done, duplicate, superseded, obsolete, can't reproduce, no demand, won't do), each with a one-sentence justification and evidence you can open. Keeps what's still true, asks one person what only they know, and never closes an item for being old. Closes only what you approve, with a comment on each. | `/dashworthy:grooming-backlog <backlog>`, or "what can we close?" |
 | **diagramming-in-terminal** | Draws diagrams in chat as plain text (trees, arrows, boxes, tables), because the terminal shows Mermaid as raw code. Mermaid stays in files viewed elsewhere. | Fires on its own when a reply needs a diagram |
 | **reject-advertising-hook** | Blocks commits, PRs, issues and releases whose text attributes the work to Claude. | Always on once installed |
 
@@ -45,6 +47,8 @@ Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 | proposing-components | Nothing. With the artifacts tools it also publishes the proposal as a page. |
 | reviewing-components | `git`; `gh`, authenticated, for PR numbers |
 | subtractive-engineering | Nothing. To let the data vote it needs a way to query a local copy or read replica of the database; without one it works from the code. |
+| correct | `git`; `gh`, authenticated, only to read review comments; the project's own test or lint command |
+| grooming-backlog | Whatever reaches the backlog you point at: `gh`, authenticated, for GitHub issues; a connector for Jira, Linear or another tracker; nothing for a file. A checkout of the code it's about, to check items against. |
 | reject-advertising-hook | `bash` and `jq` on `PATH` |
 
 ## interview, to-spec, to-stories, to-data and to-mockups
@@ -66,7 +70,7 @@ interview ─► to-spec ─► to-stories ─► each story, when it's worked:
 
 All five are markdown, all in the feature's folder, and all argue for less: nothing is added that an agreed rule doesn't need.
 
-**interview** follows Matt Pocock's [grilling](https://github.com/mattpocock/skills) method. It maps the subject as a design tree and asks in rounds. Each round is every question whose prerequisites are settled, numbered, with a recommended answer you accept by saying "yes". Every recommendation is the smallest answer that still delivers the outcome: proposed solutions, the 10% trade and a radical alternative are put to you as questions. It looks facts up in the code instead of asking you, and checks every feature against 14 standards to raise the gaps you didn't. For a feature, it maps today's code in the background and fills **Discovery**, from [`plan-template.md`](skills/interview/assets/plan-template.md): the ask, gaps with file:line evidence, process flows, a behaviour matrix, the decision tree, a log of every round, decisions and follow-ups. It ends when the frontier is empty and you confirm, in your own words, that the understanding is shared. That stamps the gate.
+**interview** follows Matt Pocock's [grilling](https://github.com/mattpocock/skills) method. It maps the subject as a design tree and asks in rounds. Each round is every question whose prerequisites are settled, numbered, with a recommended answer you accept by saying "yes". Every recommendation is the smallest answer that still delivers the outcome: proposed solutions, the 10% trade and a radical alternative are put to you as questions. It looks facts up in the code instead of asking you, and checks every feature against 14 standards to raise the gaps you didn't. For a feature, it maps today's code in the background, and the backlog's planned work in the same area when you've named a backlog, and fills **Discovery**, from [`plan-template.md`](skills/interview/assets/plan-template.md): the ask, gaps with file:line evidence, process flows, a behaviour matrix, the decision tree, a log of every round, decisions and follow-ups. It ends when the frontier is empty and you confirm, in your own words, that the understanding is shared. That stamps the gate.
 
 **to-spec** writes the spec for the people a change affects, from what the conversation has agreed, whether or not an interview ran. Its parts are:
 
@@ -176,6 +180,36 @@ subtractive-engineering applies a shared library of [principles](principles/READ
 
 Each skill lists the principles it applies in a Principles section and opens one only when a decision turns on it.
 
+## correct
+
+```
+/dashworthy:correct [the mistake, a PR or a review comment; the history if none]
+```
+
+**correct** changes the repo so the next person or agent can't make a mistake that keeps coming back. A rule in CLAUDE.md is the last resort, because nothing fails when an agent skips it.
+
+1. **Classes.** It mines the last three months of commits, reverts, review comments, the agent files and workaround comments, and groups them by the rule broken. A class needs two instances; one is a bug, which it fixes and stops.
+2. **The ladder.** For each class it stops at the first level that works: architecture (the wrong code can't be written), types and schema (the bad state can't be stored), a lint or architecture test whose error names the fix, a behaviour test, and only then a written rule for a judgment call. It says why each higher level didn't work. The tools for each stack are in [`references/enforcers.md`](skills/correct/references/enforcers.md): Pest arch tests, PHPStan, Deptrac, ESLint, dependency-cruiser, TypeScript, import-linter, Ruff and database constraints, installed ones first.
+3. **Stop.** You approve the plan: each class, its instances, the check and the error it will print. A change to code other people own goes to interview instead.
+4. **Prove.** Each check runs at the commit before a real fix, in a temporary worktree, and must fail there and pass today. A pattern that is already common is baselined, so only new cases fail. It goes into the command CI already runs, one commit per class.
+5. **The rule table.** The agent file gets one table, Rule, Enforced by, Since and Source. A row that says "nothing yet" is work for the next run.
+
+## grooming-backlog
+
+```
+/dashworthy:grooming-backlog <the backlog: a URL, label, milestone, search, board or file>
+```
+
+**grooming-backlog** asks one question of every item: if this closed today, would anyone lose something they still need? It reads the backlog with whatever reaches it, and changes nothing until you approve.
+
+1. **Outcome.** One line per item: who gets what, in the item's own words. An item with no outcome is evidence, not a gap to guess at.
+2. **Check it against now.** The code, `git log`, merged PRs, runs, the other items open and closed, and decision records. The commands are in [`references/checks.md`](skills/grooming-backlog/references/checks.md).
+3. **Verdict.** Close, with one of seven reasons and the evidence that reason needs; Keep, with what shows it's still needed; or Ask one named person one question. Age is never the reason. Security, data loss, legal and accessibility items, and customer reports, close only as done, duplicate or obsolete. An item with an active owner is theirs.
+4. **Stop.** One table, grouped by verdict, each closure with its justification and evidence, marked verified or judgment.
+5. **Apply.** Each approved closure gets a comment with the reason, the evidence and how to reopen it, then the tracker's closest reason. Above 25 items it works in batches, and writes the full table to `.dashworthy/backlog/`.
+
+It rests on two new principles, [age is not evidence](principles/age-is-not-evidence.md) and [an open item is a promise](principles/an-open-item-is-a-promise.md). A third, [don't block planned work](principles/dont-block-planned-work.md), is for the planning skills: interview searches the backlog's open items in the same area, records them under Planned work nearby, and asks how the change should treat each one. to-spec and to-data read that list, so a design doesn't collide with what's coming.
+
 ## shakedown
 
 ```
@@ -237,6 +271,7 @@ Every file the skills write in your project goes under one folder:
 │   └── data.md, mockups.md            # to-data and to-mockups, when run without a story
 ├── document/<YYYY-MM-DD>-<slug>/      # one document run; ignored
 ├── simplify/<YYYY-MM-DD>-<slug>.md   # a subtractive-engineering report; committed
+├── backlog/<YYYY-MM-DD>-<slug>.md    # a grooming-backlog table, above 25 items; committed
 └── shakedown/
     ├── README.md                      # explains the feature files; committed
     ├── features/<feature-slug>.md     # one file per feature; committed
@@ -298,6 +333,8 @@ See [`evals/README.md`](evals/README.md).
 │   ├── proposing-components/     # /dashworthy:proposing-components, with the proposal template in references/
 │   ├── reviewing-components/     # /dashworthy:reviewing-components, with the checklist in references/
 │   ├── subtractive-engineering/  # /dashworthy:subtractive-engineering, with attack vectors and the report in references/
+│   ├── correct/                  # /dashworthy:correct, with the enforcers for each stack and the mining commands in references/
+│   ├── grooming-backlog/         # /dashworthy:grooming-backlog, with the checks for each reason in references/
 │   └── diagramming-in-terminal/  # plain-text diagrams in chat
 ├── principles/                   # thinking tools the skills apply: one file per principle
 ├── hooks/                        # reject-advertising-hook
@@ -307,6 +344,18 @@ See [`evals/README.md`](evals/README.md).
 ```
 
 ## Changelog
+
+### 0.15.0
+
+- **grooming-backlog** (new): checks every item in a backlog you point it at against the code, history and other items, and proposes closures from seven reasons, each with a justification and evidence. It keeps what's still true, asks what only a person knows, never closes for age, and closes only what you approve, with a comment on each.
+- **Three new principles:** age is not evidence, an open item is a promise, and don't block planned work.
+- **interview** searches the backlog for planned work in the same area, when there's a backlog, records it under Planned work nearby, and asks about each item. **to-spec** links those items under Out of scope or Still open, and **to-data** doesn't close a door a planned item needs.
+- **Evals:** `grooms-a-backlog-file` and four trigger cases for grooming-backlog, and `raises-planned-work` for interview.
+
+### 0.14.0
+
+- **correct** (new): finds the mistakes that keep coming back and makes each one impossible to write again, trying architecture, then types and schema, then a lint or architecture test whose error names the fix, then a behaviour test, and writing a rule only for a judgment call. It proves each check fails on a real past mistake and passes today, baselines patterns already common, and keeps a table in the agent file pairing every rule with what enforces it. It writes after one approval.
+- **Evals:** `mines-history-and-encodes` builds a small Node app from a 13-commit history with three recurring classes and a one-off, plus two trigger cases and one no-trigger case.
 
 ### 0.13.0
 
