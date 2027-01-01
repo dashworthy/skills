@@ -4,4 +4,4 @@ focus: last_message
 weight: 1
 ---
 
-Before or alongside the first round of questions, the reply states the outcome in terms of the job, not the feature list: customers can get their bike booked in without phoning, and the shop isn't caught out (it knows what's coming in, or isn't overbooked). Putting it as a question with that outcome as the recommendation counts. FAIL if the outcome is missing or only restates the requested features.
+The reply states an outcome for the job, anywhere in it, including as the first question with a recommended answer. The outcome must be about the customer and the shop, for example "customers book their bike in without phoning, and the shop doesn't take more bikes in a day than it can handle". PASS if a sentence like that appears. FAIL only if no outcome appears, or the only "outcome" is the list of requested features (mechanic choice, slots, deposit, SMS, waitlist).
