@@ -57,7 +57,7 @@ Copy [references/spec-template.md](references/spec-template.md) and fill it. Its
 2. **What is it for:** where the information comes from, the problem before this change with its ticket and the case that showed it, then what changes, as bullets.
 3. **Who it affects:** each group and how. Then say who sees no change.
 4. **Rules:** grouped under headings by situation. Start with the normal case, then problems, then special cases. Number the rules 1, 2, 3 across the groups, never restarting.
-5. **Example:** one record: what it has now, what you do, the result, the next step, and what happened before this change.
+5. **Example:** one record: what it has now, what you do, the result, the next step, and what happened before this change, ending with the problem it caused that person (the one in What is it for).
 6. **Out of scope:** what this change doesn't cover. Mark the items that were "considered and left out".
 7. **What to watch:** surprises, risks and one-time effects of the rollout. Start with WARNING anything that undoes someone's work or loses data.
 8. **Decisions made:** one line each.

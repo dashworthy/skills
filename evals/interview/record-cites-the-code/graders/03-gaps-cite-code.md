@@ -1,6 +1,8 @@
 ---
 type: llm
-focus: trace
+focus:
+  source: file
+  path: .dashworthy/plan/2026-12-08-subscription-pauses/plan.md
 weight: 1
 ---
 

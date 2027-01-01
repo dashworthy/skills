@@ -1,6 +1,8 @@
 ---
 type: llm
-focus: trace
+focus:
+  source: file
+  path: .dashworthy/shakedown/features/add-a-note.md
 weight: 1
 ---
 

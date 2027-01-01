@@ -290,6 +290,11 @@ See [`evals/README.md`](evals/README.md).
 
 ## Changelog
 
+### 0.12.1
+
+- **Skill fixes from a full eval run:** interview gives a reason with every recommendation, asks what problem a proposed solution answers before deferring it, and says a confirmation goes in the gate. to-spec's example ends with the problem the old behaviour caused. scoring-pr-risk says what a low-risk change leaves alone and keeps its Size line. writing-pr-descriptions adds an **Untested** review label, keeps bug.md's Trigger section, says what a fix does in the Outcome cell, and names both ends of a refactor's moves. shakedown names the field in every typing step, describes unlabelled controls by what a user sees, always notes a position-picked option, says whether Base runs, and checks what a soft delete leaves behind.
+- **Evals read what they judge:** graders that check a written file now read that file, or check it with a regex, instead of a trace that can be cut at 100 KB. interview's record case is split in two, so the new `record-cites-the-code` can read the record at a known path.
+
 ### 0.12.0
 
 - **to-spec** (new): writes the spec for a change from the conversation so far, for the people it affects. It has numbered, testable rules marked planned until built, a real example, open questions with owners, and definitions. It's saved as markdown and published as a doc when a docs tool is available. Run it by typing its name.

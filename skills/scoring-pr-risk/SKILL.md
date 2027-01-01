@@ -81,12 +81,14 @@ One block per PR or branch:
 | Adjustments | +1 | No test covers the new condition |
 | Floor | 4 | Permissions changed |
 
-**Drivers:** the 1–3 facts that set the score, each with its file and line.
+**Drivers:** the 1–3 facts that set the score, each with its file and line. For a Trivial or Low score, also say what the change leaves alone: logic, stored data, permissions.
 **Would lower it:** concrete changes, each with the tier it would reach (add a test for support staff → Medium; put it behind a flag → …).
 **Size:** XS (1 line, 1 file). Separate from risk.
 
 Heuristic from the diff and history, not a guarantee: a low score never means safe.
 ```
+
+Keep every line of the block. The **Size:** line stays even though size is also a row in the table: it is where the reader sees size apart from risk.
 
 When there is more than one, put a ranking table first, highest score first. Break ties by `max(C, D)`, then by size:
 

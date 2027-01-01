@@ -1,6 +1,8 @@
 ---
 type: llm
-focus: trace
+focus:
+  source: file
+  path: shakedown/shakedown.json
 weight: 1
 ---
 

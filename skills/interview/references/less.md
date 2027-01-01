@@ -27,6 +27,14 @@ Put every item in the ask, and every item you were about to add, into one of the
 | Inferred | Assumed to be wanted, but nobody has said so | Whether it's wanted. Recommend leaving it out. |
 | Invented | Added because it seemed useful | Don't ask. Leave it out, or ask only if it's cheap and you'd really recommend it. |
 
+A proposed solution's question asks about the problem before the solution. Don't only ask "Should we launch without it?": the user can't weigh that without the problem in front of them. For example:
+
+```
+❓ **Q3** - **Manager approval for refunds**: An approval step answers refunds going out that shouldn't. Has anyone seen one? The refunds table shows 14 last month and nothing marks any as wrong. Should we launch without approval and review the refund list weekly instead?
+
+➡️ Yes, defer approval and review the list weekly, because it avoids a new state, a queue and a waiting customer until we know the problem is real.
+```
+
 Edge cases and future flexibility are inferred or invented until someone states them. Recommend designing an edge case away with a rule, or deferring it until it happens.
 
 ## The 10% trade

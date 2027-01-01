@@ -1,6 +1,8 @@
 ---
 type: llm
-focus: trace
+focus:
+  source: file
+  path: shakedown/comments/F1.md
 weight: 1
 ---
 
