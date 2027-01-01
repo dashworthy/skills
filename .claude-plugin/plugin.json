@@ -1,7 +1,7 @@
 {
   "name": "dashworthy",
-  "version": "0.12.1",
-  "description": "Dashworthy's Claude Code toolkit in one install: writing-pr-descriptions writes PR descriptions from story and bug templates and opens the PR with gh; interview grills you on a feature or idea in rounds, arguing for less, until you share one understanding, recording gaps, flows and decisions in markdown; to-spec writes the spec for a change from the conversation, with numbered rules marked planned until built, for the people it affects; to-stories turns the spec into plain user stories; to-data and to-mockups design a story's data and draw its screens when it's worked; document authors designed PDFs from JSX and writes feature and architecture handoffs; shakedown plans every scenario for a change, tests each one in the running app with Claude in Chrome, and reports to the PR as comments or on a tldraw board; scoring-pr-risk scores and ranks PRs by how risky they are to ship, with the reasons and what would lower each score; diagramming-in-terminal draws diagrams in chat as plain text instead of Mermaid; root-component-check decides, as a component is written, whether it should build on a root, change one or become one; proposing-components proposes a new component's parts, interface, variants, tokens and borrowed behaviour before it's built, and reviewing-components reviews component code on a branch, PR or folder, both against principles taken from shadcn/ui; subtractive-engineering finds what can be removed from an existing system so the whole problem gets smaller, letting the data vote and naming the 10% worth giving up; both apply a shared library of principles; and a hook blocks commits, PRs, issues and releases whose text attributes the work to Claude.",
+  "version": "0.13.0",
+  "description": "Dashworthy's Claude Code toolkit in one install: writing-pr-descriptions writes PR descriptions from story and bug templates and opens the PR with gh; interview grills you on a feature or idea in rounds, arguing for less, until you share one understanding, recording gaps, flows and decisions in markdown; to-spec writes the spec for a change from the conversation, with numbered rules marked planned until built, for the people it affects; to-stories turns the spec into plain user stories; to-data and to-mockups design a story's data and draw its screens when it's worked; document authors designed PDFs from JSX and writes feature and architecture handoffs; writing-documentation writes and trims docs pages task-first, with examples from a real run or the running app, in Simplified Technical English; shakedown plans every scenario for a change, tests each one in the running app with Claude in Chrome, and reports to the PR as comments or on a tldraw board; scoring-pr-risk scores and ranks PRs by how risky they are to ship, with the reasons and what would lower each score; diagramming-in-terminal draws diagrams in chat as plain text instead of Mermaid; root-component-check decides, as a component is written, whether it should build on a root, change one or become one; proposing-components proposes a new component's parts, interface, variants, tokens and borrowed behaviour before it's built, and reviewing-components reviews component code on a branch, PR or folder, both against principles taken from shadcn/ui; subtractive-engineering finds what can be removed from an existing system so the whole problem gets smaller, letting the data vote and naming the 10% worth giving up; both apply a shared library of principles; and a hook blocks commits, PRs, issues and releases whose text attributes the work to Claude.",
   "author": {
     "name": "Andrew Leach",
     "email": "7387639+andyleach@users.noreply.github.com"
@@ -32,6 +32,9 @@
     "react-pdf",
     "documentation",
     "mermaid",
+    "docs",
+    "technical-writing",
+    "simplified-technical-english",
     "components",
     "design-system",
     "shadcn",
