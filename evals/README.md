@@ -17,6 +17,7 @@ One suite per skill, in the case layout `claude plugin eval` reads. It finds eve
 | [`proposing-components/`](proposing-components/) | `proposing-components` | 4 |
 | [`reviewing-components/`](reviewing-components/) | `reviewing-components` | 4 |
 | [`subtractive-engineering/`](subtractive-engineering/) | `subtractive-engineering` | 3 |
+| [`correct/`](correct/) | `correct` | 4 |
 
 ```bash
 # Everything. --scaffold runs each case's scaffold script to build its repo.

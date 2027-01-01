@@ -18,6 +18,7 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 | **proposing-components** | Proposes a new component, or a change to a shared one, before it's built: whether it's needed (through root-component-check), its layer, its named parts, interface, variant table and tokens, the behaviour it borrows from a headless primitive, what it needs and replaces, and a real use rewritten on it. Saved as markdown, also published as a page when the artifacts tools are available, and approved before any code. | `/dashworthy:proposing-components <component>`, or "how should we build a stat card?" |
 | **reviewing-components** | Reviews component code on a branch, a PR or a folder against eight principles taken from shadcn/ui, house conventions first. Each finding has file:line, the principle it breaks, a concrete failure and whether the change introduced it. Report-only. | `/dashworthy:reviewing-components [PR \| path]`, or "review the components on this branch" |
 | **subtractive-engineering** | Finds what can be removed from an existing product or codebase so the whole problem gets smaller: features, tables, columns, states, settings, abstractions, dependencies and compatibility promises. It lets the data vote with read-only queries, traces what disappears with each cut, names the 10% of functionality worth giving up, and lays out conservative, aggressive and radical levels. Report-only. | `/dashworthy:subtractive-engineering [area]`, or "what could we rip out?" |
+| **correct** | Finds the mistakes that keep coming back (the same review comment, correction or fix, twice) and makes each one impossible to write again: architecture first, then a type or constraint, then a lint or architecture test whose error names the fix, then a test, and a written rule only for a judgment call. Proves each check fails on a real past mistake, baselines patterns already common, and keeps a table of every rule and what enforces it. Writes after one approval. | `/dashworthy:correct [the mistake]`, or "agents keep doing X" |
 | **diagramming-in-terminal** | Draws diagrams in chat as plain text (trees, arrows, boxes, tables), because the terminal shows Mermaid as raw code. Mermaid stays in files viewed elsewhere. | Fires on its own when a reply needs a diagram |
 | **reject-advertising-hook** | Blocks commits, PRs, issues and releases whose text attributes the work to Claude. | Always on once installed |
 
@@ -45,6 +46,7 @@ Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 | proposing-components | Nothing. With the artifacts tools it also publishes the proposal as a page. |
 | reviewing-components | `git`; `gh`, authenticated, for PR numbers |
 | subtractive-engineering | Nothing. To let the data vote it needs a way to query a local copy or read replica of the database; without one it works from the code. |
+| correct | `git`; `gh`, authenticated, only to read review comments; the project's own test or lint command |
 | reject-advertising-hook | `bash` and `jq` on `PATH` |
 
 ## interview, to-spec, to-stories, to-data and to-mockups
@@ -176,6 +178,20 @@ subtractive-engineering applies a shared library of [principles](principles/READ
 
 Each skill lists the principles it applies in a Principles section and opens one only when a decision turns on it.
 
+## correct
+
+```
+/dashworthy:correct [the mistake, a PR or a review comment; the history if none]
+```
+
+**correct** changes the repo so the next person or agent can't make a mistake that keeps coming back. A rule in CLAUDE.md is the last resort, because nothing fails when an agent skips it.
+
+1. **Classes.** It mines the last three months of commits, reverts, review comments, the agent files and workaround comments, and groups them by the rule broken. A class needs two instances; one is a bug, which it fixes and stops.
+2. **The ladder.** For each class it stops at the first level that works: architecture (the wrong code can't be written), types and schema (the bad state can't be stored), a lint or architecture test whose error names the fix, a behaviour test, and only then a written rule for a judgment call. It says why each higher level didn't work. The tools for each stack are in [`references/enforcers.md`](skills/correct/references/enforcers.md): Pest arch tests, PHPStan, Deptrac, ESLint, dependency-cruiser, TypeScript, import-linter, Ruff and database constraints, installed ones first.
+3. **Stop.** You approve the plan: each class, its instances, the check and the error it will print. A change to code other people own goes to interview instead.
+4. **Prove.** Each check runs at the commit before a real fix, in a temporary worktree, and must fail there and pass today. A pattern that is already common is baselined, so only new cases fail. It goes into the command CI already runs, one commit per class.
+5. **The rule table.** The agent file gets one table, Rule, Enforced by, Since and Source. A row that says "nothing yet" is work for the next run.
+
 ## shakedown
 
 ```
@@ -298,6 +314,7 @@ See [`evals/README.md`](evals/README.md).
 │   ├── proposing-components/     # /dashworthy:proposing-components, with the proposal template in references/
 │   ├── reviewing-components/     # /dashworthy:reviewing-components, with the checklist in references/
 │   ├── subtractive-engineering/  # /dashworthy:subtractive-engineering, with attack vectors and the report in references/
+│   ├── correct/                  # /dashworthy:correct, with the enforcers for each stack and the mining commands in references/
 │   └── diagramming-in-terminal/  # plain-text diagrams in chat
 ├── principles/                   # thinking tools the skills apply: one file per principle
 ├── hooks/                        # reject-advertising-hook
@@ -307,6 +324,11 @@ See [`evals/README.md`](evals/README.md).
 ```
 
 ## Changelog
+
+### 0.14.0
+
+- **correct** (new): finds the mistakes that keep coming back and makes each one impossible to write again, trying architecture, then types and schema, then a lint or architecture test whose error names the fix, then a behaviour test, and writing a rule only for a judgment call. It proves each check fails on a real past mistake and passes today, baselines patterns already common, and keeps a table in the agent file pairing every rule with what enforces it. It writes after one approval.
+- **Evals:** `mines-history-and-encodes` builds a small Node app from a 13-commit history with three recurring classes and a one-off, plus two trigger cases and one no-trigger case.
 
 ### 0.13.0
 
