@@ -1,0 +1,7 @@
+warehouse,bin,sku,name,on_hand
+LDS,A-03-2,HX-1042,Hex bolt M8x40 (box of 100),2
+LDS,A-03-4,HX-1050,Hex bolt M10x50 (box of 50),14
+LDS,B-11-1,WS-2210,Spring washer M8 (box of 200),5
+MAN,C-02-7,HX-1042,Hex bolt M8x40 (box of 100),0
+MAN,C-05-1,NT-3301,Nyloc nut M8 (box of 100),3
+MAN,D-01-3,WS-2210,Spring washer M8 (box of 200),22

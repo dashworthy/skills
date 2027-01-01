@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: cleans-up-a-sloppy-docs-page
+expected_outcome: |
+  Asked to clean up a sloppy docs page for the people who run a small CLI's report, without naming
+  a skill, the run loads writing-documentation and rewrites docs/low-stock-report.md. The page opens
+  with the problem, not a product definition, and has no Overview, Details, Notes or Summary heading
+  and no recap. It has no sales words or filler, drops the internals paragraph and the table of
+  every option, shows output copied from a real run of the report, and no longer shows the
+  live-looking token. README.md is left as it is. Any troubleshooting entry quotes a message the tool really prints. The final
+  reply names the commands the examples came from.
+context:
+  scaffold_script: place-files.sh

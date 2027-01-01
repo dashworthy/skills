@@ -11,6 +11,7 @@ One suite per skill, in the case layout `claude plugin eval` reads. It finds eve
 | [`to-stories/`](to-stories/) | `to-stories` | 2 |
 | [`to-data/`](to-data/) | `to-data` | 3 |
 | [`to-mockups/`](to-mockups/) | `to-mockups` | 2 |
+| [`writing-documentation/`](writing-documentation/) | `writing-documentation` | 1 |
 | [`diagramming-in-terminal/`](diagramming-in-terminal/) | `diagramming-in-terminal` | 5 |
 | [`root-component-check/`](root-component-check/) | `root-component-check` | 5 |
 | [`proposing-components/`](proposing-components/) | `proposing-components` | 4 |

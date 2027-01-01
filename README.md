@@ -10,6 +10,7 @@ One Claude Code plugin, from one marketplace, with everything Dashworthy uses ar
 | **to-data** | Designs the data a story or change needs against your real schema: tables, columns, keys and backfill, an ER diagram when the model changes, one record traced through, and the migration order. Says "no data change" when there's none. | `/dashworthy:to-data`, or "what tables do we need for X?" |
 | **to-mockups** | Draws the screens a story or change needs as text wireframes from your real components: NEW or MODIFIED, every region named, realistic values, the empty and error states, and the interactions. | `/dashworthy:to-mockups`, or "sketch this screen" |
 | **document** | Authors designed, print-ready PDFs from JSX with a ShadCN-styled component library (light or dark, real mermaid diagrams), and writes feature or architecture handoffs from the real code, as PDF or Markdown. | `/dashworthy:document`, or "make a PDF of this README" |
+| **writing-documentation** | Writes, edits and trims a product's docs pages: task-first, only what an average user needs, one real example per concept carried through the page, output from a real run and labels exactly as the running app shows them, no internals and no slop, in Simplified Technical English checked by a lint. | `/dashworthy:writing-documentation [page]`, or "clean up this docs page" |
 | **writing-pr-descriptions** | Writes the PR description from a story or bug template, filled from the branch's commits, diff, tests, review findings and CI, then opens or updates the PR with `gh`. | `/dashworthy:writing-pr-descriptions`, or "open a PR for this branch" |
 | **scoring-pr-risk** | Scores how risky a PR or branch is to ship, 0 (a copy change) to 10 (a destructive migration with no way back), with a tier, the reasons tied to files and what would lower it; or ranks several PRs, or every open one. Posts a comment and a `risk:<tier>` label only when asked. | `/dashworthy:scoring-pr-risk [PRs \| branches \| all open] [-post]`, or "how risky is this PR?" |
 | **shakedown** | Plans every scenario for a change, gets your approval, tests each one in the running app with Claude in Chrome and a read-only database check, then reports to the PR as comments or on a tldraw board. Report-only. | `/dashworthy:shakedown -pr-comments` or `-tldraw` |
@@ -36,6 +37,7 @@ Run `/reload-plugins` or restart Claude Code to load the hook in open sessions.
 | interview, to-stories, to-data, to-mockups | Nothing |
 | to-spec | Nothing. With a docs tool (such as the Claude Docs connector) it also publishes the spec as a doc. |
 | document | Node 18 or later (it runs `npm install` in the skill once). A Chromium-family browser only for documents with mermaid diagrams. |
+| writing-documentation | Node 18 or later for the STE lint. To capture real output, the project's own way of running its commands; for screens, Claude in Chrome and a running copy of the app. |
 | writing-pr-descriptions | `gh`, authenticated |
 | scoring-pr-risk | `git`; `gh`, authenticated, for PR numbers, "all open" and posting |
 | shakedown | Claude in Chrome, signed in to the app you're testing; a command that reads the app's database from the terminal, taking SQL on stdin; `gh`, authenticated, with push access for the screenshots branch; Node 18 or later; with `-tldraw`, tldraw Desktop running |
@@ -100,6 +102,21 @@ The record, spec and stories go in `.dashworthy/plan/<date>-<feature>/`, unless 
 **A feature or architecture document.** Point it at a bundle, module, directory or named feature. It maps the code (entry points, data model, process flow, wire contract, edge cases, tests), fills a structured template, writes the prose in ASD-STE100 Simplified Technical English and lints it, then renders a PDF or leaves portable Markdown.
 
 The component catalog is in [`skills/document/references/authoring.md`](skills/document/references/authoring.md), and the builder's design in [`skills/document/ARCHITECTURE.md`](skills/document/ARCHITECTURE.md).
+
+## writing-documentation
+
+```
+/dashworthy:writing-documentation [page to write or clean up, or the feature to document]
+```
+
+For a product's docs: a docs site, `docs/*.md`, a README's usage sections, or help pages inside the app. The reader uses the product and does not work on its code.
+
+- **Follows the project's docs.** It finds where pages live, reads the docs' own component catalog, and copies an existing page's wiring (route, navigation, permission, tests). It uses the project's component for each job, such as steps, callouts, tables and troubleshooting, and plain GitHub Markdown when there is none.
+- **Real examples only.** It runs every command with the current build, the way the project runs it, and puts config examples through the project's validator. It opens every screen it describes and copies labels, statuses and messages exactly. It checks in the code which role may do a task. Anything it couldn't run or open is named in the reply.
+- **A page template and a slop list.** A page has one task per section and states the problem first. Task headings are verb phrases. It has no Overview or Summary heading, no recap, no sales words, no internals and no table of every option. Troubleshooting quotes the real message.
+- **Checks the result.** It runs the document skill's STE lint and the project's own build and tests, then looks at the page at desktop, tablet and phone sizes.
+
+For an architecture handoff or a designed PDF, use document.
 
 ## writing-pr-descriptions
 
@@ -273,6 +290,7 @@ See [`evals/README.md`](evals/README.md).
 │   ├── to-data/                  # /dashworthy:to-data
 │   ├── to-mockups/               # /dashworthy:to-mockups
 │   ├── document/                 # /dashworthy:document: the PDF builder (src/, test/), references/, templates and the STE lint
+│   ├── writing-documentation/    # /dashworthy:writing-documentation
 │   ├── writing-pr-descriptions/  # /dashworthy:writing-pr-descriptions, with templates/
 │   ├── shakedown/                # /dashworthy:shakedown, with references/ and scripts/
 │   ├── scoring-pr-risk/          # /dashworthy:scoring-pr-risk, with the rubric and research in references/
@@ -289,6 +307,11 @@ See [`evals/README.md`](evals/README.md).
 ```
 
 ## Changelog
+
+### 0.13.0
+
+- **writing-documentation** (new): writes, edits and trims a product's docs pages, task-first, with only what an average user needs. Every example comes from a real run or a screen opened in the running app. It follows the project's own docs components, lints the prose with the document skill's STE lint, and runs the project's checks.
+- **Evals:** `cleans-up-a-sloppy-docs-page`, asked without naming the skill, so it also checks that the skill fires on its own.
 
 ### 0.12.1
 
