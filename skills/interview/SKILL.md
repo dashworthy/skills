@@ -98,7 +98,7 @@ Layout, entry templates and states are in [references/discovery-layout.md](refer
 
 Copy this checklist into your task list and tick it off. Interviews span dozens of turns, and an untracked step gets skipped.
 
-- [ ] 1. Orient: record created from the template, related plans read, codebase map running in the background
+- [ ] 1. Orient: record created from the template, related plans read, codebase map (and the backlog's planned work, when there's a backlog) running in the background
 - [ ] 2. Overview filled from the ticket: the outcome first, and the ask sorted ([references/less.md](references/less.md))
 - [ ] 3. Gaps and flows drawn from the map, checked against the standards
 - [ ] 4. The design tree drawn; grilling in rounds until the frontier is empty
@@ -108,6 +108,7 @@ Copy this checklist into your task list and tick it off. Interviews span dozens 
 ### 1. Orient
 
 - **Related plans:** read the other plans in `.dashworthy/plan/`. Build on their deferred or "Later" items instead of re-asking them, and copy their style so the set reads as one system.
+- **Planned work:** if the user or the project's instructions name a backlog (an issue list, a board, a file), the codebase map's brief includes it, so the agent also finds the open items that touch this area. If none is named, ask where the backlog is in the first round, with "none" as an answer, and add it to the map's brief if one is given. Never guess a tracker. Each planned item the map finds goes under Planned work nearby in the Overview, and becomes a frontier question: does this change block it, overlap it, or change because of it? Recommend not building for it, only not blocking it ([don't block planned work](../../principles/dont-block-planned-work.md)).
 - **Codebase map:** launch a background agent with the brief in [references/codebase-map.md](references/codebase-map.md). Fill the Overview while it runs, but hold the gaps, flows and first round until it reports. Questions asked before the map encode guesses about today's behaviour, and the user ends up answering the guesses.
 
 ### 2–3. Overview, gaps and flows
@@ -159,6 +160,7 @@ Open the record: the path given, else the newest `.dashworthy/plan/*-<feature-sl
 | "They asked for it, so it's in scope." | A requested feature is often one way to reach the outcome. Ask what it's for, and recommend the smaller way. |
 | "The deposit will stop no-shows." | Has anyone counted the no-shows? A proposed solution waits for its problem. Recommend the cheaper answer first. |
 | "We'll need it eventually." | Recommend leaving it out, and name what would bring it back. |
+| "A second currency is planned, so I'll design for it now." | Planned isn't built. Recommend not blocking it, and ask; don't build for it. |
 | "I'll recommend the full version to be safe." | Recommend the smallest answer that delivers the outcome. The bigger one stays in the question, with what it buys. |
 | "Smaller is always better." | Not when it cuts a legal, security or accessibility need, or moves the work onto customers. Name the loss. |
 
@@ -171,6 +173,7 @@ These come from the shared library in [`principles/`](../../principles/README.md
 - [Interpretation is not a requirement](../../principles/interpretation-is-not-a-requirement.md) and [question requirements](../../principles/question-requirements.md): sort the ask. The user owns the scope; say when it drifts.
 - [Minimum viable functionality](../../principles/minimum-viable-functionality.md): the 10% trade, asked as a question.
 - [Existing capability wins](../../principles/existing-capability-wins.md): reuse an existing entity, screen or service before recommending a new one.
+- [Don't block planned work](../../principles/dont-block-planned-work.md): the backlog's planned items in this area become questions, answered by not blocking them rather than by building for them.
 - [Match care to reversibility](../../principles/match-care-to-reversibility.md): compare options by what they commit the team to at decisions that are hard to undo; settle the rest quickly.
 - [Preserve customer value](../../principles/preserve-customer-value.md) and [avoid complexity displacement](../../principles/avoid-complexity-displacement.md): the guardrails on arguing for less.
 - [Claims need evidence](../../principles/claims-need-evidence.md): every gap has file:line and a check for whether it is handled somewhere else.

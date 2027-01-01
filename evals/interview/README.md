@@ -15,6 +15,7 @@ Run with `claude plugin eval`. Each case is a prompt plus graders, scored with a
 | `markdown-record-from-the-template` | with no flag and a small app, the record is markdown (the default) in a dated folder, quotes the ticket, round 1 asks no fact the code answers, and nothing after Discovery is written | `regex` ×3, `llm` ×2 |
 | `record-cites-the-code` | given the record's path, it is copied from the template, gaps cite the code (including ones the ticket missed), the Discovery sections are filled, the gate is unstamped, and nothing follows Discovery | `llm` ×5, `regex` ×1, reading the record |
 | `argues-for-less-on-booking` | grilling a booking feature with a long wish-list: the outcome first, the deposit and waitlist put as proposed solutions with a recommendation to defer or do the cheaper thing, the 10% trade, a radical alternative, work orders reused, integration costs named, every recommendation the smaller option, and nothing decided | `llm` ×8 |
+| `raises-planned-work` | with the backlog named only in the project's CLAUDE.md, the planned items that touch pausing go under Planned work nearby with how each touches it, the unrelated one is left out, and the first round asks about them with recommendations that don't build for them, deciding nothing | `llm` ×3, `regex` ×1, reading the record |
 
 ## Running
 

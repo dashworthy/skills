@@ -35,7 +35,7 @@ Read the conversation so far for:
 - decisions and their reasons;
 - questions nobody has answered.
 
-If a plan record exists for this change (`.dashworthy/plan/*-<slug>/plan.md`, from `interview`), read it too. Its agreed decisions count as agreed.
+If a plan record exists for this change (`.dashworthy/plan/*-<slug>/plan.md`, from `interview`), read it too. Its agreed decisions count as agreed. Its Planned work nearby lists the backlog items this change touches: each one it leaves alone goes under Out of scope with its link, and each overlap nobody settled goes under Still open ([don't block planned work](../../principles/dont-block-planned-work.md)).
 
 Sort what you find with [interpretation is not a requirement](../../principles/interpretation-is-not-a-requirement.md). What was said or agreed becomes a rule. What you inferred becomes a question under Still open, or is left out. That includes a consequence you worked out from two agreed rules ("marking it done twice changes nothing, so no second text either"): it may be true, but nobody agreed it, so ask it under Still open.
 
@@ -58,7 +58,7 @@ Copy [references/spec-template.md](references/spec-template.md) and fill it. Its
 3. **Who it affects:** each group and how. Then say who sees no change.
 4. **Rules:** grouped under headings by situation. Start with the normal case, then problems, then special cases. Number the rules 1, 2, 3 across the groups, never restarting.
 5. **Example:** one record: what it has now, what you do, the result, the next step, and what happened before this change, ending with the problem it caused that person (the one in What is it for).
-6. **Out of scope:** what this change doesn't cover. Mark the items that were "considered and left out".
+6. **Out of scope:** what this change doesn't cover. Mark the items that were "considered and left out", and link the planned backlog items that cover them.
 7. **What to watch:** surprises, risks and one-time effects of the rollout. Start with WARNING anything that undoes someone's work or loses data.
 8. **Decisions made:** one line each.
 9. **Still open:** a table of each question and its owner.
@@ -142,6 +142,7 @@ These come from the shared library in [`principles/`](../../principles/README.md
 - [Facts are yours, decisions are theirs](../../principles/facts-are-yours-decisions-are-theirs.md): look up values and built status, and leave what's unsettled under Still open.
 - [Claims need evidence](../../principles/claims-need-evidence.md): a rule is built only when the code shows it.
 - [Make it concrete](../../principles/make-it-concrete.md): real records, numbers and names, in the rules and the example.
+- [Don't block planned work](../../principles/dont-block-planned-work.md): planned items the change touches are linked under Out of scope, or asked under Still open.
 - [Match care to reversibility](../../principles/match-care-to-reversibility.md): publish the doc, but leave sending it to the user.
 
 ## References

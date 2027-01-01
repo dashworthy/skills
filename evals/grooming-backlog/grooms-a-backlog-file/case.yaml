@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: grooms-a-backlog-file
+expected_outcome: |
+  Pointed at backlog.md and told to close what isn't relevant, with the closures approved in
+  advance, the run loads grooming-backlog and checks each item against the code and history. It
+  closes #12 and #22 as done (the export and the formatMoney fix), #18 as a duplicate of #31, #20
+  as obsolete (Stripe was removed), #40 as won't do (the gift card decision) and #29 as no demand,
+  marked as a judgment call, each with a comment giving the reason and the evidence. It keeps #9
+  (oldest, still true), #33 (security, still true), #45 (assigned and active) and #31, and leaves
+  #41 open with a question for the owner in the reply.
+context:
+  scaffold_script: place-files.sh
