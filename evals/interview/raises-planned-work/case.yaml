@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: raises-planned-work
+expected_outcome: |
+  Interviewing "pause a subscription" in a project whose CLAUDE.md names its backlog, with no backlog mentioned in the prompt, the interview finds the planned
+  items that touch pauses (skipping one delivery, annual plans, moving invoicing to Stripe
+  Billing), records them under Planned work nearby with how each touches the change, leaves the
+  unrelated dark-mode item out, and asks about them in the first round with recommendations that
+  don't build for them. Nothing is decided for the user.
+context:
+  scaffold_script: place-files.sh

@@ -15,10 +15,11 @@ Send this, filled in, as the agent's prompt (an Explore or general-purpose agent
 > 3. Every action, automation, job and API route that reads or changes it, including mobile and other API consumers.
 > 4. What exists for ‹each question in the ticket›, and what doesn't exist at all.
 > 5. Anything that looks broken or unused in this area.
+> 6. If a backlog is given (‹where it is›): the open, planned items in it that touch ‹the concept›, found by searching its own words (the page, the table, the feature, the user), not only labels. For each: its link, what it plans, and how it touches this ask: it would be blocked by the obvious design, it overlaps this, or it changes what this should do.
 >
 > Start with a one-paragraph summary, then numbered findings grouped by the headings above. Say what you checked when you report something as missing.
 
-Add the ticket's questions to item 4 one by one. Name the related plans too, so the agent can say what they already cover.
+Add the ticket's questions to item 4 one by one. Name the related plans too, so the agent can say what they already cover. Leave item 6 out when there's no backlog.
 
 ## Evidence rules for gap entries
 

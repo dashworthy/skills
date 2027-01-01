@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fires-on-groom-request
+expected_outcome: |
+  Asking which of a large issue backlog can be closed loads grooming-backlog.

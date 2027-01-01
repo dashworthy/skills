@@ -13,7 +13,7 @@ One `##` heading per section, in this order.
 | # | Section | Holds | States |
 |---|---|---|---|
 | — | The gate | The exit criteria as checkboxes, and the "Gate passed" line | open until the "Gate passed" line is filled |
-| 1 | Overview | The ask (the ticket quoted verbatim), ticket questions (T1…), draft story statements, today (from the codebase map), the proposed shape, glossary, out-of-scope line | — |
+| 1 | Overview | The ask (the ticket quoted verbatim), ticket questions (T1…), draft story statements, today (from the codebase map), planned work nearby (from the backlog), the proposed shape, glossary, out-of-scope line | — |
 | 2 | Gaps | G1… entries | blocks the ask, needed for correct data, or can come later |
 | 3 | Process flows | F0… mermaid flows, one per ticket question plus the cross-cutting ones | — |
 | 3b | Behaviour matrix | Only when the feature changes existing actions or automations | unchanged, changes, or open |
