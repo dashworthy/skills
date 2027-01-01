@@ -6,12 +6,16 @@ One suite per skill, in the case layout `claude plugin eval` reads. It finds eve
 | --- | --- | --- |
 | [`writing-pr-descriptions/`](writing-pr-descriptions/) | `writing-pr-descriptions` | 6 |
 | [`shakedown/`](shakedown/) | `shakedown` | 7 |
-| [`interview/`](interview/) | `interview` | 7 |
-| [`to-plan/`](to-plan/) | `to-plan` | 9 |
+| [`interview/`](interview/) | `interview` | 10 |
+| [`to-spec/`](to-spec/) | `to-spec` | 1 |
+| [`to-stories/`](to-stories/) | `to-stories` | 2 |
+| [`to-data/`](to-data/) | `to-data` | 3 |
+| [`to-mockups/`](to-mockups/) | `to-mockups` | 2 |
 | [`diagramming-in-terminal/`](diagramming-in-terminal/) | `diagramming-in-terminal` | 5 |
-| [`component-root-audit/`](component-root-audit/) | `component-root-audit` | 3 |
-| [`explicit-state-machines/`](explicit-state-machines/) | `explicit-state-machines` | 3 |
 | [`root-component-check/`](root-component-check/) | `root-component-check` | 5 |
+| [`proposing-components/`](proposing-components/) | `proposing-components` | 4 |
+| [`reviewing-components/`](reviewing-components/) | `reviewing-components` | 4 |
+| [`subtractive-engineering/`](subtractive-engineering/) | `subtractive-engineering` | 3 |
 
 ```bash
 # Everything. --scaffold runs each case's scaffold script to build its repo.

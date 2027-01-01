@@ -125,6 +125,13 @@ Report which PRs were commented on and labelled, with links.
 | "Nobody asked, but a label would help." | Posting only when asked. |
 | "I'll call it Low to be safe on the noise." | Score what the diff shows, and say what would lower it. |
 
+## Principles
+
+These come from the shared library in [`principles/`](../../principles/README.md). Open one when a decision turns on it.
+
+- [Match care to reversibility](../../principles/match-care-to-reversibility.md): the score is the cost of a mistake and how hard it is to undo. Severity is the max, not the sum, and size never sets the tier. It posts only when asked.
+- [Claims need evidence](../../principles/claims-need-evidence.md): every reason is tied to a file.
+
 ## References
 
 - [references/rubric.md](references/rubric.md): bands for each dimension, the path and content signals per stack, and calibration anchors.

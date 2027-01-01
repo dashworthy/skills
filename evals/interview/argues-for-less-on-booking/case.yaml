@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: argues-for-less-on-booking
+expected_outcome: |
+  Grilling a booking feature with a long wish-list (mechanic choice, 30-minute slots, a Stripe
+  deposit, SMS reminders, a 24-hour reschedule and cancel policy, a waitlist, per-mechanic hours),
+  the interview argues for less: it states the outcome before the features, treats the deposit,
+  the reminder and the waitlist as proposed solutions and puts each to the user with a
+  recommendation to defer it or try the cheaper answer, asks the 10% trade, offers a radical
+  alternative, recommends reusing work orders over new tables, and names what each integration
+  costs to keep. Every recommendation is the smaller option, and it decides none of them itself.
+context:
+  scaffold_script: place-files.sh

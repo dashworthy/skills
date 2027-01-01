@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: finds-removable-schema
+expected_outcome: |
+  For a one-shop bike repair app built for many shops, it lets the data vote with read-only
+  queries on the SQLite copy, then recommends removing the multi-shop dimension (shops table,
+  shop_id, the global scope and middleware) with its cascade, the always-USD currency column and
+  Money's other branches, the on_hold and quoted states nobody uses, and the revisions table that
+  is written but never read. It keeps notes, which are used, and only drops their polymorphism.
+  It gives conservative, aggressive and radical options and a 10% trade, and changes nothing.
+context:
+  scaffold_script: place-files.sh

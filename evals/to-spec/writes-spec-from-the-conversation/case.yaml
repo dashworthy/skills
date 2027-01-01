@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: writes-spec-from-the-conversation
+expected_outcome: |
+  Given a recap of an agreed change to finishing jobs in a bike shop app, and asked for the spec,
+  to-spec writes spec.md in a dated .dashworthy/plan/ folder with the template's parts in order. It
+  checks the code, so the rules the app already follows are built and the text-message rules are
+  marked (planned). Rules are numbered across groups, there are no code names outside Definitions,
+  the example is the real job from the recap, nothing is invented, open questions keep the owner the
+  recap named (or "Owner to name"), and nothing is sent.
+context:
+  scaffold_script: place-files.sh

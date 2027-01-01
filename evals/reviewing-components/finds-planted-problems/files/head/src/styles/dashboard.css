@@ -1,0 +1,5 @@
+/* The dashboard's buttons are pills. */
+.dashboard [data-slot="button"] {
+  border-radius: 9999px !important;
+  padding-inline: 1.25rem !important;
+}

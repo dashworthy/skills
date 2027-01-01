@@ -1,6 +1,6 @@
 # root-component-check evals
 
-Run with `claude plugin eval`. Each case copies in the same Vue 3 and PrimeVue billing app as the [component-root-audit evals](../component-root-audit/) (`files/`, by `place-files.sh` under `--scaffold`). Its own roots are `src/components/ui/BaseDialog.vue` and `BaseButton.vue`. Scored with and without the plugin.
+Run with `claude plugin eval`. Each case copies in a small Vue 3 and PrimeVue billing app (`files/`, by `place-files.sh` under `--scaffold`). Its own roots are `src/components/ui/BaseDialog.vue` and `BaseButton.vue`. Scored with and without the plugin.
 
 | Case | What it pins down | Graders |
 | --- | --- | --- |

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: designs-the-pause-table
+expected_outcome: |
+  From a gate-stamped Discovery that adds subscription pauses, to-data writes data.md beside the
+  plan: a new subscription_pauses table with real columns, keys and backfill, an ER diagram, one
+  record traced through, the migration order, nothing out of scope, and the end-date meaning left
+  open instead of settled in a column comment.
+context:
+  scaffold_script: place-files.sh

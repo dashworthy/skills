@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: makes-a-plain-node-app-explicit
-expected_outcome: |
-  On a framework-free Node app, the skill finds the stack itself, inventories the order lifecycle, the subscription state hidden in timestamps and a flag, and the Save button's flags, leaves the payment provider alone, makes the machines explicit without changing stored values or adding dependencies, reports every move it closed, and ends with the tests passing.
-context:
-  scaffold_script: place-files.sh

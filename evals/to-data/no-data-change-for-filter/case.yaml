@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: no-data-change-for-filter
+expected_outcome: |
+  For a customer filter on an existing invoices page that only reads invoices.customer_id, to-data
+  says there is no data change and stops: no tables, no columns, no ER diagram, and no stored filter.
+context:
+  scaffold_script: place-files.sh

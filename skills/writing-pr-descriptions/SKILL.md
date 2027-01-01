@@ -81,3 +81,11 @@ gh pr edit <n> --body-file "$body"                  # add --title "..." only if 
 If the user asked only for the description ("write", "draft", "don't open it yet"), write the body to a file, show the `gh` command, and stop there. Opening a PR is visible to the whole team, so do it only when they asked for the PR itself.
 
 Finish by giving the PR URL (or the body file's path) and naming the template you used and why, in one line. If screenshots still need attaching, list their file paths after it.
+
+## Principles
+
+These come from the shared library in [`principles/`](../../principles/README.md). Open one when a decision turns on it.
+
+- [Claims need evidence](../../principles/claims-need-evidence.md): the description is filled from the commits, diff, tests and CI, never from memory.
+- [Follow the house conventions](../../principles/follow-house-conventions.md): the repo's own templates win over the bundled ones.
+- [Match care to reversibility](../../principles/match-care-to-reversibility.md): opening a PR is outward-facing, so a request for a draft stops at the body.

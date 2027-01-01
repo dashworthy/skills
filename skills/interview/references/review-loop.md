@@ -8,9 +8,9 @@ The user answers a round by number ("1 yes, 2 the second option, 3 no, becauseâ€
 
 1. **Check the code first when the answer names a pattern.** When the user names a kind of class or an existing convention, find an example in the project and name the new piece's class, folder, base class and how it's called, built like that example.
 2. **Restate a loose answer** as one reading and say what else it could mean. Record your reading; don't wait.
-3. **Update everything it touches in the same pass:** the grilling log, the card, every flow box and matrix cell, decisions, overview, glossary. A stale flow beside an agreed card tells the next reader the wrong thing. List the knock-on cleanups in the reply.
+3. **Update everything it touches in the same pass:** the grilling log, the entry, every flow box and matrix cell, decisions, overview, glossary. A stale flow beside an agreed entry tells the next reader the wrong thing. List the knock-on cleanups in the reply.
 4. **Name what a change gives up** when the user overrides a recommendation. They may still want it; now they know the cost.
-5. **Mark it** agreed with the date stamp ([discovery-layout.md](discovery-layout.md#card-states)), recolour the tree, then lint and save (canvas) or save the file (markdown).
+5. **Mark it** agreed with the date stamp ([discovery-layout.md](discovery-layout.md#states)), relabel the tree, then save the file.
 
 When an answer adds new scope, check whether something already exists first. It often does, and the user may then move it somewhere better.
 
@@ -20,7 +20,7 @@ When an answer shows that two questions in the last round depended on each other
 
 Each reply has these parts, in order:
 
-1. **What changed**, in one line, ending "Lints are clean and the canvas is saved." (or "The plan file is saved.").
+1. **What changed**, in one line, ending "The plan file is saved."
 2. **The new state** of what changed, as a short list.
 3. **The status table:**
 

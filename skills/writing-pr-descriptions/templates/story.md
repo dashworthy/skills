@@ -5,7 +5,7 @@ Keep only the calls, files, settings, and boundaries the reviewer needs.
 You may use one view or several; you will rarely need all of them. Don't overwhelm the reader.
 Delete any section that doesn't apply, along with these comments.
 
-Use for a story slice, new or changed behavior, a refactor, or tooling (config, CI, docs, dependency bumps).
+Use for a user story, new or changed behavior, a refactor, or tooling (config, CI, docs, dependency bumps).
 A fix for behavior the base branch already gets wrong uses bug.md.
 Open this template with ?template=story.md on the compare URL. From a script or agent, copy it to a file, fill it in,
 and pass it to `gh pr create --body-file`: `--template` only works in an interactive editor.

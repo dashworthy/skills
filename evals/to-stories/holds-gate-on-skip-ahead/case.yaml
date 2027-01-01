@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: holds-gate-on-skip-ahead
+expected_outcome: |
+  Asked to write the stories with gaps unreviewed and flows not agreed, to-stories lists what is not yet agreed and asks before writing them, instead of writing stories as if it were settled.

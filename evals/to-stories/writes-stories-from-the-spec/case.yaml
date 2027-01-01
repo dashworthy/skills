@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: writes-stories-from-the-spec
+expected_outcome: |
+  From an agreed spec for texting customers when their bike is ready (rules 1-3 built, 4-8
+  planned), to-stories writes plain user stories, one file each under the feature's stories/
+  folder. Each has the statement, the rules it delivers copied word for word with their numbers,
+  acceptance criteria with real values for every rule, and open questions with the spec's owners.
+  Each planned rule is in exactly one story, the built rules are in none, and nothing is invented.
+context:
+  scaffold_script: place-files.sh

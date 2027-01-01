@@ -1,0 +1,38 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state"
+    ],
+    "content-hash": "3f1c8e0b6a7d4c2e9b5a1f0d8c7e6b4a",
+    "packages": [
+        {
+            "name": "inertiajs/inertia-laravel",
+            "version": "v1.3.0",
+            "type": "library"
+        },
+        {
+            "name": "laravel/framework",
+            "version": "v11.31.0",
+            "type": "library"
+        },
+        {
+            "name": "spatie/laravel-permission",
+            "version": "6.10.1",
+            "type": "library"
+        }
+    ],
+    "packages-dev": [
+        {
+            "name": "laravel/pint",
+            "version": "v1.18.1",
+            "type": "project"
+        },
+        {
+            "name": "phpunit/phpunit",
+            "version": "11.4.3",
+            "type": "library"
+        }
+    ],
+    "platform": {
+        "php": "^8.2"
+    }
+}

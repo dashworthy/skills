@@ -1,6 +1,6 @@
 # Standards every feature is checked against
 
-Run the feature through this list while drafting gaps. Each standard that applies becomes a gap card or a line in a flow; one that doesn't apply needs no mention. Project instructions override any of these.
+Run the feature through this list while drafting gaps. Each standard that applies becomes a gap entry or a line in a flow; one that doesn't apply needs no mention. Project instructions override any of these.
 
 1. **One resolver.** Every hard-coded default the feature changes is replaced by one shared rule, as a single class with an ordered fallback chain that ends in today's behaviour. Scattered reads of the old default drift apart the moment one caller is missed.
 2. **Existing data.** A new required column is backfilled to today's default, so existing rows behave exactly as before. A new nullable column gets no backfill; null means "from before this feature".

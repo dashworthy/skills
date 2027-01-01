@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: fires-on-cruft-question
+expected_outcome: |
+  Asking what can be ripped out of a module that has piled up options and half-used features loads
+  subtractive-engineering.
