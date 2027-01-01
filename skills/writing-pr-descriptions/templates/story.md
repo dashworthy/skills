@@ -111,7 +111,8 @@ OrdersController::export
     CsvWriter::quote
 ```
 
-File responsibility or a broad refactor → shallow file tree
+File responsibility or a broad refactor → shallow file tree. For code that moved, name both ends: where it was and
+where it lives now.
 
 ```text
 src/
@@ -142,15 +143,18 @@ the ones not applied, in the order the reviews ran. Group repeats of one finding
 Verified:
 - A defect: **Confirmed**, naming the test that failed before the fix, or **Not reproduced** when no failing test
   could prove it.
+- A defect fixed without a test: **Untested**, with the reason no test was written.
 - A suggestion (a simplification): **Suggestion**, with what was checked, such as every test staying green without
   changing what it asserts.
 
-Outcome: **Fixed** (commit), **Applied** (the user approved it), **Declined** (by the user, with their reason),
-**Follow-up** (left for its own PR), or **Not applied** (not reproduced, or it turned a test red).
+Outcome: **Fixed** (the commit and, in a few words, what the fix does), **Applied** (the user approved it),
+**Declined** (by the user, with their reason), **Follow-up** (left for its own PR), or **Not applied** (not
+reproduced, or it turned a test red). Each row stands on its own: a reader of the table alone should see what was
+found, how it was checked, and what was done.
 
 | # | Review | Finding | Verified | Outcome |
 | --- | --- | --- | --- | --- |
-| 1 | Code review | `CsvWriter.php:41`: a note holding a newline splits the row in two | **Confirmed**: `it quotes a note with a newline` failed first | **Fixed** in `a1b2c3d` |
+| 1 | Code review | `CsvWriter.php:41`: a note holding a newline splits the row in two | **Confirmed**: `it quotes a note with a newline` failed first | **Fixed** in `a1b2c3d`: the note is quoted |
 | 2 | Security review | `OrdersController.php:58`: export reads another account's orders | **Not reproduced**: `OrderQuery::forAccount` scopes it first | **Not applied** |
 | 3 | Code review | `CsvWriter.php:12`: build rows with a generator instead of an array | **Suggestion**: every test stays green | **Applied** |
 

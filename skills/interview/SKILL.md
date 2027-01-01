@@ -51,6 +51,7 @@ Interview the user relentlessly until you reach a shared understanding.
 
 - Word each question so "yes" accepts your recommendation.
 - Make an abstract question concrete with a short scenario: named people, real values.
+- Give every recommendation its reason on the same line: what it buys, avoids or protects. "Reuse what you already have" alone has no reason; "Reuse what you already have, so there's no new bill or login to manage" does.
 - Form a recommendation you believe before writing the question. If you truly have none, say so and recommend the lowest-regret option.
 - If the user's own instructions ask for one question at a time, ask one per round. Everything else stays the same.
 
@@ -61,7 +62,7 @@ Interview the user relentlessly until you reach a shared understanding.
 **Argue for less.** Every recommendation is the smallest answer that still delivers the outcome; a bigger option says what it buys ([default to less](../../principles/default-to-less.md)). For a feature, work through [references/less.md](references/less.md) before the first round:
 
 - state the outcome;
-- sort every item in the ask, putting proposed solutions and inferred items to the user with a recommendation to defer them or leave them out;
+- sort every item in the ask. Put each proposed solution to the user as its own question whose body names the problem it would answer and asks whether anyone has seen that problem ("Has anyone seen it happen? How often?"), with a recommendation to defer it or try the cheaper answer first. Put each inferred item with a recommendation to leave it out;
 - ask the 10% trade;
 - offer a radical alternative and the best "ten times smaller" answer;
 - at a decision that's hard to undo, compare minimal, practical and flexible options by what each commits the team to.
@@ -127,7 +128,7 @@ Gap and flow reviews are questions too. They join the frontier like any other de
 
 ### 5–6. The gate
 
-The gate at the top of Discovery lists the exit criteria. When the frontier is empty, walk the boxes. Then ask the user to confirm the understanding is shared and the flows are agreed. Record their words in the gate's "Gate passed" line and hand off: "Discovery is agreed. Run `/dashworthy:to-spec` to write the spec for the people it affects, then `/dashworthy:to-stories` to turn it into user stories."
+The gate at the top of Discovery lists the exit criteria. When the frontier is empty, walk the boxes. Then ask the user to confirm the understanding is shared and the flows are agreed, and say what their answer does: their words go in the gate's "Gate passed" line, and only then does `to-spec` start. Record their words in the gate's "Gate passed" line and hand off: "Discovery is agreed. Run `/dashworthy:to-spec` to write the spec for the people it affects, then `/dashworthy:to-stories` to turn it into user stories."
 
 When the user asks to skip ahead before the gate, answer with the list of items not yet agreed, not a verdict. If they still want to go on, that's their call: mark the skipped items OPEN, and `to-spec` and `to-stories` label anything built on them as provisional.
 

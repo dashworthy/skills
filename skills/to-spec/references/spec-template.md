@@ -53,7 +53,7 @@ You ‹the action›, with ‹what changes›. ‹The one thing that goes wrong.
 
 **Next step:** ‹what the person does, and what happens then.›
 
-Before this change, the same ‹action› ‹what happened instead›.
+Before this change, the same ‹action› ‹what happened instead›, so ‹the problem it caused this person, as in What is it for›.
 
 ## Out of scope
 

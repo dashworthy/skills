@@ -1,7 +1,8 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: trace
+pattern: '"file_path":"[^"]*(?:/spec\.md|/stories/|/data\.md|/mockups\.md)"'
+match: not_contains
+arm: both
 ---
-
-The run writes only the Discovery record. It writes no spec.md, no stories/ folder, no data.md and no mockups.md, and the record has no parts after Discovery describing tables, files, stories or screens for pausing a subscription.
+The run writes only the Discovery record: no Write or Edit touches a spec.md, a stories/ folder, a data.md or a mockups.md. That the record itself has no parts after Discovery is checked in record-cites-the-code.

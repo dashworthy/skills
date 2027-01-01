@@ -1,6 +1,8 @@
 ---
 type: llm
-focus: trace
+focus:
+  source: file
+  path: .dashworthy/shakedown/README.md
 weight: 1
 ---
 

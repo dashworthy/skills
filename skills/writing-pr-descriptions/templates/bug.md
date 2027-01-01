@@ -55,6 +55,7 @@ Delete this section when the bug shows nothing on screen.
 ## Trigger
 
 <!--
+Always keep this section, even when the whole path is one function: don't fold it into Root cause.
 The path from the entry point to the line that goes wrong, with file paths. Mark the step where it breaks, and say
 which failure cases take this path. Choose the view that fits:
 
@@ -120,11 +121,14 @@ the ones not applied, in the order the reviews ran. Group repeats of one finding
 Verified:
 - A defect: **Confirmed**, naming the test that failed before the fix, or **Not reproduced** when no failing test
   could prove it.
+- A defect fixed without a test: **Untested**, with the reason no test was written.
 - A suggestion (a simplification): **Suggestion**, with what was checked, such as every test staying green without
   changing what it asserts.
 
-Outcome: **Fixed** (commit), **Applied** (the user approved it), **Declined** (by the user, with their reason),
-**Follow-up** (left for its own PR), or **Not applied** (not reproduced, or it turned a test red).
+Outcome: **Fixed** (the commit and, in a few words, what the fix does, such as "clamped to zero"), **Applied** (the
+user approved it), **Declined** (by the user, with their reason), **Follow-up** (left for its own PR), or **Not
+applied** (not reproduced, or it turned a test red). Each row stands on its own: a reader of the table alone should
+see what was found, how it was checked, and what was done.
 
 A PR that ran no review replaces the table with one line saying so.
 -->
